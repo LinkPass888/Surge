@@ -1,11 +1,27 @@
 #!name=广汽本田App屏蔽更新
-#!desc=推荐4.0.4版本适配新iPhone分辨率，3.1.2版本爱车界面更简洁
 #!category=Linkpass888
 #!category=应用增强
-
-[Script]
-# 拦截并修改更新检测接口
-ghac_no_update = type=http-response, pattern=^https?:\/\/gha\.ghac\.cn:8081\/base\/app\/api\/ad\/startFind, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/ghac_version.js
+#!desc=基于 HAR 的精确规则：拦截广告查询和遥测；升级响应按自定义当前版本返回。
+#!arguments=app_version:5.0.2,hide_cover:false,hide_features:false
+#!arguments-desc=app_version填手机安装的版本号；hide_cover=true隐藏首页营销封面；hide_features=true隐藏e:NP1、智趣生活、上门取送车和立即订购入口。两项开关默认false。
 
 [MITM]
-hostname = %APPEND% gha.ghac.cn:8081
+hostname = %APPEND% gha.ghac.cn:8081, datatracking.ghac.cn, bonree.ghac.cn
+
+[Rule]
+# Sensors Analytics 埋点上报（HAR 中为 gzip 数据列表）
+URL-REGEX,^https?://datatracking\.ghac\.cn/sa(?:\?.*)?$,REJECT
+# Bonree RUM 性能/崩溃/页面行为遥测（HAR 中 config 返回 upload 路径）
+URL-REGEX,^https?://bonree\.ghac\.cn/RUM/(?:config|grip|upload)(?:\?.*)?$,REJECT
+# App 广告查询（HAR 中 adType=1，响应只有一个空白字符）
+URL-REGEX,^https?://gha\.ghac\.cn:8081/base/app/api/ad/query(?:\?.*)?$,REJECT
+
+[Body Rewrite]
+# 将版本响应改写成模块参数中填写的当前版本，并清空升级文案/链接。
+http-response-jq ^https?://gha\.ghac\.cn:8081/base/app/api/ad/startFind(?:\?.*)?$ 'if (.data | type) == "object" then .data.versionNo = "{{{app_version}}}" | .data.downloadUrl = "" | .data.versionDesc = "" | .data.versionType = "0" | .data.upMarket = "" else . end'
+
+# true 时隐藏 e:NP1 营销首页封面；false 时保持原样。
+http-response-jq ^https?://gha\.ghac\.cn:8081/base/app/api/config/findAllConfig(?:\?.*)?$ 'if "{{{hide_cover}}}" == "true" then (.data |= map(select(.configKey != "enp1_yingxiao_cover_plan"))) else . end'
+
+# true 时隐藏 e:NP1、智趣生活、上门取送车和立即订购入口；false 时保持原样。
+http-response-jq ^https?://gha\.ghac\.cn:8081/base/app/api/config/findAllConfig(?:\?.*)?$ 'if "{{{hide_features}}}" == "true" then (.data |= map(if (.configKey == "is_show_enp1" or .configKey == "is_show_living_mall" or .configKey == "is_show_home_to_home_service" or .configKey == "is_show_mall_car_immediately") then .position1 = "0" | .position2 = "0" else . end)) else . end'
