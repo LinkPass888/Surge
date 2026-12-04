@@ -1,16 +1,18 @@
 # NAME: Telegram
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-09-10 02:08:26
-# DOMAIN: 2
+# AUTHOR: blackmatrix7, Rabbit-Spec
+# SOURCES: https://github.com/blackmatrix7/ios_rule_script and https://github.com/Rabbit-Spec/Surge
+# UPDATED: 2026-12-04
+# DOMAIN: 3
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 22
 # IP-ASN: 5
-# IP-CIDR: 6
-# IP-CIDR6: 4
+# IP-CIDR: 14
+# IP-CIDR6: 7
 # OR: 1
 # PROCESS-NAME: 5
-# TOTAL: 46
+# TOTAL: 58
+
+# Existing rules retained; unique Rabbit-Spec rules appended after exact-match deduplication.
 DOMAIN,api.imem.app
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,cdn-telegram.org
@@ -57,3 +59,17 @@ PROCESS-NAME,telegram-desktop
 PROCESS-NAME,tw.nekomimi.nekogram
 PROCESS-NAME,xyz.nextalone.nagram
 OR,((IP-ASN,44907,no-resolve),(IP-ASN,59930,no-resolve),(IP-ASN,62014,no-resolve),(IP-ASN,62041,no-resolve),(IP-ASN,211157,no-resolve))
+
+# ======= Rabbit-Spec additions =======
+DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+IP-CIDR,91.105.192.0/23,no-resolve
+IP-CIDR,91.108.4.0/22,no-resolve
+IP-CIDR,91.108.8.0/21,no-resolve
+IP-CIDR,91.108.16.0/21,no-resolve
+IP-CIDR,91.108.56.0/22,no-resolve
+IP-CIDR,95.161.64.0/20,no-resolve
+IP-CIDR,185.76.151.0/24,no-resolve
+IP-CIDR,194.221.250.50/32,no-resolve
+IP-CIDR6,2001:b28:f23d::/48,no-resolve
+IP-CIDR6,2001:b28:f23c::/48,no-resolve
+IP-CIDR6,2a0a:f280::/32,no-resolve

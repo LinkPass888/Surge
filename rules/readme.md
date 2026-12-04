@@ -6,8 +6,9 @@
 RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_APNs.list,国际代理
 ```
 
-### Telegram
+### Telegram（汇总版）
 ```ini
+# 合并 blackmatrix7 与 Rabbit-Spec；包含域名、IP/ASN 与进程规则，按 RULE-SET 调用
 RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram.list,国际代理
 ```
 
@@ -43,6 +44,7 @@ RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GitHub.l
 
 ### Microsoft
 ```ini
+# Rabbit-Spec 示例使用 RULE-SET 指向微软策略组；本库沿用原有“国际代理”目标
 RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Microsoft.list,国际代理
 ```
 
