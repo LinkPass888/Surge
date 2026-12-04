@@ -31,7 +31,7 @@ RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMe
 DOMAIN-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list,节点选择
 
 # 5. 国内直连（域名 → IP）
-RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list,DIRECT
+DOMAIN-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCIDR.list,DIRECT,no-resolve
 
 # 6. DNS 失败也走代理
@@ -55,12 +55,12 @@ FINAL,节点选择,dns-failed
 | `王者荣耀国际服.list` | RULE-SET | hok.intlgame.com / sgameglobal.com + 2 个 /32 | 原 `/16` 写法主机位非零，已修正为 `/32` |
 | `GlobalMedia.list` | RULE-SET | Netflix / Disney+ / YouTube / Spotify / Prime Video / HBO 等 + IP | AI 域名剥离到 AIGC；`spotify`/`youtube`/`tiktokcdn` 泛关键词改为精确域名 |
 | `Proxy.list` | **DOMAIN-SET** | Loyalsoldier proxy（gfwlist + Greatfire 等）约 2.3 万条 | 已补回 1password.com / unity3d.com / amazonaws.com 等被专用集过滤掉的域名 |
-| `China.list` | RULE-SET | Sukka domestic（含 com.cn / mi.com / 163.com 等国内父域）+ 国产 AI | 补回 Sukka 被 `#` 注释过滤掉的 weixin.com / ocsp.digicert.cn / steamchina.com 等 10 条；新增 deepseek / moonshot / kimi / bigmodel / zhipuai / siliconflow / qwen / minimax / stepfun / yi / spark / xfyun 等国产 AI 直连 |
+| `China.list` | **DOMAIN-SET** | Loyalsoldier direct.txt 全量（accelerated-domains.china + apple-list + google-cn 等，约 11 万条）+ Sukka domestic 独有项 + 国产 AI（deepseek / kimi / qwen / minimax 等） | **已改为 DOMAIN-SET 格式**，必须用 `DOMAIN-SET` 引用；已剔除与 Proxy.list 重叠的国际站（alibabacloud.com 等）；手动同步，Loyalsoldier 更新后需重新拉取 |
 | `ChinaCIDR.list` | RULE-SET | Loyalsoldier cncidr（v4 6266 + v6 3493） | 已合并相邻网段；配合 `no-resolve` 使用 |
 
 ## 引用注意事项
 
-- `Proxy.list` 是 **DOMAIN-SET 格式**（每行 `.example.com`），必须用 `DOMAIN-SET` 引用；其余 `.list` 用 `RULE-SET`。
+- `Proxy.list` 和 `China.list` 是 **DOMAIN-SET 格式**（每行 `.example.com`），必须用 `DOMAIN-SET` 引用；其余 `.list` 用 `RULE-SET`。
 - 所有 IP 类规则都已带 `no-resolve`；`ChinaCIDR.list` 引用时再加一层 `no-resolve` 无害。
 - 域名类 RULE-SET 放在 IP 类之前，可避免对被封域名发起本地 DNS 解析。
 - `DOMAIN-SET` 的条目建议 `extended-matching`（可选），让按 IP 直连的请求也能通过 SNI 匹配。
