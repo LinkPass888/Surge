@@ -33,9 +33,6 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Prox
 ### 中国大陆域名与 IP
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list
 
-### ChinaASN
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaASN.list
-
 ### ChinaCIDR
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCIDR.list
 
