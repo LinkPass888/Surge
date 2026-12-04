@@ -8,7 +8,7 @@
 ```ini
 [Rule]
 # 1. 局域网 / 系统直连（放在最前，避免被后面的 IP 段抢先触发 DNS）
-RULE-SET,LAN,DIRECT
+RULE-SET,SYSTEM,DIRECT
 RULE-SET,SYSTEM,DIRECT
 
 # 2. 专用分流（域名类，按你的策略组替换右边的策略名）
@@ -57,7 +57,6 @@ FINAL,节点选择,dns-failed
 | `Proxy.list` | **DOMAIN-SET** | Loyalsoldier proxy（gfwlist + Greatfire 等）约 2.3 万条 | 已补回 1password.com / unity3d.com / amazonaws.com 等被专用集过滤掉的域名 |
 | `China.list` | RULE-SET | Sukka domestic（含 com.cn / mi.com / 163.com 等国内父域）+ 国产 AI | 补回 Sukka 被 `#` 注释过滤掉的 weixin.com / ocsp.digicert.cn / steamchina.com 等 10 条；新增 deepseek / moonshot / kimi / bigmodel / zhipuai / siliconflow / qwen / minimax / stepfun / yi / spark / xfyun 等国产 AI 直连 |
 | `ChinaCIDR.list` | RULE-SET | Loyalsoldier cncidr（v4 6266 + v6 3493） | 已合并相邻网段；配合 `no-resolve` 使用 |
-| `LAN.list` | RULE-SET | RFC1918 / loopback / link-local / 组播 + IPv6 本地段 | 与内置 `RULE-SET,LAN` 等价，可任选其一 |
 
 ## 引用注意事项
 
