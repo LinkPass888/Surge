@@ -3,7 +3,7 @@
 ### Apple 推送修复
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_APNs.list
 
-### Telegram（汇总版）
+### Telegram
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram.list
 
 ### TikTok
