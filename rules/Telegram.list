@@ -1,16 +1,9 @@
 # NAME: Telegram
-# AUTHOR: blackmatrix7, Rabbit-Spec
-# SOURCES: https://github.com/blackmatrix7/ios_rule_script and https://github.com/Rabbit-Spec/Surge
-# UPDATED: 2026-12-04
-# DOMAIN: 3
-# DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 22
-# IP-ASN: 5
-# IP-CIDR: 14
-# IP-CIDR6: 7
-# TOTAL: 52
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 43
+# IP 段按 Telegram 官方 CIDR 合并；nicegram 关键词移除
 
-# Existing rules retained; unique Rabbit-Spec rules appended after exact-match deduplication.
 DOMAIN,api.imem.app
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,cdn-telegram.org
@@ -35,13 +28,16 @@ DOMAIN-SUFFIX,telesco.pe
 DOMAIN-SUFFIX,tg.dev
 DOMAIN-SUFFIX,tx.me
 DOMAIN-SUFFIX,usercontent.dev
-DOMAIN-KEYWORD,nicegram
+IP-CIDR,5.28.192.0/18,no-resolve
+IP-CIDR,91.105.192.0/23,no-resolve
+IP-CIDR,91.108.0.0/16,no-resolve
+IP-CIDR,95.161.64.0/20,no-resolve
 IP-CIDR,109.239.140.0/24,no-resolve
 IP-CIDR,139.59.210.98/32,no-resolve
 IP-CIDR,149.154.160.0/20,no-resolve
+IP-CIDR,185.76.151.0/24,no-resolve
+IP-CIDR,194.221.250.50/32,no-resolve
 IP-CIDR,196.55.216.167/32,no-resolve
-IP-CIDR,5.28.192.0/18,no-resolve
-IP-CIDR,91.108.0.0/16,no-resolve
 IP-CIDR6,2001:67c:4e8::/48,no-resolve
 IP-CIDR6,2001:b28:f23c::/47,no-resolve
 IP-CIDR6,2001:b28:f23f::/48,no-resolve
@@ -51,17 +47,3 @@ IP-ASN,44907,no-resolve
 IP-ASN,59930,no-resolve
 IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
-
-# ======= Rabbit-Spec additions =======
-DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
-IP-CIDR,91.105.192.0/23,no-resolve
-IP-CIDR,91.108.4.0/22,no-resolve
-IP-CIDR,91.108.8.0/21,no-resolve
-IP-CIDR,91.108.16.0/21,no-resolve
-IP-CIDR,91.108.56.0/22,no-resolve
-IP-CIDR,95.161.64.0/20,no-resolve
-IP-CIDR,185.76.151.0/24,no-resolve
-IP-CIDR,194.221.250.50/32,no-resolve
-IP-CIDR6,2001:b28:f23d::/48,no-resolve
-IP-CIDR6,2001:b28:f23c::/48,no-resolve
-IP-CIDR6,2a0a:f280::/32,no-resolve
