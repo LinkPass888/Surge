@@ -71,9 +71,4 @@ RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCID
 RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Lan.list,DIRECT
 ```
 
-### 兜底
-```ini
-FINAL,漏网之鱼,dns-failed
-```
-
 致谢：感谢 blackmatrix7、Rabbit-Spec 与 MagicRule 原作者。
