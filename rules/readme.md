@@ -157,3 +157,67 @@ FINAL,漏网之鱼,dns-failed
 ## 来源与许可
 
 本目录中从 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 同步的 `.list` 文件按原样分发，并保留各文件内的上游来源/作者信息。上游仓库根目录采用 GNU GPL-2.0；本目录附有许可全文：[LICENSE-GPL-2.0.txt](LICENSE-GPL-2.0.txt)。该许可说明针对上述同步自 blackmatrix7 的规则文件；不表示本目录中其他既有文件也来自该项目。
+
+
+## Raw 规则文件直链
+
+以下链接均指向本仓库 `main/rules/` 下的文件，可直接用于 Surge 订阅。默认启用哪一份请看上文；同组备用版本不要同时加载。
+
+### Apple
+- [Apple_All_No_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_All_No_Resolve.list)
+- [Apple_All.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_All.list)
+- [Apple.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple.list)
+- [Apple_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_Resolve.list)
+- [Apple_Domain.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_Domain.list)
+
+### China
+- [China_All_No_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_All_No_Resolve.list)
+- [China_All.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_All.list)
+- [China.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list)
+- [China_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_Resolve.list)
+- [China_Domain.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_Domain.list)
+
+### ChinaASN
+- [ChinaASN.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaASN.list)
+- [ChinaASN_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaASN_Resolve.list)
+
+### ChinaIPs（ChinaCIDR 的近似替代）
+- [ChinaIPs.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaIPs.list)
+- [ChinaIPs_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaIPs_Resolve.list)
+- [ChinaIPs_No_IPv6.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaIPs_No_IPv6.list)
+- [ChinaIPs_No_IPv6_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaIPs_No_IPv6_Resolve.list)
+
+### Game
+- [Game.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game.list)
+- [Game_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game_Resolve.list)
+
+### GitHub
+- [GitHub.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GitHub.list)
+
+### GlobalMedia
+- [GlobalMedia_All_No_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia_All_No_Resolve.list)
+- [GlobalMedia_All.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia_All.list)
+- [GlobalMedia.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia.list)
+- [GlobalMedia_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia_Resolve.list)
+- [GlobalMedia_Domain.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia_Domain.list)
+
+### LAN
+- [Lan.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Lan.list)
+- [Lan_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Lan_Resolve.list)
+
+### Microsoft
+- [Microsoft.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Microsoft.list)
+
+### Proxy
+- [Proxy_All_No_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_All_No_Resolve.list)
+- [Proxy_All.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_All.list)
+- [Proxy.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list)
+- [Proxy_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_Resolve.list)
+- [Proxy_Domain.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_Domain.list)
+
+### Telegram
+- [Telegram.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram.list)
+- [Telegram_Resolve.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram_Resolve.list)
+
+### TikTok
+- [TikTok.list](https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/TikTok.list)
