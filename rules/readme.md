@@ -1,35 +1,45 @@
 # Surge 规则
 
-### AI
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AIGC.list
-
-### Apple
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple证书验证屏蔽.list
+### Apple 推送修复
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_APNs.list
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple.list
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AppleIntelligence.list
 
-### Messaging
+### Telegram
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram.list
 
-### Streaming and social media
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia.list
+### TikTok
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/TikTok.list
 
-### Games
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game.list
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/王者荣耀国际服.list
+### AIGC
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AIGC.list
 
-### Developer services
+### Game
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game.list
+
+### Apple
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple.list
+
+### GlobalMedia
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia.list
+
+### GitHub
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GitHub.list
+
+### Microsoft
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Microsoft.list
 
-### General proxy
-DOMAIN-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list
+### Proxy
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list
 
-### China and local network
+### 中国大陆域名与 IP
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list
+
+### ChinaASN
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaASN.list
+
+### ChinaCIDR
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCIDR.list
+
+### LAN
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/LAN.list
 
-致谢：[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)、[SukkaW](https://github.com/SukkaW/Surge)、[MagicRule](https://github.com/magical404/MagicRule)、[LinkPass888](https://github.com/LinkPass888/Surge)。
+致谢：[MagicRule](https://github.com/magical404/MagicRule)、[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)。
