@@ -41,3 +41,5 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Chin
 
 ### LAN
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/LAN.list
+
+致谢：感谢各规则原作者。
