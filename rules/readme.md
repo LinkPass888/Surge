@@ -25,7 +25,7 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GitH
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Microsoft.list
 
 ### General proxy
-DOMAIN-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_DomainOnly.list
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list
 
 ### China and local network
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_Domestic.list
