@@ -1,106 +1,8 @@
-.snbforums.com
-.asuswrt-merlin.net
-.caldigit.com
-.onlyfans.com
-.dbrand.com
-.home-assistant.io
-.betterdisplay.pro
-1password.drift.click
-a4e8s8k3.map2.ssl.hwcdn.net
-adobeereg.com
-agb9r0ad.qllfkl.com
-angle.com.tw
-api-p.videomarket.jp
-aurora-customization-usw2.lithium.com
-bbs.boingboing.net
-beck-online.beck.de
-blizzard.nefficient.co.kr
-bybit.ada.support
-cbsi.live.ott.irdeto.com
-cbsplaylistserver.aws.syncbak.com
-cbsservice.aws.syncbak.com
-cdn-spotify-experiments.conductrics.com
-cdn.js7k.com
-cisco.evergage.com
-courses.myecnu.org
-crl.versign.net
-databank.worldbank.org
-datarouter.apps.netherrealm.com
-deribit.cdn.prismic.io
-deutschewelle.h-cdn.com
-dl.begellhouse.com
-elib.maruzen.co.jp
-f3b7q2p3.ssl.hwcdn.net
-faronics.kayako.com
-firstsearch.oclc.org
-github-api.arkoselabs.com
-gitlab-assets.oss-cn-hongkong.aliyuncs.com
-gog-cdn-lumen.secure2.footprint.net
-hb4bbbbb.pmhcjk.com
-holoxx.f5.si
-hpstore.corpmerchandise.com
-hub.slarker.me
-i.jeded.com
-imperial.insendi.com
-licdn.cn.cdn20.com
-link.theplatform.com
-live-patreon-marketing.pantheonsite.io
-medone-education.thieme.com
-muse.jhu.edu
-nbbb1bb7.pmhcjk.com
-ntp-c.colorado.edu
-ntp.time.nl
-ntp0.ntp-servers.net
-ntp1.ntp-servers.net
-ntp1.time.nl
-ntp2.ntp-servers.net
-ntp2.time.nl
-ntp3.ntp-servers.net
-ntp4.ntp-servers.net
-ntp5.ntp-servers.net
-ntp6.ntp-servers.net
-ntp7.ntp-servers.net
-ntppool1.time.nl
-ntppool2.time.nl
-ood.opsource.net
-p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
-public-us-pingsx.api.clonoth.com
-q676790b.pmhcjk.com
-rink.hockeyapp.net
-roovza-launches.appsflyersdk.com
-roovza.inapps.appsflyersdk.com
-roovza.launches.appsflyersdk.com
-roovza.skadsdk.appsflyersdk.com
-rss.4040940.xyz
-rss.datuan.dev
-rss.littlebaby.life
-rss.owo.nz
-rss.wudifeixue.com
-rsshub.asailor.org
-rsshub.email-once.com
-rsshub.henry.wang
-rsshub.isrss.com
-rsshub.ktachibana.party
-rsshub.pseudoyu.com
-rsshub.rss.tips
-rsshub.rssforever.com
-rsshub.umzzz.com
-rsshub.woodland.cafe
-rsshub2.asailor.org
-straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
-supercell.helpshift.com
-ubisoft.siteintercept.qualtrics.com
-ut1-time.colorado.edu
-utcnist.colorado.edu
-utcnist2.colorado.edu
-utcnist3.colorado.edu
-vsmarketplacebadge.apphb.com
-widgets.stripst.com
-wrds-www.wharton.upenn.edu
-ws.audioscrobbler.com
-yangzhi.app
-zftksc.cdn-settings.appsflyersdk.com
-zftksc.launches.appsflyersdk.com
+# NAME: Proxy
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 23460
+# DOMAIN-SET 格式：.example.com 匹配自身及子域；补回 1password.com / unity3d.com / amazonaws.com 等此前被专用集过滤掉的域名
 .000webhost.com
 .01.org
 .02weqj32.com
@@ -258,6 +160,8 @@ zftksc.launches.appsflyersdk.com
 .1lib.tw
 .1password.ca
 .1password.co
+.1password.com
+.1password.community
 .1password.dev
 .1password.eu
 .1password.io
@@ -421,6 +325,7 @@ zftksc.launches.appsflyersdk.com
 .4gamer.net
 .4gamers.com.tw
 .4greedy.com
+.4gtv.tv
 .4hu.one
 .4hu.tv
 .4kporn.xxx
@@ -688,6 +593,7 @@ zftksc.launches.appsflyersdk.com
 .abank.com.mm
 .abb.travel
 .abbywintersfree.com
+.abc.com
 .abc.net.au
 .abc.xyz
 .abclider.com
@@ -695,6 +601,7 @@ zftksc.launches.appsflyersdk.com
 .abebooks.co.uk
 .abebooks.com
 .abellalist.com
+.abema.tv
 .abematv.co.jp
 .abgsp1.buzz
 .abigass.com
@@ -702,6 +609,7 @@ zftksc.launches.appsflyersdk.com
 .aboluowang.com
 .about.me
 .aboutamazon.co.uk
+.aboutamazon.com
 .aboutamazon.com.au
 .aboutamazon.de
 .aboutamazon.es
@@ -930,6 +838,7 @@ zftksc.launches.appsflyersdk.com
 .adobecreativityawards.com
 .adobedc.net
 .adobedemo.com
+.adobedtm.com
 .adobeexchange.com
 .adobeexperienceawards.com
 .adobegov.com
@@ -1070,6 +979,7 @@ zftksc.launches.appsflyersdk.com
 .agefans.com
 .agemys.org
 .agendaweek.com
+.agentclientprotocol.com
 .agilebits.com
 .agnesb.fr
 .agoogleaday.com
@@ -1205,6 +1115,7 @@ zftksc.launches.appsflyersdk.com
 .airmax360.com
 .airport-gov-cn.com
 .airsextube.com
+.airtable.com
 .airuniversity.af.edu
 .airvpn.org
 .airwatchexpress.com
@@ -1264,6 +1175,7 @@ zftksc.launches.appsflyersdk.com
 .akadeem.net
 .akademiye.org
 .akadns.com
+.akadns.net
 .akadns6.net
 .akaeai.com
 .akafms.net
@@ -1610,6 +1522,7 @@ zftksc.launches.appsflyersdk.com
 .amazon.ie
 .amazon.in
 .amazon.it
+.amazon.jobs
 .amazon.jp
 .amazon.lu
 .amazon.nl
@@ -1622,6 +1535,7 @@ zftksc.launches.appsflyersdk.com
 .amazonauthorinsights.com
 .amazonaws-china.com
 .amazonaws.biz
+.amazonaws.com
 .amazonaws.info
 .amazonaws.net
 .amazonaws.org
@@ -1654,6 +1568,8 @@ zftksc.launches.appsflyersdk.com
 .amdfanstore.com
 .amdgaming.com
 .amdigital.co.uk
+.ameba.jp
+.ameblo.jp
 .amediateka.ru
 .americangreencard.com
 .americorps.gov
@@ -1774,6 +1690,7 @@ zftksc.launches.appsflyersdk.com
 .annamilk.com
 .annas-archive.gd
 .annas-archive.gl
+.annas-archive.org
 .annas-archive.pk
 .annualpelvicexam.com
 .annualreviews.org
@@ -1914,6 +1831,7 @@ zftksc.launches.appsflyersdk.com
 .arabysexy.com
 .arabysexy.mobi
 .aranzadi.es
+.arc.net
 .arcadewank.com
 .arcgis.com
 .arcgisonline.com
@@ -2072,6 +1990,8 @@ zftksc.launches.appsflyersdk.com
 .asus.com
 .asuscloud.com
 .asuswebstorage.com
+.asuswrt-merlin.net
+.at
 .at.ua
 .atandt.com
 .atb.su
@@ -2841,6 +2761,7 @@ zftksc.launches.appsflyersdk.com
 .bet365.com
 .betaclouds.net
 .betterbim.com
+.betterdisplay.pro
 .betterexplained.com
 .bettergpt.chat
 .betterhash.net
@@ -4104,7 +4025,6 @@ zftksc.launches.appsflyersdk.com
 .c-span.org
 .c-spanvideo.org
 .c.go-mpulse.net
-.c.mi.com
 .c0930.com
 .c2cx.com
 .c3pool.com
@@ -4133,6 +4053,7 @@ zftksc.launches.appsflyersdk.com
 .caime.xyz
 .cairn.info
 .cairnspost.com.au
+.caldigit.com
 .calebelston.com
 .calendarz.com
 .calgon.at
@@ -5440,6 +5361,7 @@ zftksc.launches.appsflyersdk.com
 .dbgjd.com
 .dbmoscow.ru
 .dbo-dengi.online
+.dbrand.com
 .dcapital.ru
 .dcard.cc
 .dcard.io
@@ -9851,6 +9773,7 @@ zftksc.launches.appsflyersdk.com
 .hollyrandall.com
 .hololens.com
 .holyspiritspeaks.org
+.home-assistant.io
 .home-made-porn-movies.com
 .home-made-videos.com
 .home-sex-tapes.com
@@ -15229,6 +15152,7 @@ zftksc.launches.appsflyersdk.com
 .onlyams.com
 .onlycartoonsex.com
 .onlydudes.com
+.onlyfans.com
 .onlyfanspw.com
 .onlyfreelatinaporn.com
 .onlygayvideo.com
@@ -17464,7 +17388,6 @@ zftksc.launches.appsflyersdk.com
 .rttv.com
 .rttv.ru
 .rtxv.ru
-.ru.ccb.com
 .ruby-lang.org
 .rubygems.org
 .rude.com
@@ -18243,7 +18166,6 @@ zftksc.launches.appsflyersdk.com
 .shopminiusa.com
 .shoppercentre.com
 .shoptraivip.com
-.shortconn.im.qcloud.com
 .shorturl.at
 .shotgridsoftware.com
 .shotgridstudio.com
@@ -18519,6 +18441,7 @@ zftksc.launches.appsflyersdk.com
 .snapvolumes.com
 .snapwebcams.com
 .snbank.ru
+.snbforums.com
 .sngb.ru
 .snjulebu.com
 .snk-corp.co.jp
@@ -20591,6 +20514,7 @@ zftksc.launches.appsflyersdk.com
 .uniswap.org
 .united.ru
 .unity.com
+.unity3d.com
 .universalbeijingresort.com
 .universalhorrorunleashed.com
 .universalkidsresort.com
