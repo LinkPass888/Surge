@@ -1,9 +1,14 @@
+# NAME: 王者荣耀国际服
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 8
+# IP-CIDR 修正为 /32（原 /16 主机位非零，Surge 会解析为 65536 地址的网段）；appsflyersdk.com 移除
+
 DOMAIN-SUFFIX,hok-dr.intlgame.com
 DOMAIN-SUFFIX,hok.intlgame.com
 DOMAIN-SUFFIX,intlgame.com
 DOMAIN-SUFFIX,sgameglobal.com
-DOMAIN-SUFFIX,appsflyersdk.com
-IP-CIDR, 183.192.65.101/16, no-resolve
-IP-CIDR, 43.132.55.55/16, no-resolve
-DOMAIN-SUFFIX,game.eve.mdt.qq.com // Added for: game.eve.mdt.qq.com:8081
-DOMAIN-SUFFIX,sg.galileotelemetry.tencent.com // Added for: sg.galileotelemetry.tencent.com:443
+DOMAIN-SUFFIX,game.eve.mdt.qq.com
+DOMAIN-SUFFIX,sg.galileotelemetry.tencent.com
+IP-CIDR,183.192.65.101/32,no-resolve
+IP-CIDR,43.132.55.55/32,no-resolve
