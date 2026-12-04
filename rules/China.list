@@ -1,17 +1,9 @@
-#########################################
-# Sukka's Ruleset - Domestic Domains
-# Last Updated: 2026-12-03T09:04:02.344Z
-# Size: 863
-# License: AGPL 3.0
-# Homepage: https://ruleset.skk.moe
-# GitHub: https://github.com/SukkaW/Surge
-# Source: https://ruleset.skk.moe/List/non_ip/domestic.conf
-# Filtered: Removed USER-AGENT rules, rules already covered by Proxy_DomainOnly.list, and exact duplicates covered by higher-priority specialized sets
-#
-# This file contains known addresses that are avaliable in the Mainland China.
-#
-#########################################
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# NAME: China
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 887
+# Sukka domestic + 国内常见域名；补充 Sukka 被过滤掉的条目与国产 AI 域名
+
 DOMAIN-SUFFIX,3.cn
 DOMAIN-SUFFIX,6.cn
 DOMAIN-SUFFIX,t.cn
@@ -874,4 +866,32 @@ DOMAIN,cdnstatic.tencentcs.com
 DOMAIN-SUFFIX,kingsoft-office-service.com
 DOMAIN,challenges.cloudflare-cn.com
 DOMAIN-WILDCARD,qhimgs?.com
-################## EOF ##################
+DOMAIN-SUFFIX,msn.cn
+
+# 补充：Sukka domestic 中带注释被过滤掉的国内域名
+DOMAIN-SUFFIX,steamchina.com
+DOMAIN-SUFFIX,work.weixin.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,ocsp.digicert.cn
+DOMAIN-SUFFIX,osgeo.cn
+DOMAIN,cn.download.nvidia.com
+DOMAIN,i.dell.com
+DOMAIN,dl.delivery.mp.microsoft.com
+
+# 补充：国产 AI 服务（直连）
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,moonshot.cn
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,kimi.ai
+DOMAIN-SUFFIX,bigmodel.cn
+DOMAIN-SUFFIX,zhipuai.cn
+DOMAIN-SUFFIX,siliconflow.cn
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qianwen.aliyuncs.com
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,baichuan-ai.com
+DOMAIN-SUFFIX,stepfun.com
+DOMAIN-SUFFIX,lingyiwanwu.com
+DOMAIN-SUFFIX,yi.com
+DOMAIN-SUFFIX,spark.cn
+DOMAIN-SUFFIX,xfyun.cn
