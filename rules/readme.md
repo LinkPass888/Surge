@@ -50,12 +50,14 @@ RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Microsof
 
 ### Proxy
 ```ini
-RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy_All_No_Resolve.list,国际代理
+# 含域名与 IP 规则，使用 RULE-SET
+RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list,国际代理
 ```
 
 ### 中国大陆域名与 IP
 ```ini
-RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_All_No_Resolve.list,DIRECT
+# 含 DOMAIN-KEYWORD，使用 RULE-SET
+RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list,DIRECT
 ```
 
 ### ChinaASN
@@ -70,7 +72,8 @@ RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCID
 
 ### LAN
 ```ini
-RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Lan.list,DIRECT
+# LAN.list 含域名、IPv4 与 IPv6，使用 RULE-SET
+RULE-SET,https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/LAN.list,DIRECT
 ```
 
 致谢：感谢 blackmatrix7、Rabbit-Spec 与 MagicRule 原作者。
