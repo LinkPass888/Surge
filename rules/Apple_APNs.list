@@ -2,12 +2,11 @@
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev/
 # UPDATED: 2026-11-18 22:30:35
-# DOMAIN-SUFFIX: 2
+# DOMAIN-SUFFIX: 1
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 5
 # IP-CIDR6: 4
 
-DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,push.apple.com
 DOMAIN-KEYWORD,apple.com.edgekey.net
 IP-CIDR,17.188.128.0/18,no-resolve

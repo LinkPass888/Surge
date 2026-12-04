@@ -9,13 +9,10 @@
 DOMAIN,genai.apple.com
 
 //Private Relay / iCloud+ 中继（来自Serein1202）
-DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,apple-relay.apple.com
 DOMAIN-SUFFIX,apple-relay.cloudflare.com
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple-relay.akamaized.net
 DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
-DOMAIN-SUFFIX,guzzoni.apple.com
 
 //IP段兜底
 IP-CIDR,17.0.0.0/8,no-resolve

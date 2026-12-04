@@ -8,9 +8,7 @@
 # IP-ASN: 5
 # IP-CIDR: 14
 # IP-CIDR6: 7
-# OR: 1
-# PROCESS-NAME: 5
-# TOTAL: 58
+# TOTAL: 52
 
 # Existing rules retained; unique Rabbit-Spec rules appended after exact-match deduplication.
 DOMAIN,api.imem.app
@@ -53,12 +51,6 @@ IP-ASN,44907,no-resolve
 IP-ASN,59930,no-resolve
 IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
-PROCESS-NAME,nekox.messenger
-PROCESS-NAME,org.telegram.messenger
-PROCESS-NAME,telegram-desktop
-PROCESS-NAME,tw.nekomimi.nekogram
-PROCESS-NAME,xyz.nextalone.nagram
-OR,((IP-ASN,44907,no-resolve),(IP-ASN,59930,no-resolve),(IP-ASN,62014,no-resolve),(IP-ASN,62041,no-resolve),(IP-ASN,211157,no-resolve))
 
 # ======= Rabbit-Spec additions =======
 DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
