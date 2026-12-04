@@ -43,4 +43,4 @@ DOMAIN-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Ch
 ### ChinaCIDR
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCIDR.list
 
-致谢：[Loyalsoldier](https://github.com/Loyalsoldier/surge-rules)、[MagicRule](https://github.com/magical404/MagicRule)、[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)、[SukkaW](https://github.com/SukkaW/Surge)、[LinkPass888](https://github.com/LinkPass888/Surge)。
+致谢：[Loyalsoldier](https://github.com/Loyalsoldier/surge-rules)、[MagicRule](https://github.com/magical404/MagicRule)、[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)、[SukkaW](https://github.com/SukkaW/Surge)。
