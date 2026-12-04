@@ -1,20 +1,17 @@
 # NAME: Apple APNs
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev/
-# UPDATED: 2026-11-18 22:30:35
-# DOMAIN-SUFFIX: 2
-# DOMAIN-KEYWORD: 1
-# IP-CIDR: 5
-# IP-CIDR6: 4
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 12
+# Apple 推送；akadns.net 整体放行过宽，收窄为 push-apple.com.akadns.net
 
-DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,push.apple.com
-DOMAIN-KEYWORD,apple.com.edgekey.net
-IP-CIDR,17.188.128.0/18,no-resolve
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN-SUFFIX,apple.com.edgekey.net
+IP-CIDR,17.57.144.0/22,no-resolve
 IP-CIDR,17.188.20.0/23,no-resolve
+IP-CIDR,17.188.128.0/18,no-resolve
 IP-CIDR,17.249.0.0/16,no-resolve
 IP-CIDR,17.252.0.0/16,no-resolve
-IP-CIDR,17.57.144.0/22,no-resolve
 IP-CIDR6,2403:300:a42::/48,no-resolve
 IP-CIDR6,2403:300:a51::/48,no-resolve
 IP-CIDR6,2620:149:a44::/48,no-resolve
