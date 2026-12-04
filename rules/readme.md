@@ -28,7 +28,7 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Micr
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Proxy.list
 
 ### China and local network
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China_Domestic.list
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/China.list
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/ChinaCIDR.list
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/LAN.list
 
