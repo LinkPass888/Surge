@@ -3,6 +3,9 @@
 ### Apple 推送修复
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_APNs.list
 
+### Apple 证书验证屏蔽
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple证书验证屏蔽.list
+
 ### Telegram
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Telegram.list
 
@@ -14,9 +17,13 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AIGC
 
 ### Game
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game.list
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/王者荣耀国际服.list
 
 ### Apple
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple.list
+
+### Apple Intelligence
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AppleIntelligence.list
 
 ### GlobalMedia
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia.list
@@ -39,4 +46,4 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Chin
 ### LAN
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/LAN.list
 
-致谢：[MagicRule](https://github.com/magical404/MagicRule)、[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)。
+致谢：[MagicRule](https://github.com/magical404/MagicRule)、[Rabbit-Spec](https://github.com/Rabbit-Spec/Surge)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)、[SukkaW](https://github.com/SukkaW/Surge)、[LinkPass888](https://github.com/LinkPass888/Surge)。
