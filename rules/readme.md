@@ -15,11 +15,11 @@ RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/AIGC
 ### Game
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Game.list
 
-### Apple 全量服务
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple_All_No_Resolve.list
+### Apple
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/Apple.list
 
 ### GlobalMedia
-RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia_All_No_Resolve.list
+RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GlobalMedia.list
 
 ### GitHub
 RULE-SET — https://raw.githubusercontent.com/LinkPass888/Surge/main/rules/GitHub.list
