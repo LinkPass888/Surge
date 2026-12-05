@@ -1,0 +1,13 @@
+#!name=次元城 cycani 登录态注入
+#!desc=让 Kazumi 直接播放次元城。请求侧剥掉缓存校验头避免 304 无 body，响应侧把登录态注入播放页 HTML，页面自己拿 token 调 play-url 取直链，Kazumi 端零改动。
+#!author=Linkpass888
+#!category=应用增强
+#!arguments=username,password
+#!arguments-desc=填写次元城 (www.cycani.org) 的账号和密码，用于自动换取播放 token。建议使用独立小号。
+
+[Script]
+cycani-nocache = type=http-request,pattern=^https?://(www\.)?cycani\.org/anime/\d+/play/,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/cycani-nocache.js
+cycani-auth = type=http-response,pattern=^https?://(www\.)?cycani\.org/anime/\d+/play/,requires-body=true,max-size=1048576,timeout=30,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/cycani-auth.js,argument="{{{username}}}|{{{password}}}"
+
+[MITM]
+hostname = %APPEND% www.cycani.org
