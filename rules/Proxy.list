@@ -1,7 +1,7 @@
 # NAME: Proxy
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 23460
+# TOTAL: 23412
 # DOMAIN-SET 格式：.example.com 匹配自身及子域；补回 1password.com / unity3d.com / amazonaws.com 等此前被专用集过滤掉的域名
 .000webhost.com
 .01.org
@@ -740,7 +740,6 @@
 .adidas-group.ca
 .adidas-group.com
 .adidas.ae
-.adidas.at
 .adidas.be
 .adidas.bh
 .adidas.ca
@@ -800,7 +799,6 @@
 .adidashockey.com
 .adidasmotorsport.com
 .adidassailing.com
-.adidasspecialtysports.at
 .adidasspecialtysports.be
 .adidasspecialtysports.co.uk
 .adidasspecialtysports.cz
@@ -1029,7 +1027,6 @@
 .airbnb.ae
 .airbnb.al
 .airbnb.am
-.airbnb.at
 .airbnb.az
 .airbnb.ba
 .airbnb.be
@@ -1120,7 +1117,6 @@
 .airvpn.org
 .airwatchexpress.com
 .airwatchqa.com
-.airwick.at
 .airwick.be
 .airwick.ca
 .airwick.ch
@@ -1285,7 +1281,6 @@
 .alibabacloudsso.com
 .alicloud.com
 .alienware.ae
-.alienware.at
 .alienware.be
 .alienware.biz
 .alienware.ca
@@ -1367,7 +1362,6 @@
 .alohatube.com
 .alotporn.com
 .alphabet.asia
-.alphabet.at
 .alphabet.be
 .alphabet.biz
 .alphabet.ch
@@ -1646,7 +1640,6 @@
 .andysparis.com
 .anexia-engine.com
 .anexia-it.com
-.anexia.at
 .anexia.com
 .anfutong.com
 .angel-gto.com
@@ -3058,7 +3051,6 @@
 .blogspot.cf
 .blogspot.ch
 .blogspot.cl
-.blogspot.co.at
 .blogspot.co.id
 .blogspot.co.il
 .blogspot.co.ke
@@ -3213,7 +3205,6 @@
 .bmw-clubs-international.com
 .bmw-connected-drive.com
 .bmw-connecteddrive.ae
-.bmw-connecteddrive.at
 .bmw-connecteddrive.be
 .bmw-connecteddrive.bg
 .bmw-connecteddrive.ca
@@ -3295,7 +3286,6 @@
 .bmw-motorrad-now-or-never.com
 .bmw-motorrad-service-inclusive.com
 .bmw-motorrad-test-ride.com
-.bmw-motorrad.at
 .bmw-motorrad.be
 .bmw-motorrad.bg
 .bmw-motorrad.bh
@@ -3392,7 +3382,6 @@
 .bmw-yeg.ca
 .bmw-yemen.com
 .bmw.am
-.bmw.at
 .bmw.az
 .bmw.ba
 .bmw.bb
@@ -3497,7 +3486,6 @@
 .bmw.ua
 .bmw.uz
 .bmw.vn
-.bmwarchiv.at
 .bmwarchiv.de
 .bmwartjourney.com
 .bmwasia.com
@@ -3526,7 +3514,6 @@
 .bmwgroup-plants.com
 .bmwgroup-posdigital.com
 .bmwgroup-werke.com
-.bmwgroup.at
 .bmwgroup.com
 .bmwgroup.jobs
 .bmwgroup.net
@@ -4056,7 +4043,6 @@
 .caldigit.com
 .calebelston.com
 .calendarz.com
-.calgon.at
 .calgon.be
 .calgon.ch
 .calgon.co.uk
@@ -4146,7 +4132,6 @@
 .canon-ois.qa
 .canon-se.com.tw
 .canon.am
-.canon.at
 .canon.az
 .canon.ba
 .canon.be
@@ -5441,7 +5426,6 @@
 .dell
 .dell.ac
 .dell.am
-.dell.at
 .dell.az
 .dell.be
 .dell.bg
@@ -5642,7 +5626,6 @@
 .detodosparatodos.org
 .detpress.com
 .dettol-prize.com
-.dettol.at
 .dettol.be
 .dettol.ch
 .dettol.cl
@@ -6157,7 +6140,6 @@
 .durex-shop.ch
 .durex-shopline.com
 .durex-slovenia.si
-.durex.at
 .durex.be
 .durex.cl
 .durex.co.id
@@ -6303,7 +6285,6 @@
 .ebay-stories.com
 .ebay-us.com
 .ebay-vacation.com
-.ebay.at
 .ebay.be
 .ebay.ca
 .ebay.ch
@@ -7601,7 +7582,6 @@
 .fineartteens.com
 .finenike.com
 .finevids.xxx
-.finish.at
 .finish.bg
 .finish.co.kr
 .finish.co.nz
@@ -8428,7 +8408,6 @@
 .getsync.com
 .gettr.com
 .gettyimages.ae
-.gettyimages.at
 .gettyimages.be
 .gettyimages.ca
 .gettyimages.ch
@@ -8751,7 +8730,6 @@
 .google.al
 .google.am
 .google.as
-.google.at
 .google.az
 .google.ba
 .google.be
@@ -10291,7 +10269,6 @@
 .icq-phone.com
 .icq-phone.org
 .icq.asia
-.icq.at
 .icq.biz
 .icq.com
 .icq.de
@@ -10442,7 +10419,6 @@
 .ikanhm.xyz
 .ikanmh.xyz
 .ikea.ae
-.ikea.at
 .ikea.au
 .ikea.be
 .ikea.bg
@@ -10450,7 +10426,6 @@
 .ikea.ca
 .ikea.ch
 .ikea.cl
-.ikea.co.at
 .ikea.co.ca
 .ikea.co.de
 .ikea.co.id
@@ -10784,7 +10759,6 @@
 .intel.ag
 .intel.ai
 .intel.ar
-.intel.at
 .intel.az
 .intel.ba
 .intel.bg
@@ -12236,7 +12210,6 @@
 .link.com
 .link2galleries.com
 .link69.com
-.linkedin.at
 .linkedin.com
 .linkjunkies.com
 .linkshit.com
@@ -12671,7 +12644,6 @@
 .mastercad.com
 .mastercard-email.com
 .mastercard.ae
-.mastercard.at
 .mastercard.az
 .mastercard.ba
 .mastercard.be
@@ -13271,7 +13243,6 @@
 .mini-bahrain.com
 .mini-bosnia.com
 .mini-clubs-international.com
-.mini-connected.at
 .mini-connected.be
 .mini-connected.ch
 .mini-connected.co.uk
@@ -13316,7 +13287,6 @@
 .mini-windsor.ca
 .mini-windsor.com
 .mini.am
-.mini.at
 .mini.be
 .mini.bg
 .mini.by
@@ -13623,7 +13593,6 @@
 .modeltv.com
 .modernchinastudies.org
 .modernwarships.com
-.modoo.at
 .modperl.pl
 .modrinth.com
 .modular.im
@@ -14855,7 +14824,6 @@
 .nurgay.to
 .nurgo-software.com
 .nuro.jp
-.nurofen.at
 .nurofen.bg
 .nurofen.co.il
 .nurofen.co.nz
@@ -14894,10 +14862,8 @@
 .nuvid.com
 .nvdst.com
 .nvidia.asia
-.nvidia.at
 .nvidia.be
 .nvidia.ch
-.nvidia.co.at
 .nvidia.co.in
 .nvidia.co.jp
 .nvidia.co.kr
@@ -15867,13 +15833,11 @@
 .pinkvelvetvault.com
 .pinkworld.com
 .pinoy-n.com
-.pinterest.at
 .pinterest.be
 .pinterest.ca
 .pinterest.ch
 .pinterest.cl
 .pinterest.co
-.pinterest.co.at
 .pinterest.co.in
 .pinterest.co.kr
 .pinterest.co.nz
@@ -17726,7 +17690,6 @@
 .secomtrust.net
 .second-ns.com
 .second-ns.de
-.secondns.at
 .secret-flirt-hub.com
 .secretbabes.co.uk
 .secretchina.com
@@ -18166,7 +18129,6 @@
 .shopminiusa.com
 .shoppercentre.com
 .shoptraivip.com
-.shorturl.at
 .shotgridsoftware.com
 .shotgridstudio.com
 .shotguncloud.com
@@ -18534,7 +18496,6 @@
 .sony-promotion.eu
 .sony-semicon.co.jp
 .sony-semicon.com
-.sony.at
 .sony.ba
 .sony.be
 .sony.bg
@@ -18829,7 +18790,6 @@
 .star-conflict.com
 .starbucks-stars.com
 .starbucks.ad
-.starbucks.at
 .starbucks.be
 .starbucks.bg
 .starbucks.ca
@@ -18989,7 +18949,6 @@
 .streamporn.pw
 .streamsex.com
 .streetmeatasia.com
-.strepsils.at
 .strepsils.ch
 .strepsils.co.kr
 .strepsils.co.nz
@@ -20684,7 +20643,6 @@
 .vamzakaz.ru
 .vanadium.app
 .vancouverbmwretailers.ca
-.vanish.at
 .vanish.be
 .vanish.ch
 .vanish.cl
@@ -20754,7 +20712,6 @@
 .vecchiescopate.casa
 .vector.im
 .veed.io
-.veet.at
 .veet.be
 .veet.ca
 .veet.ch
@@ -20893,7 +20850,6 @@
 .vezet.ru
 .vfabric.net
 .vfbank.ru
-.vfsco.at
 .vfsco.be
 .vfsco.bg
 .vfsco.ca
@@ -21134,7 +21090,6 @@
 .visadigitalconcierge.com
 .visadns.com
 .visadpsonline.us
-.visaeurope.at
 .visaeurope.ch
 .visaeurope.lu
 .visaeurope.si
@@ -21300,7 +21255,6 @@
 .volvo.com
 .volvo.se
 .volvobrandshop.com
-.volvobuses.at
 .volvobuses.be
 .volvobuses.ca
 .volvobuses.ch
@@ -21381,7 +21335,6 @@
 .volvotrucks.ae
 .volvotrucks.al
 .volvotrucks.am
-.volvotrucks.at
 .volvotrucks.az
 .volvotrucks.ba
 .volvotrucks.be
@@ -22795,7 +22748,6 @@
 .yahoo.ae
 .yahoo.am
 .yahoo.as
-.yahoo.at
 .yahoo.az
 .yahoo.ba
 .yahoo.be
