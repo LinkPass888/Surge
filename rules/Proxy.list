@@ -1,7 +1,7 @@
 # NAME: Proxy
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 23410
+# TOTAL: 23405
 # DOMAIN-SET 格式：.example.com 匹配自身及子域；补回 1password.com / unity3d.com / amazonaws.com 等此前被专用集过滤掉的域名
 .000webhost.com
 .01.org
@@ -9246,11 +9246,6 @@
 .handjobhub.com
 .handjobtube4free.com
 .hangout
-.hanime.me
-.hanime.tv
-.hanime.xxx
-.hanime.xyz
-.hanimeone.me
 .hanr-bao.mom
 .hanzhen.xmulib.org
 .hao21.xyz

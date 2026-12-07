@@ -1,7 +1,7 @@
 # NAME: GlobalMedia
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 2212
+# TOTAL: 2217
 # AI 域名已剥离到 AIGC；爱奇艺国内 CDN IP 移除；spotify/youtube/tiktokcdn 泛关键词改为精确域名
 # DOMAIN-KEYWORD,spotify → 精确域名
 # DOMAIN-KEYWORD,tiktokcdn → 精确域名
@@ -547,6 +547,11 @@ DOMAIN-SUFFIX,gorin.jp
 DOMAIN-SUFFIX,haiwaikan.com
 DOMAIN-SUFFIX,hanime1.com
 DOMAIN-SUFFIX,hanime1.me
+DOMAIN-SUFFIX,hanime.me
+DOMAIN-SUFFIX,hanime.tv
+DOMAIN-SUFFIX,hanime.xxx
+DOMAIN-SUFFIX,hanime.xyz
+DOMAIN-SUFFIX,hanimeone.me
 DOMAIN-SUFFIX,happyon.jp
 DOMAIN-SUFFIX,hath.network
 DOMAIN-SUFFIX,hayabusa.dev
