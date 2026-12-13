@@ -1,7 +1,8 @@
 # NAME: Microsoft
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 85
+# TOTAL: 84
+# 2026-12-13 收窄：删除 Akamai 通用后缀 edgesuite.net
 # DOMAIN-KEYWORD,microsoft 已移除（会吞掉 Copilot 等域名）；msn.cn 国内站点移至直连
 
 DOMAIN-SUFFIX,aadrm.com
@@ -20,7 +21,6 @@ DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,bingapis.com
 DOMAIN-SUFFIX,cloudapp.net
 DOMAIN-SUFFIX,cloudappsecurity.com
-DOMAIN-SUFFIX,edgesuite.net
 DOMAIN-SUFFIX,gfx.ms
 DOMAIN-SUFFIX,hotmail.com
 DOMAIN-SUFFIX,live.com

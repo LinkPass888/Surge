@@ -1,7 +1,8 @@
 # NAME: GlobalMedia
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 830
+# TOTAL: 827
+# 2026-12-13 收窄：删除 amazonaws.com/.co.uk、firebaseio.com 通用后缀
 # AI 域名已剥离到 AIGC；爱奇艺国内 CDN IP 移除；spotify/youtube/tiktokcdn 泛关键词改为精确域名
 # DOMAIN-KEYWORD,spotify → 精确域名
 # DOMAIN-KEYWORD,tiktokcdn → 精确域名
@@ -55,8 +56,6 @@ DOMAIN-SUFFIX,aiv-cdn.net
 DOMAIN-SUFFIX,aiv-delivery.net
 DOMAIN-SUFFIX,akamaized.net
 DOMAIN-SUFFIX,amazon.jobs
-DOMAIN-SUFFIX,amazonaws.co.uk
-DOMAIN-SUFFIX,amazonaws.com
 DOMAIN-SUFFIX,amazonprimevideos.com
 DOMAIN-SUFFIX,amazontools.com
 DOMAIN-SUFFIX,amazontours.com
@@ -261,7 +260,6 @@ DOMAIN-SUFFIX,f1play.com
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,fetnet.net
 DOMAIN-SUFFIX,findyourlimits.com
-DOMAIN-SUFFIX,firebaseio.com
 DOMAIN-SUFFIX,fls-na.amazon.com
 DOMAIN-SUFFIX,flxvpn.net
 DOMAIN-SUFFIX,formula1.com
