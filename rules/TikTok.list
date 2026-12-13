@@ -1,7 +1,8 @@
 # NAME: TikTok
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 30
+# TOTAL: 29
+# 2026-12-13 删除过宽的 DOMAIN-KEYWORD,tiktok
 
 DOMAIN,lf16-effectcdn.byteeffecttos-g.com
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com
@@ -31,5 +32,4 @@ DOMAIN-SUFFIX,tiktokmusic.app
 DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,tiktokv.us
 DOMAIN-SUFFIX,ttwebview.com
-DOMAIN-KEYWORD,tiktok
 DOMAIN-SUFFIX,byteoversea.com
