@@ -1,7 +1,7 @@
 # NAME: China
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 109698
+# TOTAL: 109619
 # DOMAIN-SET 格式：.example.com 匹配自身及子域
 # 数据源：Loyalsoldier/surge-rules direct.txt（accelerated-domains.china + apple-list + google-cn 等），
 # 加上 Sukka domestic 独有项与国产 AI 域名。手动同步，不自动更新。
@@ -11196,13 +11196,10 @@
 .amonxu.com
 .amoydxmed.com
 .amp-api-edge.apps.apple.com
-.amp-api-edge.music.apple.com
 .amp-api-search-edge.apps.apple.com
 .amp-api-updates.apps.apple.com
 .amp-api.apps.apple.com
 .amp-api.media.apple.com
-.amp-api.music.apple.com
-.amp-api.podcasts.apple.com
 .amp-intl.com
 .ampcn.com
 .amperobots.com
@@ -11670,8 +11667,6 @@
 .aochengcdn.com
 .aocslb.com
 .aocter.net
-.aod-ssl.itunes.apple.com
-.aod.itunes.apple.com
 .aodabo.tech
 .aodaliyaqianzheng.com
 .aodbw.com
@@ -11976,7 +11971,6 @@
 .apptao.com
 .apptaxi.net
 .apptrackerlink.com
-.apptrailers.itunes.apple.com
 .appubang.com
 .appublisher.com
 .appurl.cc
@@ -13117,7 +13111,6 @@
 .bafangjuhe.com
 .bafangwy.com
 .baful.net
-.bag.itunes.apple.com
 .bagevent.com
 .bags163.com
 .bagsnet.com
@@ -16485,7 +16478,6 @@
 .bookgew.com
 .booking001.com
 .bookingtee.com
-.bookkeeper.itunes.apple.com
 .booknest.net
 .bookof.com
 .bookqi.com
@@ -22235,7 +22227,6 @@
 .clicksun.net
 .clickwifi.net
 .clidone.com
-.client-api.itunes.apple.com
 .client51.com
 .clientflow.apple.com
 .clifford-hospital.org
@@ -22515,7 +22506,6 @@
 .cm233.com
 .cm3721.com
 .cm442.com
-.cma.itunes.apple.com
 .cmacredit.org
 .cmakaoj.com
 .cmanuf.com
@@ -25411,7 +25401,6 @@
 .ctdcn.com
 .ctdisk.com
 .ctdns.net
-.ctdsb.clouddiffuse.xyz
 .ctdsb.com
 .ctdsb.net
 .ctdzsk.com
@@ -29234,7 +29223,6 @@
 .downkuai.com
 .download.developer.apple.com
 .download.windowsupdate.com
-.downloaddispatch.itunes.apple.com
 .downloads.ltd
 .downok.com
 .downos.com
@@ -31524,7 +31512,6 @@
 .enterdesk.com
 .enterdesk.net
 .enthalpy.space
-.entitlements-edge.itunes.apple.com
 .entive.com
 .entstudy.com
 .enuomachinery.net
@@ -34348,7 +34335,6 @@
 .fphs.cc
 .fphs5.com
 .fpi-inc.com
-.fpinit.itunes.apple.com
 .fpliu.com
 .fpsace.com
 .fpsjk.com
@@ -37495,7 +37481,6 @@
 .goforandroid.com
 .gofreeplay.com
 .gofrp.org
-.gog.qtlglb.com
 .gogbuy.com
 .gogo.so
 .gogo123.com
@@ -43406,7 +43391,6 @@
 .hellodive.com
 .hellof1.com
 .helloflask.com
-.hellofontpreview.oss-cn-beijing.aliyuncs.com
 .hellogame.net
 .hellogithub.com
 .hellogitlab.com
@@ -43430,7 +43414,6 @@
 .hellotyping.com
 .helloweba.net
 .hellowebfont.com
-.hellowebfonts.oss-cn-beijing.aliyuncs.com
 .hellowgame.com
 .helloworld.net
 .helloxkb.com
@@ -49691,7 +49674,6 @@
 .inad.com
 .inadvanceof.com
 .inaink.com
-.inappcheck.itunes.apple.com
 .inav.site
 .inbeing.net
 .inbilin.com
@@ -49819,7 +49801,6 @@
 .init-s01st.push.apple.com
 .init.ess.apple.com
 .init.gc.apple.com
-.init.itunes.apple.com
 .initaa.com
 .initac.com
 .initaf.com
@@ -50073,7 +50054,6 @@
 .ios222.com
 .ios28.com
 .ios98.com
-.iosapps.itunes.apple.com
 .iosapps.itunes.g.aaplimg.com
 .iosask.com
 .ioser.fun
@@ -54092,7 +54072,6 @@
 .js-aeg.com
 .js-aerfa.com
 .js-cct.com
-.js-cdn.music.apple.com
 .js-cxjt.com
 .js-dw.com
 .js-emap.com
@@ -56894,7 +56873,6 @@
 .klyang.com
 .klzhlogistics.com
 .km.com
-.km.support.apple.com
 .km10z.net
 .km169.net
 .km1818.com
@@ -64410,7 +64388,6 @@
 .misaka.center
 .misakamoe.com
 .misall.com
-.misc-assets.itunes.apple.com
 .miscd.com
 .mishang.com
 .mishangkeji.com
@@ -65529,8 +65506,6 @@
 .musiceol.com
 .musicgw.com
 .musiclemon.net
-.musicstatus.itunes.apple.com
-.musicstatus.music.apple.com
 .musiness.vip
 .muslimwww.com
 .mussgirl.store
@@ -65583,7 +65558,6 @@
 .mvad.com
 .mvashanghai.org
 .mvhere.com
-.mvod.itunes.apple.com
 .mvorgexv.com
 .mvote.net
 .mvpdj.com
@@ -65720,7 +65694,6 @@
 .myanmarembassy.com
 .myanmarembassybeijing.com
 .myapp.com
-.myapp.itunes.apple.com
 .myapp.ltd
 .myaqsh.com
 .myarena7.com
@@ -66078,7 +66051,6 @@
 .mzsmn.com
 .mzsrmyy.com
 .mzssysmyxgs.com
-.mzstorekit.itunes.apple.com
 .mzsvn.com
 .mztgame.com
 .mztspa.com
@@ -68395,7 +68367,6 @@
 .noxgroup.com
 .noxxxx.com
 .noyes88.com
-.np-edge.itunes.apple.com
 .np176.com
 .npbeta.com
 .npc233.com
@@ -68559,21 +68530,7 @@
 .ntlnrtx.com
 .ntmlxm.com
 .ntmyexp.com
-.ntp.aliyun.com
-.ntp.tencent.com
-.ntp1.aliyun.com
-.ntp1.tencent.com
 .ntp123.com
-.ntp2.aliyun.com
-.ntp2.tencent.com
-.ntp3.aliyun.com
-.ntp3.tencent.com
-.ntp4.aliyun.com
-.ntp4.tencent.com
-.ntp5.aliyun.com
-.ntp5.tencent.com
-.ntp6.aliyun.com
-.ntp7.aliyun.com
 .ntpcb.com
 .ntpcn.com
 .ntpharma.com
@@ -69697,7 +69654,6 @@
 .osw3c.com
 .oswhy.com
 .osx.cx
-.osxapps.itunes.apple.com
 .osxapps.itunes.g.aaplimg.com
 .osxxy.com
 .osyunwei.com
@@ -69953,31 +69909,20 @@
 .p0431.com
 .p04e.com
 .p0y.com
-.p1-juejin.byteimg.com
 .p1.com
 .p12345.com
-.p2-juejin.byteimg.com
 .p2cdn.com
 .p2hp.com
 .p2p001.com
 .p2peye.com
 .p2psearchers.com
-.p3-juejin.byteimg.com
-.p3-novel.byteimg.com
-.p4-juejin.byteimg.com
 .p4pp.com
-.p5-juejin.byteimg.com
 .p555.cc
 .p5w.net
-.p6-juejin.byteimg.com
-.p6-novel.byteimg.com
 .p6air.com
 .p6sai.com
-.p7-juejin.byteimg.com
-.p8-juejin.byteimg.com
 .p80.net
 .p8games.com
-.p9-juejin.byteimg.com
 .p96q3p1m93.world
 .p99998888.com
 .pa.ci
@@ -70469,9 +70414,7 @@
 .pcz.net
 .pczhi.com
 .pd-italent.com
-.pd-nk.itunes.apple.com
 .pd-sts.com
-.pd.itunes.apple.com
 .pd120.com
 .pd17.com
 .pdai.tech
@@ -71225,10 +71168,7 @@
 .platinum-traveller.com
 .platinumchina.com
 .play-analytics.com
-.play-edge.itunes.apple.com
 .play.craft.moe
-.play.itunes.apple.com
-.play.music.apple.com
 .play68.com
 .play700.com
 .play920.com
@@ -71363,7 +71303,6 @@
 .pocsuite.org
 .podcast.xyz
 .podcasts.apple.com
-.podcasts.itunes.apple.com
 .podfest.tech
 .podinns.com
 .podjiasu.org
@@ -74855,7 +74794,6 @@
 .radiate-electronics.com
 .radida.com
 .radilush.com
-.radio.itunes.apple.com
 .radio1964.com
 .radio366.com
 .radiotj.com
@@ -77954,8 +77892,6 @@
 .sdzx.net
 .sdzydfy.com
 .sdzzdzkj.com
-.se-edge.itunes.apple.com
-.se2.itunes.apple.com
 .sea-group.org
 .sea-gullmall.com
 .seaarea.com
@@ -77982,7 +77918,6 @@
 .seanya.com
 .seanyxie.com
 .seapsoft.com
-.search.itunes.apple.com
 .search616.com
 .searchpstatp.com
 .searchstatic.com
@@ -78308,7 +78243,6 @@
 .seyoo.net
 .seyuma-cn.com
 .sf-airlines.com
-.sf-api-token-service.itunes.apple.com
 .sf-auto.com
 .sf-bearing.com
 .sf-bsd.com
@@ -82382,7 +82316,6 @@
 .sozhen.com
 .sozyb.com
 .sp.cc
-.sp.itunes.apple.com
 .sp168.com
 .sp588.cc
 .sp588.net
@@ -82453,7 +82386,6 @@
 .speedws.com
 .speedws.info
 .speedws.org
-.speedysub.music.apple.com
 .speedzonerc.com
 .speiyou.com
 .sperogenix.com
@@ -82785,7 +82717,6 @@
 .st-fg.com
 .st-jzx.com
 .st-recovery.com
-.st.dl.pinyuncloud.com
 .st001.com
 .st12121.net
 .st123.com
@@ -83036,7 +82967,6 @@
 .streamax.com
 .streamaxtech.com
 .streamcomputing.com
-.streamingaudio.itunes.apple.com
 .streamlake.com
 .streamlakeapi.com
 .streammetal.com
@@ -83065,7 +82995,6 @@
 .studioartiz.com
 .studstu.com
 .study-cloud.com
-.study.163.com
 .study163.com
 .studyems.com
 .studyez.com
@@ -83103,7 +83032,6 @@
 .stzzx.com
 .su-jiao.com
 .su-long.com
-.su.itunes.apple.com
 .suaee.com
 .suan5.com
 .suanbanyun.com
@@ -84159,7 +84087,6 @@
 .syn029.com
 .synacast.com
 .synball.com
-.sync.itunes.apple.com
 .syncedoffplanet.com
 .syncozymes.com
 .syngars.com
@@ -86556,7 +86483,6 @@
 .tezhongzhuangbei.com
 .tezign.com
 .tf-bm.com
-.tf-feedback.itunes.apple.com
 .tf.wiki
 .tf56.com
 .tfauto.net
@@ -87221,7 +87147,6 @@
 .time-weekly.com
 .time-year.com
 .time.amazonaws.cn
-.time.izatcloud.net
 .time163.com
 .timecha.com
 .timecloud.us
@@ -90088,7 +90013,6 @@
 .unitweld.com
 .unitymanual.com
 .univ-bio.com
-.universal-activity-service.itunes.apple.com
 .university-hr.com
 .uniview.com
 .univista-isg.com
@@ -90201,7 +90125,6 @@
 .upma.site
 .upnono.com
 .upowerchain.com
-.upp.itunes.apple.com
 .uppershop.hk
 .upppt.com
 .upqzfile.com
@@ -95402,7 +95325,6 @@
 .www.epsonconnect.com
 .www.gov.mo
 .www.htc.com
-.www.support.apple.com
 .www.vive.com
 .www100789.com
 .www9912.com
@@ -99932,7 +99854,6 @@
 .xz-juming.com
 .xz-soft.com
 .xz.com
-.xz.pphimalayanrt.com
 .xz325.com
 .xz3733.com
 .xz6.com

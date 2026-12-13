@@ -13,6 +13,7 @@
 | **SkyQueueBypass.sgmodule** | Sky光·遇插队进入 |
 | **iKuuu签到.sgmodule** | iKuuu 签到 |
 | **广汽本田屏蔽更新.sgmodule** | 广汽本田 App 更新屏蔽 |
+| **TestFlight监控.sgmodule** | TestFlight 公测名额监控 |
 
 ## 使用方法
 

@@ -1,0 +1,9 @@
+#!name=TestFlight 公测监控
+#!desc=定时检查 TestFlight 公测名额，有空位时发通知。appkey 填 join 链接后的代码，多个用英文逗号分隔。
+#!author=LinkPass888
+#!category=定时任务
+#!arguments=appkey,cronexp:*/15 * * * *
+#!arguments-desc=appkey：TestFlight join 链接后的代码，多个用英文逗号分隔。cronexp：检查间隔的 cron 表达式，默认每 15 分钟。
+
+[Script]
+TestFlight监控 = type=cron,cronexp="{{{cronexp}}}",wake-system=1,timeout=10,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/testflight.js,script-update-interval=0,argument="{{{appkey}}}"

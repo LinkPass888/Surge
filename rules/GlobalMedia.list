@@ -1,7 +1,7 @@
 # NAME: GlobalMedia
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 2217
+# TOTAL: 2215
 # AI 域名已剥离到 AIGC；爱奇艺国内 CDN IP 移除；spotify/youtube/tiktokcdn 泛关键词改为精确域名
 # DOMAIN-KEYWORD,spotify → 精确域名
 # DOMAIN-KEYWORD,tiktokcdn → 精确域名
@@ -1300,8 +1300,6 @@ DOMAIN-KEYWORD,ttvnw
 DOMAIN-KEYWORD,tvbanywhere
 DOMAIN-KEYWORD,uk-live
 DOMAIN-KEYWORD,voddazn
-DOMAIN-SUFFIX,yt3.ggpht.com
-DOMAIN-SUFFIX,redirector.googlevideo.com
 IP-CIDR,1.37.35.6/32,no-resolve
 IP-CIDR,1.201.0.0/24,no-resolve
 IP-CIDR,8.28.124.0/23,no-resolve

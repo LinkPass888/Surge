@@ -1,7 +1,7 @@
 # NAME: AIGC
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 399
+# TOTAL: 381
 # OpenAI / Claude / Gemini / Grok / Perplexity / Cursor / Copilot / 国产 AI；IP-ASN 14061/20473 为共宿主 ASN
 
 DOMAIN-SUFFIX,cursor.com
@@ -368,24 +368,6 @@ DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
 DOMAIN-SUFFIX,zed.dev
 DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net
-DOMAIN,aicode.googleapis.com
-DOMAIN,aida.googleapis.com
-DOMAIN,aisandbox-pa.googleapis.com
-DOMAIN,alkalicore-pa.clients6.google.com
-DOMAIN,alkalimakersuite-pa.clients6.google.com
-DOMAIN,antigravity-unleash.goog
-DOMAIN,antigravity.google
-DOMAIN,appsgenaiserver-pa.clients6.google.com
-DOMAIN,api.jetbrains.ai
-DOMAIN,bridge.claudeusercontent.com
-DOMAIN,claude.site
-DOMAIN,cloud.zed.dev
-DOMAIN,gateway.ai.cloudflare.com
-DOMAIN,jules.google.com
-DOMAIN,openrouter.ai
-DOMAIN,robinfrontend-pa.googleapis.com
-DOMAIN,server.codeium.com
-DOMAIN,server.self-serve.windsurf.com
 DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com
