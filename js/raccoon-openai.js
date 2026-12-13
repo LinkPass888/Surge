@@ -385,7 +385,8 @@ function finishCheckin(token, grantNote, claimState, cb) {
       } else if (!isNaN(claimablePts)) {
         r.title = "小浣熊待手动领取";
         r.subtitle = "今日 " + claimablePts + " 分可领，需网页端过滑块" + (isNaN(avail) ? "" : " · 余额 " + avail);
-        r.body = "打开 xiaohuanxiong.com 点「领取积分」完成滑块验证；" + (grantNote || "") + (balanceLine ? "；" + balanceLine : "");
+        r.url = "https://xiaohuanxiong.com/work/home";
+        r.body = "点击通知打开网页版，点「领取积分」完成滑块验证；" + (grantNote || "") + (balanceLine ? "；" + balanceLine : "");
       } else {
         r.title = "小浣熊签到";
         r.subtitle = "账单未见今日入账" + (isNaN(avail) ? "" : " · 余额 " + avail);
@@ -442,7 +443,7 @@ function runCheckin(cb) {
 // cron / generic 手动运行：签到 + 系统通知（无 $request 环境）
 if (typeof $request === "undefined" || !$request || !$request.url) {
   runCheckin(function (r) {
-    $notification.post(r.title, r.subtitle, r.body || "");
+    $notification.post(r.title, r.subtitle, r.body || "", r.url ? { url: r.url } : undefined);
     console.log("[raccoon-checkin] " + JSON.stringify(r));
     $done({});
   });
