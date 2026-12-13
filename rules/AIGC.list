@@ -1,7 +1,8 @@
 # NAME: AIGC
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 333
+# TOTAL: 329
+# 2026-12-13 apple-relay 中继域名移至 AppleIntelligence.list，此处不再重复
 # 2026-12-13 收窄：删除 DigitalOcean/Vultr 整段 IP-ASN 与通用基础设施域名，保留 Anthropic/OpenAI ASN
 # OpenAI / Claude / Gemini / Grok / Perplexity / Cursor / Copilot / 国产 AI
 
@@ -323,10 +324,6 @@ DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
 DOMAIN-SUFFIX,zed.dev
 DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net
-DOMAIN,apple-relay.apple.com
-DOMAIN,apple-relay.cloudflare.com
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com
-DOMAIN,apple-relay.mask.apple-dns.net
 DOMAIN-SUFFIX,cp4.cloudflare.com
 DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
 IP-CIDR,24.199.123.28/32,no-resolve
