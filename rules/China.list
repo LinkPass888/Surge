@@ -1,30 +1,26 @@
 # NAME: China
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 108127
+# TOTAL: 108120
 # DOMAIN-SET 格式：.example.com 匹配自身及子域
 # 数据源：Loyalsoldier/surge-rules direct.txt（accelerated-domains.china + apple-list + google-cn 等），
 # 加上 Sukka domestic 独有项与国产 AI 域名。手动同步，不自动更新。
 # 已剔除与 Proxy.list 重叠的条目（alibabacloud.com 等国际站走代理）
 # 2026-12-13 删除机器生成的垃圾域名 645 条（12 位以上纯十六进制随机串、xtz 商店串、UUID 域名）
 # 2026-12-13 与上游 Loyalsoldier 最新版对齐，删除上游已剔除的 1216 条（Sukka 独有项保留）
-# 2026-12-13 同步上游新增的普通国内站点 369 条（大厂子域、随机串、CDN 类未同步）
+# 2026-12-13 同步上游新增的普通国内站点 362 条（大厂子域、随机串、CDN 类未同步）
 
 .0.zone
 .00.net
 .000.link
 .000000.net
-.0000550xtz2.shop
 .0000wb.com
 .0001.xin
 .000114.com
 .00012023.com
 .0002.xin
-.0003399xtz1.shop
-.0003399xtz2.shop
 .00042.com
 .00058.com
-.0006111xtz2.shop
 .0006266.com
 .00063.xin
 .000678.xin
@@ -7816,7 +7812,6 @@
 .92220701.com
 .92220760.com
 .92224s.com
-.922997xtz2.shop
 .923578.xyz
 .925g.com
 .926kf.com
@@ -8234,7 +8229,6 @@
 .999777.com
 .9998.tv
 .99988866.xyz
-.9999224xtz1.shop
 .9999jt.com
 .999ask.com
 .999brain.com
@@ -8335,7 +8329,6 @@
 .9amts.com
 .9aoduo.com
 .9aola.com
-.9b11b109-ab3d-4193-ac60-79cc19b3e76d.link
 .9bianli.com
 .9ccapital.com
 .9che.com
