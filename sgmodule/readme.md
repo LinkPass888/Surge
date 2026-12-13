@@ -14,6 +14,12 @@
 | **iKuuu签到.sgmodule** | iKuuu 签到 |
 | **广汽本田屏蔽更新.sgmodule** | 广汽本田 App 更新屏蔽 |
 | **TestFlight监控.sgmodule** | TestFlight 公测名额监控 |
+| **CycApp-No-PrePlay.sgmodule** | CycApp 隐藏播放前弹窗 |
+| **QQLinkRedirect.sgmodule** | QQ 链接跳转优化，解除中间页直接打开原始链接 |
+| **RevenueCat.sgmodule** | RevenueCat 解锁合集（三个第三方作者脚本，默认全关，选一个启用） |
+| **cycani-auth.sgmodule** | 次元城 cycani 登录态注入，Kazumi 直接播放 |
+| **epic-games-store-country.sgmodule** | Epic Store 地区更改（country JP 改 TW） |
+| **小浣熊OpenAI反代.sgmodule** | 商汤小浣熊包装成 OpenAI 兼容 API，附每日签到 |
 
 ## 使用方法
 

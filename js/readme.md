@@ -1,1 +1,19 @@
+# Surge Scripts (js)
 
+本文件夹存放 Surge 脚本，由 `sgmodule/` 里的模块引用。
+
+## 脚本列表
+
+| 脚本 | 用途 | 对应模块 |
+|------|------|----------|
+| **B站画质解锁.js** | Bilibili 高清画质解锁 | BiliBili解锁高画质 |
+| **PingMeSignin.js** | PingMe 自动签到 + 视频奖励 | PingMe签到 |
+| **block_check_surge.js** | 节点连通性/阻断检测（Panel 版） | NetBlockCheck |
+| **cycani-auth.js** | 次元城登录态注入播放页 HTML | cycani-auth |
+| **cycani-nocache.js** | 次元城请求剥缓存校验头，避免 304 无 body | cycani-auth |
+| **cycapp-preplay.js** | 移除 CycApp 播放前弹窗广告配置 | CycApp-No-PrePlay |
+| **ikuuu签到.js** | iKuuu 自动签到 + Cookie 更新 + 流量通知 | iKuuu签到 |
+| **qq-link-redirect.js** | QQ 中间页链接直开 | QQLinkRedirect |
+| **raccoon-openai.js** | 商汤小浣熊 OpenAI 兼容反代 + 每日签到 | 小浣熊OpenAI反代 |
+| **sky-queue-bypass.js** | Sky光·遇排队响应改写 | SkyQueueBypass |
+| **testflight.js** | TestFlight 公测名额监控 | TestFlight监控 |

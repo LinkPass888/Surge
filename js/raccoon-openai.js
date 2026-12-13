@@ -299,7 +299,15 @@ function mapModel(m) {
   return m; // 其余原样透传（目录 id、kimi-k3 等由上游裁决）
 }
 
-/* ---------------- 签到（cron / GET /v1/checkin，参考 Agent2API raccoon/balance.rs） ---------------- */
+/* ---------------- 签到（cron / GET /v1/checkin） ----------------
+ * 2026-12 起上游改「网页端手动领取每日积分」：setting_info.daily_point_claim
+ * 给出状态（claimable 可领 / claimed 已领），领取走 points/v2/daily-claim，
+ * 且带阿里云滑块验证，纯脚本裸领会被 captcha_invalid 拦（参考
+ * RobbsLuo/Coding2API 2026-12-10 真号实测）。本脚本：已领直接报成功；
+ * 可领时尝试 prepare+claim 一次（账号未被滑块拦截时能领到），被滑块拦
+ * 则通知去网页端手动领并报可领点数；无 daily_point_claim 字段的老账号
+ * 回落旧流水判定。账单用 type=income 服务端过滤，避免消费流水挤占窗口。
+ */
 function beijingToday() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
@@ -316,63 +324,115 @@ function toastText(data) {
   }
   return parts.join(" | ");
 }
-function requestJson(method, path2, token, headers, timeout, cb) {
+// cb(err, data, code)：code 为业务码（0=成功），领取接口靠它区分滑块/已领/繁忙
+function requestJson(method, path2, token, headers, timeout, body, cb) {
+  if (typeof body === "function") { cb = body; body = null; }
   const h = { Accept: "application/json", Authorization: "Bearer " + token };
   for (const k in headers) h[k] = headers[k];
   const opt = { url: "https://xiaohuanxiong.com" + path2, headers: h, timeout: timeout || 20 };
+  if (body !== null && body !== undefined) {
+    h["Content-Type"] = "application/json";
+    opt.body = typeof body === "string" ? body : JSON.stringify(body);
+  }
   const fn = method === "POST" ? $httpClient.post : $httpClient.get;
   fn(opt, function (err, resp, data) {
-    if (err) return cb(new Error("网络失败: " + err), null);
-    if (resp && resp.status === 401) return cb(new Error("登录态已过期（401）"), null);
-    if (!resp || resp.status !== 200) return cb(new Error("HTTP " + (resp ? resp.status : 0)), null);
+    if (err) return cb(new Error("网络失败: " + err), null, -1);
+    if (resp && resp.status === 401) return cb(new Error("登录态已过期（401）"), null, 401);
     let j;
-    try { j = JSON.parse(data); } catch (e) { return cb(new Error("响应解析失败"), null); }
-    if (typeof j.code === "number" && j.code !== 0) return cb(new Error(j.message || ("code=" + j.code)), null);
-    cb(null, j.data !== undefined && j.data !== null ? j.data : j);
+    try { j = JSON.parse(data); } catch (e) {
+      return cb(new Error("HTTP " + (resp ? resp.status : 0) + " 响应解析失败"), null, resp ? resp.status : 0);
+    }
+    const code = typeof j.code === "number" ? j.code : 0;
+    if (code !== 0) return cb(new Error(j.message || ("code=" + code)), j.data || null, code);
+    if (!resp || resp.status !== 200) return cb(new Error("HTTP " + (resp ? resp.status : 0)), null, resp ? resp.status : 0);
+    cb(null, j.data !== undefined && j.data !== null ? j.data : j, 0);
   });
 }
-// 每日签到：① setting_info 触发发放（按天幂等）② bills 核对今日入账 ③ balance 查总余额
+// 查账单+余额后收口通知：grantNote 为领取环节说明，claimState 为 daily_point_claim
+function finishCheckin(token, grantNote, claimState, cb) {
+  requestJson("GET", "/api/web/points/v1/bills?type=income&paging.limit=60&paging.offset=0", token, {}, 25, function (err2, bills) {
+    let sum = 0;
+    const names = [];
+    const today = beijingToday();
+    for (const it of (bills && bills.items) || []) {
+      const pts = Number(it.points || 0);
+      const when = String(it.grant_at || it.created_at || "");
+      const biz = String(it.biz_type || "");
+      if (pts > 0 && when.slice(0, 10) === today && (!biz || biz === "daily_grant" || biz === "reward_grant")) {
+        sum += pts;
+        names.push((it.event_name || "积分") + " +" + pts);
+      }
+    }
+    requestJson("GET", "/api/web/points/v1/balance", token, {}, 20, function (err3, bal) {
+      const wallets = [];
+      if (bal && typeof bal === "object") {
+        for (const pair of [["daily_points", "每日"], ["monthly_points", "会员"], ["reward_points", "奖励"], ["topup_points", "充值"]]) {
+          const v = Number(bal[pair[0]]);
+          if (!isNaN(v)) wallets.push(pair[1] + " " + v);
+        }
+      }
+      const avail = bal ? Number(bal.available_points) : NaN;
+      const balanceLine = isNaN(avail)
+        ? (err3 ? "余额查询失败: " + err3.message : "")
+        : ("总余额 " + avail + "（" + wallets.join(" / ") + "）");
+      const claimed = claimState && claimState.status === "claimed";
+      const claimablePts = claimState && claimState.status === "claimable" ? Number(claimState.points) : NaN;
+      const r = { ok: sum > 0 || claimed, today: today, sum: sum, entries: names, balance: isNaN(avail) ? null : avail, wallets: wallets, grant_note: grantNote, claim_status: claimState ? claimState.status : null, err_bills: err2 && err2.message, err_balance: err3 && err3.message };
+      if (sum > 0 || claimed) {
+        r.title = "小浣熊签到成功";
+        r.subtitle = (sum > 0 ? "今日 +" + sum : "今日已领取") + " · " + (isNaN(avail) ? "余额未知" : "余额 " + avail);
+        r.body = (names.join("；") + (balanceLine ? "；" + balanceLine : "")) + (grantNote ? "（" + grantNote + "）" : "");
+      } else if (!isNaN(claimablePts)) {
+        r.title = "小浣熊待手动领取";
+        r.subtitle = "今日 " + claimablePts + " 分可领，需网页端过滑块" + (isNaN(avail) ? "" : " · 余额 " + avail);
+        r.body = "打开 xiaohuanxiong.com 点「领取积分」完成滑块验证；" + (grantNote || "") + (balanceLine ? "；" + balanceLine : "");
+      } else {
+        r.title = "小浣熊签到";
+        r.subtitle = "账单未见今日入账" + (isNaN(avail) ? "" : " · 余额 " + avail);
+        r.body = grantNote || (err2 ? "账单: " + err2.message : "可能今日已领过或发放延迟");
+      }
+      cb(r);
+    });
+  });
+}
 function runCheckin(cb) {
   ensureToken(function (e, token) {
     if (e) return cb({ ok: false, title: "小浣熊签到失败", subtitle: e.message, body: "" });
     requestJson("GET", "/api/web/office/v3/setting_info", token, desktopHeaders(), 20, function (err1, info) {
-      const grantNote = err1 ? ("发放接口: " + err1.message) : toastText(info);
-      requestJson("GET", "/api/web/points/v1/bills?paging.limit=20&paging.offset=0", token, {}, 25, function (err2, bills) {
-        let sum = 0;
-        const names = [];
-        const today = beijingToday();
-        for (const it of (bills && bills.items) || []) {
-          const pts = Number(it.points || 0);
-          const createdAt = String(it.created_at || "");
-          if (pts > 0 && createdAt.slice(0, 10) === today) {
-            sum += pts;
-            names.push((it.event_name || "积分") + " +" + pts);
-          }
+      const claimState = info && typeof info === "object" ? info.daily_point_claim : null;
+      if (!claimState || typeof claimState !== "object") {
+        // 老账号/未灰度：回落旧流水判定
+        const note = err1 ? ("发放接口: " + err1.message) : toastText(info);
+        return finishCheckin(token, note, null, cb);
+      }
+      if (claimState.status !== "claimable") {
+        return finishCheckin(token, toastText(info), claimState, cb);
+      }
+      // 可领：prepare 拿 claim_token 后尝试领取一次
+      requestJson("POST", "/api/web/points/v2/daily-claim/prepare", token, desktopHeaders(), 20, {}, function (errP, prep, codeP) {
+        const claimToken = prep && (prep.claim_token || prep.token);
+        if (errP || !claimToken) {
+          return finishCheckin(token, "领取准备失败: " + (errP ? errP.message : "无 claim_token"), claimState, cb);
         }
-        requestJson("GET", "/api/web/points/v1/balance", token, {}, 20, function (err3, bal) {
-          const wallets = [];
-          if (bal && typeof bal === "object") {
-            for (const pair of [["daily_points", "每日"], ["monthly_points", "会员"], ["reward_points", "奖励"], ["topup_points", "充值"]]) {
-              const v = Number(bal[pair[0]]);
-              if (!isNaN(v)) wallets.push(pair[1] + " " + v);
+        requestJson("POST", "/api/web/points/v2/daily-claim", token, desktopHeaders(), 20,
+          { claim_token: claimToken, captcha_param: "x" }, function (errC, res, codeC) {
+            if (!errC && res && (res.status === "claimed" || Number(res.granted_points) > 0)) {
+              claimState.status = "claimed";
+              return finishCheckin(token, "自动领取 +" + (res.granted_points || claimState.points || ""), claimState, cb);
             }
-          }
-          const avail = bal ? Number(bal.available_points) : NaN;
-          const balanceLine = isNaN(avail)
-            ? (err3 ? "余额查询失败: " + err3.message : "")
-            : ("总余额 " + avail + "（" + wallets.join(" / ") + "）");
-          const r = { ok: sum > 0, today: today, sum: sum, entries: names, balance: isNaN(avail) ? null : avail, wallets: wallets, grant_note: grantNote, err_grant: err1 && err1.message, err_bills: err2 && err2.message, err_balance: err3 && err3.message };
-          if (sum > 0) {
-            r.title = "小浣熊签到成功"; r.subtitle = "今日 +" + sum + " · " + (isNaN(avail) ? "余额未知" : "余额 " + avail);
-            r.body = (names.join("；") + (balanceLine ? "；" + balanceLine : "")) + (grantNote ? "（" + grantNote + "）" : "");
-          } else if (err1 && err2) {
-            r.title = "小浣熊签到失败"; r.subtitle = "发放与账单查询均失败"; r.body = r.err_grant + "；" + r.err_bills;
-          } else {
-            r.title = "小浣熊签到"; r.subtitle = "账单未见今日入账" + (isNaN(avail) ? "" : " · 余额 " + avail);
-            r.body = grantNote || (err2 ? "账单: " + r.err_bills : "可能今日已领过或发放延迟");
-          }
-          cb(r);
-        });
+            if (codeC === 1000204) { // 已领（幂等）
+              claimState.status = "claimed";
+              return finishCheckin(token, "今日已领取", claimState, cb);
+            }
+            if (codeC === 1000201 || codeC === 1000202) {
+              return finishCheckin(token, "自动领取被滑块验证拦截", claimState, cb);
+            }
+            if (codeC === 1000208) {
+              return finishCheckin(token, "领取繁忙，稍后重试", claimState, cb);
+            }
+            const known = { 1000203: "领取凭证已失效", 1000205: "领取处理中", 1000206: "领取失败", 1000207: "领取凭证已过期" };
+            return finishCheckin(token, "领取失败: " + (known[codeC] || (errC && errC.message) || codeC), claimState, cb);
+          });
       });
     });
   });

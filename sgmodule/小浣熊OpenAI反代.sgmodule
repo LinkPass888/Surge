@@ -1,5 +1,5 @@
 #!name=小浣熊 OpenAI 反代
-#!desc=把商汤小浣熊包装成 OpenAI 兼容 API，账号密码自动登录；主链路 llm/v2 网关 + office/v3 自动回退，模型目录动态获取；附每日自动签到
+#!desc=把商汤小浣熊包装成 OpenAI 兼容 API，账号密码自动登录；主链路 llm/v2 网关 + office/v3 自动回退，模型目录动态获取；附每日签到（上游滑块拦截时提醒网页端手动领取）
 #!author=LinkPass888
 #!category=工具
 #!arguments=nation:86,phone:none,password:none,token:none,cron:12 0 * * *
