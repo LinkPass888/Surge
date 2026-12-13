@@ -1,25 +1,30 @@
 # NAME: China
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 107758
+# TOTAL: 108127
 # DOMAIN-SET 格式：.example.com 匹配自身及子域
 # 数据源：Loyalsoldier/surge-rules direct.txt（accelerated-domains.china + apple-list + google-cn 等），
 # 加上 Sukka domestic 独有项与国产 AI 域名。手动同步，不自动更新。
 # 已剔除与 Proxy.list 重叠的条目（alibabacloud.com 等国际站走代理）
 # 2026-12-13 删除机器生成的垃圾域名 645 条（12 位以上纯十六进制随机串、xtz 商店串、UUID 域名）
 # 2026-12-13 与上游 Loyalsoldier 最新版对齐，删除上游已剔除的 1216 条（Sukka 独有项保留）
+# 2026-12-13 同步上游新增的普通国内站点 369 条（大厂子域、随机串、CDN 类未同步）
 
 .0.zone
 .00.net
 .000.link
 .000000.net
+.0000550xtz2.shop
 .0000wb.com
 .0001.xin
 .000114.com
 .00012023.com
 .0002.xin
+.0003399xtz1.shop
+.0003399xtz2.shop
 .00042.com
 .00058.com
+.0006111xtz2.shop
 .0006266.com
 .00063.xin
 .000678.xin
@@ -2357,10 +2362,12 @@
 .1nongjing.com
 .1note.life
 .1nyz.com
+.1o057bolbb.com
 .1o1o.xyz
 .1o26.com
 .1otprlm.com
 .1paibao.net
+.1panel.dev
 .1plas.com
 .1pm2.com
 .1ppt.com
@@ -2995,6 +3002,8 @@
 .2m3m.com
 .2ma2.com
 .2mcnxs.cc
+.2mdn-cn.net
+.2mdn.net
 .2mjob.com
 .2mould.com
 .2muslim.com
@@ -3450,6 +3459,7 @@
 .360lj.com
 .360lnk.com
 .360loushi.com
+.360luxiang.com
 .360midi.com
 .360mkt.com
 .360os.com
@@ -3723,6 +3733,7 @@
 .37laboratory.com
 .37med.com
 .37pps.com
+.37rk0rihje.com
 .37see.com
 .37swan.com
 .37tang.com
@@ -4340,6 +4351,7 @@
 .4kgood.com
 .4kgou.com
 .4kya.com
+.4kzn.cc
 .4lzr.com
 .4o.org
 .4paradigm.com
@@ -6414,6 +6426,7 @@
 .6an8.com
 .6api.net
 .6apt.com
+.6apzfdx.com
 .6b3b.com
 .6bdns.com
 .6c6c.com
@@ -6681,6 +6694,7 @@
 .7574.com
 .75757.com
 .7577.cc
+.757abc.com
 .757dy.com
 .7580.ltd
 .75g.co
@@ -7521,6 +7535,7 @@
 .8ytech.com
 .8yx.com
 .8z.net
+.8z8dlsjkn2.com
 .8zhuayu.cc
 .8ziben.com
 .8zntx.com
@@ -7633,6 +7648,7 @@
 .91chengguo.com
 .91convert.com
 .91ctc.com
+.91cy.app
 .91cy.cc
 .91czxs.com
 .91daizhang.com
@@ -7800,6 +7816,7 @@
 .92220701.com
 .92220760.com
 .92224s.com
+.922997xtz2.shop
 .923578.xyz
 .925g.com
 .926kf.com
@@ -8217,6 +8234,7 @@
 .999777.com
 .9998.tv
 .99988866.xyz
+.9999224xtz1.shop
 .9999jt.com
 .999ask.com
 .999brain.com
@@ -8295,6 +8313,7 @@
 .99sun.com
 .99sushe.com
 .99sy.co
+.99thz.com
 .99tianji.com
 .99tongxuelu.com
 .99uri.com
@@ -8316,6 +8335,7 @@
 .9amts.com
 .9aoduo.com
 .9aola.com
+.9b11b109-ab3d-4193-ac60-79cc19b3e76d.link
 .9bianli.com
 .9ccapital.com
 .9che.com
@@ -8472,6 +8492,7 @@
 .a-startech.com
 .a-sy.com
 .a-xun.com
+.a047.com
 .a0598.com
 .a0770.com
 .a0bi.com
@@ -8521,6 +8542,7 @@
 .aa43z7.com
 .aa65535.com
 .aa6666.com
+.aa77kk.com
 .aaalawfirm.com
 .aaalogisticsgroup.com
 .aaareplicawatch.com
@@ -8721,6 +8743,7 @@
 .acgdb.com
 .acgdraw.com
 .acggit.com
+.acghelper.com
 .acgist.com
 .acgmc.com
 .acgorg.com
@@ -8766,6 +8789,7 @@
 .acrel-znyf.com
 .acrossmetals.com
 .acroview.com
+.acs.org
 .acshoes.com
 .acsrq.com
 .act-telecom.com
@@ -8814,6 +8838,7 @@
 .ad77.com
 .ad778.com
 .ada-post.com
+.adachina.com
 .adacpp.com
 .adamahf.com
 .adamcdn.com
@@ -8827,6 +8852,7 @@
 .adbgz.com
 .adbiding.com
 .adbkwai.com
+.adbnjg.com
 .adbrkwai.com
 .adbxb.com
 .adcdn.com
@@ -8903,6 +8929,7 @@
 .admintony.com
 .adminxe.com
 .adminxy.com
+.admob-cn.com
 .admobile.mobi
 .admonitor.org
 .admpv.com
@@ -9108,9 +9135,12 @@
 .agcen.com
 .agcloudcs.com
 .agconnect.link
+.age.tv
 .age06.com
 .age6000.com
 .aged100.com
+.agedm.app
+.agefans.com
 .agel-tech.com
 .agelocer.com
 .agenge.com
@@ -9120,6 +9150,7 @@
 .agentzh.org
 .aggresmart.com
 .aghcdn.com
+.agi2rjr.cc
 .agi360.xyz
 .agile-china.com
 .agileex.com
@@ -9132,6 +9163,7 @@
 .agnaw.com
 .agora.io
 .agoralab.co
+.agoramdn.com
 .agpolis.com
 .agrantsem.com
 .agriglobaltradeai.com
@@ -9584,6 +9616,7 @@
 .aihala.com
 .aihanfu.com
 .aihanfu.net
+.aihao.cc
 .aihao.org
 .aihecong.com
 .aihehuo.com
@@ -10102,6 +10135,7 @@
 .alhywj.com
 .ali-api-test.net
 .ali-cdn.com
+.ali-doctor.com
 .ali-expo.com
 .ali-gtm-01.net
 .ali-gtm-pressure.com
@@ -10940,6 +10974,7 @@
 .antyikangih.com
 .anvnjmc.com
 .anw.red
+.anwaben.com
 .anweilan.com
 .anweishi.com
 .anweizhi.com
@@ -11029,6 +11064,7 @@
 .anzhuoshouzhuan.com
 .anzmy.com
 .anzogame.com
+.anzz.site
 .ao-hua.com
 .ao3-cn.com
 .ao3home.com
@@ -11251,6 +11287,9 @@
 .apowo.com
 .apowogame.com
 .apoyl.com
+.app-analytics-services.com
+.app-measurement-cn.com
+.app-measurement.com
 .app-router.com
 .app-site-association.cdn-apple.com
 .app-static.com
@@ -11469,10 +11508,12 @@
 .arealx.com
 .arebz.com
 .arefly.com
+.arena-cn.com
 .arenabreakoutcn.com
 .arerberte.com
 .areweloongyet.com
 .arextecn.com
+.argslink.com
 .argylehotels.com
 .arhoo.com
 .aridge.com
@@ -11509,6 +11550,7 @@
 .arocmag.com
 .aroseks.com
 .arowanahome.com
+.aroychmdcl.cc
 .arpbox.com
 .arpun.com
 .arrbid.com
@@ -11531,6 +11573,7 @@
 .artcg.design
 .artcool.com
 .artcto.com
+.artd.pro
 .artdata.net
 .artebuy.com
 .artech-graphite.com
@@ -11587,6 +11630,7 @@
 .aryasec.com
 .as-doll.com
 .as-hitech.com
+.as.mr
 .as16.com
 .as3f.com
 .as5.com
@@ -11687,6 +11731,7 @@
 .asm64.com
 .asmasm.com
 .asmlc.com
+.asmr.gay
 .asnlab.com
 .asnlab.org
 .asnowsz.com
@@ -12025,6 +12070,7 @@
 .avptec.com
 .avq360.com
 .avrvi.com
+.avstar4.com
 .avt-cn.com
 .avtechcn.com
 .avuejs.com
@@ -13210,6 +13256,7 @@
 .bayinh.com
 .baykee.net
 .baynoe.com
+.baytfm.com
 .bayucar.com
 .bayuche.com
 .bayuegua.com
@@ -13936,6 +13983,7 @@
 .betaflare.com
 .betahub.tech
 .betaidc.com
+.betaints.com
 .betamao.me
 .betaquantity.com
 .betasmart.tech
@@ -14086,6 +14134,7 @@
 .bhdata.com
 .bhdl520.com
 .bhdns.com
+.bhduhs.com
 .bhdxfsyy.com
 .bhecard.com
 .bheyy.com
@@ -14413,6 +14462,8 @@
 .bimiwu.com
 .bimjoy.com
 .bimsa.net
+.binancezh.kim
+.binancezh.link
 .binary-semi.com
 .binaryai.net
 .binaryai.tech
@@ -14630,6 +14681,7 @@
 .bitauto.hk
 .bitautoimg.com
 .bitautotech.com
+.bitbe.at
 .bitbrowser.net
 .bitcar.com
 .bitcron.com
@@ -15206,6 +15258,7 @@
 .bjxzlou.com
 .bjyah.com
 .bjyald.com
+.bjybzjx.com
 .bjyc.online
 .bjycwa.com
 .bjycxh.com
@@ -15467,6 +15520,7 @@
 .bluetowngroup.com
 .bluetrum.com
 .bluewhaleremote.com
+.blueyeeeee.xyz
 .bluezz.net
 .blurdev.com
 .blwire.com
@@ -16030,6 +16084,7 @@
 .brlmed.com
 .brmnq.com
 .brmyx.com
+.bro.pw
 .broad-ocean.com
 .broad.com
 .broad.org
@@ -16214,6 +16269,7 @@
 .btpig.com
 .btpxbf.com
 .btrbdf.com
+.btsel5g.cc
 .btsemi.com
 .btshidai.com
 .btspreads.com
@@ -17050,6 +17106,7 @@
 .caldigit.net
 .caledoniancable.com
 .calendar520.com
+.calgoncarbon-china.com
 .cali-light.com
 .cali999.net
 .callbei.com
@@ -18923,6 +18980,7 @@
 .chaosqh.com
 .chaosw.com
 .chaov.com
+.chaoway.net
 .chaoweb.com
 .chaowei-machine.com
 .chaoxibiao.net
@@ -18967,6 +19025,7 @@
 .chateaustarriver.com
 .chatglm.site
 .chatgptboke.com
+.chatlabs.net
 .chatm.com
 .chatmindai.net
 .chatnos.com
@@ -19124,6 +19183,7 @@
 .chenall.net
 .chenapp.com
 .chenbo.info
+.chencao.com
 .chenduaomei.com
 .chener.net
 .chenfan.info
@@ -19873,6 +19933,7 @@
 .chinaeinet.com
 .chinaeinv.com
 .chinaejiao.com
+.chinaembassy.at
 .chinaemd.com
 .chinaepoxy.com
 .chinaepu.com
@@ -20144,6 +20205,7 @@
 .chinamost.net
 .chinamotian.com
 .chinamsa.org
+.chinamule.com
 .chinamuscle.org
 .chinamusical.net
 .chinamworld.com
@@ -20587,6 +20649,7 @@
 .chiwayedu.com
 .chiwayind.com
 .chixia.com
+.chixiatech.com
 .chixm.com
 .chixuyun.com
 .chiyanjiasu.com
@@ -21059,6 +21122,7 @@
 .cilin.org
 .cilishenqi.cc
 .cilisouou.com
+.cilizhai.net
 .cilogo.com
 .cim2025.net
 .cimamotor.com
@@ -21087,6 +21151,7 @@
 .cindaflc.com
 .cindasc.com
 .cindasoft.com
+.cindy.app
 .cinehello.com
 .cingta.com
 .ciniaoppt.com
@@ -21364,6 +21429,7 @@
 .cl868.com
 .clady.cc
 .claiks.com
+.claisly.com
 .clam-itc.com
 .clamc.com
 .clamptek.com
@@ -21977,6 +22043,7 @@
 .cname88.com
 .cnamegslb.com
 .cnameip.xyz
+.cnameo.com
 .cnamexingzuoy.com
 .cnamico.com
 .cnanzhi.com
@@ -22518,6 +22585,7 @@
 .cnpl-ltl.com
 .cnplanetary.com
 .cnplugins.com
+.cnpmjs.org
 .cnpoli.com
 .cnponer.com
 .cnportunion.com
@@ -23612,6 +23680,7 @@
 .cqhxgf.com
 .cqhxyy.com
 .cqhxzz.net
+.cqhy.fun
 .cqhyd.com
 .cqhydraulic.com
 .cqhyjtss.com
@@ -24700,6 +24769,7 @@
 .ctyny.com
 .ctyo.com
 .ctyun.net
+.ctyun.online
 .ctyuncdn.net
 .ctyuninner.com
 .ctyunwaf.com
@@ -24707,6 +24777,7 @@
 .ctzb.com
 .ctzcdn.com
 .ctzg.com
+.ctzpj.com
 .cu-air.com
 .cu5gaia.com
 .cuaa.net
@@ -24868,6 +24939,7 @@
 .cx580.com
 .cx861.com
 .cx930.net
+.cxacg.com
 .cxas.com
 .cxbbattery.com
 .cxbiji.com
@@ -24901,6 +24973,7 @@
 .cxjt.net
 .cxju.com
 .cxkfwn.com
+.cxkjgs8672.com
 .cxkjjy.com
 .cxkyz.com
 .cxlyzj.com
@@ -24972,6 +25045,7 @@
 .cyb-bot.com
 .cyb800.com
 .cybaojian.com
+.cyberpig.tech
 .cyberspace.com
 .cybertogether.net
 .cyberway-china.net
@@ -25285,6 +25359,7 @@
 .d65d6.com
 .d777.com
 .d7e29629277.luxe
+.d7gd.com
 .d7vg.com
 .d7w.net
 .d8th.com
@@ -25664,6 +25739,7 @@
 .daniuit.com
 .daniujiaoyu.com
 .daniuwangxiao.com
+.danji.xin
 .danji100.com
 .danji6.com
 .danji8.com
@@ -25812,8 +25888,10 @@
 .darryring.com
 .dartchina.com
 .dartou.com
+.dartsearch-cn.net
 .dartzon.com
 .daruan.com
+.darwinchow.com
 .darwinlearns.com
 .dasctf.com
 .dasfbio.com
@@ -26064,6 +26142,7 @@
 .dazhuangyan.com
 .dazibo.com
 .dazidazi.com
+.dazigo.vip
 .dazijia.com
 .daziya.com
 .dazizhuanqian.net
@@ -26666,6 +26745,7 @@
 .dfcdn.com
 .dfcfs.com
 .dfcfw.com
+.dfciw.com
 .dfcms.net
 .dfcx-bj.com
 .dfdaily.com
@@ -26738,6 +26818,7 @@
 .dg-tcm.com
 .dg11185.com
 .dg121.com
+.dg3yy.com
 .dg688.com
 .dgaefi.org
 .dgaiia.com
@@ -26756,6 +26837,7 @@
 .dgeia.com
 .dgg.net
 .dggcyy.com
+.dggdjt.com
 .dggdk.com
 .dgggs.com
 .dgghj.ltd
@@ -26879,6 +26961,7 @@
 .dhidcw.com
 .dhimavision.com
 .dhj3413.com
+.dhjsnx.com
 .dhkm.vip
 .dhkq120.com
 .dhkqyy.com
@@ -26918,6 +27001,7 @@
 .diablohu.com
 .diact.com
 .diaidi.com
+.diaifu.net
 .diaigame.com
 .dialogue32.com
 .dialoguechinefrance.com
@@ -27229,6 +27313,7 @@
 .dingdingtingche.com
 .dingdingzn.com
 .dingdone.com
+.dingdongbao.com
 .dingdongcloud.com
 .dingdongebusiness.com
 .dingdongxiaoqu.com
@@ -27332,6 +27417,7 @@
 .discuzfans.net
 .discuzlab.com
 .disenjn.com
+.dishang.com
 .dishen.com
 .dishuge.com
 .dishuizhijia.com
@@ -27536,6 +27622,7 @@
 .dlcaic.com
 .dlcsos.com
 .dld56.com
+.dldcsj.com
 .dldlsw.com
 .dldm.com
 .dledu.com
@@ -27723,6 +27810,7 @@
 .dnscdn004.com
 .dnsce.com
 .dnscnc.com
+.dnscourse.xyz
 .dnsdaquan.com
 .dnsddos.com
 .dnsdizhi.com
@@ -28188,6 +28276,8 @@
 .doubilm.com
 .doubimeizhi.com
 .doublearrow.net
+.doubleclick-cn.net
+.doubleclick.net
 .doublecoinholdings.com
 .doubleeagle-group.com
 .doublestarmingren.com
@@ -30012,6 +30102,7 @@
 .eeyxs.com
 .eeyy.com
 .eeyys.com
+.eezygoapi.com
 .ef-cdn.com
 .ef360.com
 .ef360.net
@@ -30103,6 +30194,7 @@
 .ehaohai.com
 .ehaoyao.com
 .ehclglobal.com
+.ehdjskx.com
 .ehecd.com
 .ehedco.com
 .ehejun.com
@@ -30165,6 +30257,7 @@
 .eiicn.com
 .eiisys.com
 .eiixx.com
+.eilieili.cc
 .eimoney.com
 .einfo-tech.com
 .eingdong.com
@@ -31310,6 +31403,7 @@
 .eyiyoxz.xyz
 .eyoodns.com
 .eyoogo.com
+.eyosc.com
 .eyou.com
 .eyou.net
 .eyoubaidu.com
@@ -32442,6 +32536,7 @@
 .ffyoo.com
 .ffzww.com
 .fg.cc
+.fgaiservice.com
 .fgba.net
 .fgcndigital.com
 .fgeekcloud.com
@@ -32471,6 +32566,7 @@
 .fhd001.com
 .fheb-four.com
 .fheb-six.com
+.fhendj.com
 .fhezyk.com
 .fhfxys.com
 .fhgame.com
@@ -32504,6 +32600,7 @@
 .fhzl.co
 .fi-play.com
 .fi0.cc
+.fi11.com
 .fi7.cc
 .fi94.com
 .fia-china.com
@@ -32777,6 +32874,7 @@
 .fjndqx.com
 .fjndwb.com
 .fjnet.com
+.fjnews.com
 .fjnhjt.com
 .fjpca.com
 .fjpicc.com
@@ -33144,6 +33242,7 @@
 .foosheng.com
 .footballdown.com
 .footbig.com
+.footseen.com
 .foovoo.com
 .fooww.com
 .foqian.com
@@ -33827,6 +33926,7 @@
 .furenkeji.com
 .furielec.com
 .furongedu.com
+.furrybar.com
 .furrychina.com
 .furuijiaju.vip
 .furuise.com
@@ -33840,6 +33940,7 @@
 .fusion.design
 .fusionappl.com
 .fussengroup.com
+.fusuoyi01.com
 .fusure.com
 .fusureum.com
 .futa.eu
@@ -33847,12 +33948,21 @@
 .futang.org
 .fute.com
 .futongquartz.com
+.futu5.com
+.futuau.com
+.futuesop.com
+.futufin.com
+.futuhn.com
+.futuniuniu.com
+.futunn.com
 .future-sh.com
 .futureengineer.org
 .futurejuzhen.vip
 .futurenetlab.com
 .futureprize.org
 .futurescontest.com
+.fututrade.com
+.fututrustee.com
 .fuwa.org
 .fuwahgroup.com
 .fuwai.com
@@ -33897,6 +34007,7 @@
 .fuyoubank.com
 .fuyougame.com
 .fuyoukache.com
+.fuyoushoumi.xyz
 .fuyuan5.com
 .fuyuan6.com
 .fuyuehotels.com
@@ -34230,6 +34341,7 @@
 .g5h.com
 .g5h4.com
 .g5kj.com
+.g7c3wqc.cc
 .g80mx.com
 .g8hh.com
 .g9china.com
@@ -34245,6 +34357,7 @@
 .gacfcasales.com
 .gacfiatauto.com
 .gachn.com
+.gacicv.com
 .gaclib.net
 .gacmotor.com
 .gacrnd.com
@@ -34295,6 +34408,7 @@
 .galaxy-adx.com
 .galaxy-geely.com
 .galaxy-immi.com
+.galaxyappstore.com
 .galaxyasset.com
 .galaxycarepair.com
 .galaxyfont.com
@@ -35321,6 +35435,7 @@
 .geelyminiprogram.com
 .geelyph.com
 .geement.com
+.geemodel.com
 .geeqee.com
 .geermunews.com
 .geermurmt.com
@@ -35427,6 +35542,7 @@
 .genrace.com
 .genscript.com
 .gensee.com
+.genshinimpact.com
 .genshinimpact.moe
 .genshuixue.com
 .genstars.com
@@ -35725,6 +35841,7 @@
 .ghdoor.com
 .ghed119.com
 .ghedu.com
+.ghejdls.com
 .ghgglobal.com
 .ghglzx.com
 .ghgy.com
@@ -35905,6 +36022,7 @@
 .gjj.cc
 .gjjnhb.com
 .gjjsbz.com
+.gjjwgp3n.com
 .gjkdwl.com
 .gjl15.com
 .gjlease.com
@@ -36435,6 +36553,7 @@
 .goldav.net
 .golday999.com
 .golday9999.com
+.goldbach.tech
 .goldbj.com
 .goldbox.vip
 .golden-bamboo.com
@@ -36537,6 +36656,7 @@
 .gongkongke.com
 .gongkongmall.com
 .gongkongsaas.com
+.gonglchuangl.net
 .gonglf.com
 .gonglve.net
 .gongniukaiguan.net
@@ -36568,6 +36688,7 @@
 .gongyi.la
 .gongyi.net
 .gongyi.xin
+.gongyichuangyi.net
 .gongyicn.org
 .gongyidaily.com
 .gongying405.com
@@ -37527,6 +37648,7 @@
 .guifun.com
 .guigang688.com
 .guigu.org
+.guiguiya.com
 .guigushi2.com
 .guihaikj.com
 .guihejr.com
@@ -38209,6 +38331,7 @@
 .gxfswl.com
 .gxfsxrmyy.com
 .gxfsyljt.com
+.gxftqd.com
 .gxftu.org
 .gxfushun.com
 .gxfusui.com
@@ -38961,6 +39084,7 @@
 .gxqkcm.com
 .gxqljt.com
 .gxqllc.com
+.gxqmeiwujun.com
 .gxqmk.com
 .gxqnjc.com
 .gxqqxcl.com
@@ -40695,6 +40819,7 @@
 .hanascitygas.com
 .hanbi.live
 .hanbige.com
+.hanbodianzi.com
 .hanboshi.com
 .hanbridge.org
 .hanchacha.com
@@ -40822,6 +40947,7 @@
 .hanmozhai.com
 .hanniulaser.com
 .hannto.com
+.hanoking.com
 .hanon.cc
 .hanpian.tv
 .hanpokou.com
@@ -42077,6 +42203,7 @@
 .hecaijing.com
 .hecdn.com
 .hecdn.net
+.hechaji.com
 .hechanghuyu.com
 .hechangshipin.com
 .hechangtech.com
@@ -42503,6 +42630,7 @@
 .hexiangroup.com
 .hexiaoxiang.com
 .hexie.cc
+.hexieark.com
 .hexieshaanxi.com
 .hexilai.com
 .hexin-puleather.com
@@ -42550,6 +42678,7 @@
 .heythings-iot.com
 .heytime.com
 .heyuanxw.com
+.heyuedi.com
 .heyun100.com
 .heyunnet.com
 .heywhale.com
@@ -43095,6 +43224,7 @@
 .hitalkers.com
 .hitao.com
 .hitbot.cc
+.hitcard.space
 .hitctf.com
 .hite.me
 .hitechfrp.com
@@ -43540,6 +43670,7 @@
 .hndfzx.com
 .hndgxh.com
 .hndhsyjt.com
+.hndk1.com
 .hndlhx.com
 .hndlks.com
 .hndmtjc.com
@@ -44078,6 +44209,7 @@
 .hongqiaochina.com
 .hongqipharma.com
 .hongqipress.com
+.hongren.co
 .hongrenyiyuan.com
 .hongrida.com
 .hongrinongye.com
@@ -44171,6 +44303,8 @@
 .hongzhuangyuan.com
 .hongzhuojituan.com
 .honhan.ltd
+.honkaiimpact3.com
+.honkaistarrail.com
 .honkonlaser.com
 .honor.com
 .honorfair.com
@@ -44303,6 +44437,7 @@
 .hotata.com
 .hotborn.com
 .hotchenghong.com
+.hotcoin.com
 .hotdb.com
 .hoteamsoft.com
 .hoteastday.com
@@ -44404,6 +44539,9 @@
 .hoyatod.com
 .hoyi-tech.com
 .hoyip.com
+.hoyo.link
+.hoyoget.com
+.hoyoverse.com
 .hozest.com
 .hozin.com
 .hozonauto.com
@@ -44429,6 +44567,7 @@
 .hprt.com
 .hprtupgrade.com
 .hps-sh.com
+.hpstore-china.com
 .hpstore.cc
 .hptea.com
 .hpv112.com
@@ -44656,6 +44795,7 @@
 .hshj.cc
 .hshl360.com
 .hshsjy.com
+.hshsxkj.com
 .hshuiyi.com
 .hsjk.com
 .hsjrhy.com
@@ -44882,6 +45022,7 @@
 .huaat.com
 .huabaike.com
 .huaban.com
+.huabangshou.com
 .huabanimg.com
 .huabanpro.com
 .huabbao.com
@@ -45123,6 +45264,7 @@
 .huangyuehe.com
 .huangyuhui.net
 .huangyunkun.com
+.huangyusz.space
 .huangzz.xyz
 .huanhaoba.com
 .huanhuanhuishou.com
@@ -45269,6 +45411,7 @@
 .huatech.net
 .huategas.com
 .huatengsci.com
+.huati.cc
 .huatian-hotel.com
 .huatian.net
 .huatianxiangsu.com
@@ -45794,6 +45937,7 @@
 .huluxia.net
 .huluzc.com
 .humaiyouxi.com
+.human-horizons.com
 .humanplustech.com
 .humanrights-china.org
 .humanwellcaps.com
@@ -47053,6 +47197,7 @@
 .i5zhen.com
 .i66wan.com
 .i6879.com
+.i6z7t5.com
 .i72.com
 .i7car.com
 .i7fh.com
@@ -47065,6 +47210,7 @@
 .i8toys.com
 .i8tq.com
 .i91pv.com
+.i955jr0pk.com
 .i965300.com
 .i987.com
 .i9978.net
@@ -47370,6 +47516,7 @@
 .ichinaenergy.com
 .ichong123.com
 .ichongdao.com
+.ichongjiayuan.com
 .ichongqing.info
 .ichtcm.com
 .ichuanglan.com
@@ -47522,6 +47669,7 @@
 .idazhe.net
 .idbhost.com
 .idc-icp.com
+.idc.cash
 .idc002.com
 .idc021.com
 .idc029.com
@@ -47748,6 +47896,7 @@
 .ifanrx.com
 .ifareast.com
 .ifatrabbit.com
+.ifawj9hvvl.com
 .ifaxin.com
 .ifaxin.org
 .ifconfig.cc
@@ -47803,6 +47952,7 @@
 .iflyrec.com
 .iflyresearch.com
 .iflysec.com
+.iflytck.com
 .iflytek.com
 .iflytektstd.com
 .iflytoy.com
@@ -47862,6 +48012,7 @@
 .igevin.info
 .igexin.com
 .igimu.com
+.igkbroker.com
 .iglda.com
 .iglqh.com
 .igo180.com
@@ -48044,6 +48195,7 @@
 .iiyi.com
 .iiyiyi.com
 .ijatv.com
+.ijdhend.com
 .ijh.cc
 .ijheng.com
 .ijia120.com
@@ -48705,6 +48857,7 @@
 .insarticle.com
 .insenz.com
 .inshion.com
+.inshotapp.com
 .insigma-elec.com
 .insistence.tech
 .insnail.com
@@ -49160,6 +49313,7 @@
 .isay365.com
 .isay365.net
 .isayabc.com
+.isbestgame.com
 .iscanchina.com
 .iscrv.com
 .isdox.com
@@ -49425,6 +49579,9 @@
 .itiankong.com
 .itiankong.net
 .itiexue.net
+.itigergrowth.com
+.itigergrowtha.com
+.itigerup.com
 .itilxf.com
 .itilzj.com
 .itimotor.com
@@ -49710,6 +49867,7 @@
 .ixywy.com
 .ixzzcgl.com
 .iy-cd.com
+.iya365.com
 .iyamusic.com
 .iyangxi.com
 .iyaou.com
@@ -49901,6 +50059,7 @@
 .janrain.biz
 .janrainservices.com
 .jansonco.com
+.jansportchina.com
 .japanhr.com
 .japansoufun.com
 .jarczpw.com
@@ -50522,6 +50681,7 @@
 .jhwdp.com
 .jhxcms.com
 .jhxjd.com
+.jhxl.org
 .jhxms.com
 .jhxrmyy.com
 .jhxzlsgs.com
@@ -50747,6 +50907,7 @@
 .jiangyan.tv
 .jiangyu.org
 .jiangyunkeji.com
+.jiangyuxj.com
 .jiangzheba.com
 .jiangzhu.online
 .jiangzidushu.com
@@ -50853,6 +51014,7 @@
 .jianzhimao.com
 .jianzhiwangzhan.com
 .jianzhiweike.net
+.jianzhixiaoke.net
 .jianzhiyixin.com
 .jianzhong-edu.com
 .jianzhusheying.com
@@ -50898,6 +51060,7 @@
 .jiaoyuangroup.com
 .jiaoyumao.com
 .jiaoyunw.com
+.jiaoyuweixun.com
 .jiaoyuwo.com
 .jiaoyuzhan.net
 .jiapin.com
@@ -51442,6 +51605,7 @@
 .jingweizhichuang.com
 .jingwuhui.com
 .jingwxcx.com
+.jingxi-wl.com
 .jingxi.com
 .jingxi.net
 .jingxiang.work
@@ -51511,6 +51675,7 @@
 .jinjianginns.com
 .jinjiangonline.net
 .jinjiangwater.com
+.jinjiankjjt.com
 .jinjiaomh.com
 .jinjie.tech
 .jinjiedu.com
@@ -52095,6 +52260,7 @@
 .jjtravel.com
 .jjttjx.com
 .jjwdz.com
+.jjwer.com
 .jjwlcdn.com
 .jjwli.com
 .jjwsx.com
@@ -52199,6 +52365,7 @@
 .jlbry.com
 .jlc-3dp.com
 .jlc-bbs.com
+.jlc-bj.com
 .jlc-cad.com
 .jlc-cam.com
 .jlc-cnc.com
@@ -52209,6 +52376,7 @@
 .jlc-erp.com
 .jlc-fpc.com
 .jlc-gw.com
+.jlc-jdgf.com
 .jlc-jh.com
 .jlc-layout.com
 .jlc-pcb.com
@@ -53399,6 +53567,7 @@
 .jszs.com
 .jszsgroup.cc
 .jszwpx.com
+.jszxpm.com
 .jszxsw.com
 .jszygp.com
 .jszygs.com
@@ -53456,6 +53625,7 @@
 .jtrobots.com
 .jtso.net
 .jtsp98.com
+.jtti.cc
 .jttv.net
 .jttzsy.com
 .jtv123.com
@@ -53568,6 +53738,7 @@
 .jujoy.com
 .jujumao.com
 .jukan.net
+.juke.xin
 .juke200.com
 .jukebao.com
 .jukejia.com
@@ -54143,6 +54314,7 @@
 .jyfund.com
 .jyfwyun.com
 .jyg-lighting.com
+.jyg4352.cc
 .jygch.com
 .jyglass.net
 .jygo.cc
@@ -54828,6 +55000,7 @@
 .kbrightlaw.com
 .kbscd.net
 .kbscloud.com
+.kbser.com
 .kbsml.com
 .kbspheres.com
 .kbtingdu.com
@@ -54874,6 +55047,7 @@
 .kdcnu.com
 .kdf.ink
 .kdgcsoft.com
+.kdhaf.com
 .kdhj-edu.net
 .kdige.com
 .kdkefu.com
@@ -55029,6 +55203,7 @@
 .kelehuyu.com
 .keleqiu.com
 .kelete.com
+.kelexuexi.com
 .keliangtek.com
 .kelibiao.com
 .kelikt.com
@@ -55527,6 +55702,7 @@
 .kkmh.com
 .kkmicro.com
 .kkmm.com
+.kkmmy.com
 .kkmop.com
 .kkong.vip
 .kkrb.net
@@ -56290,6 +56466,7 @@
 .kukahome.com
 .kukankeji.com
 .kukasofa.com
+.kuke.com
 .kuke99.com
 .kukecloud.com
 .kukongjian.com
@@ -56308,6 +56485,7 @@
 .kulemi.com
 .kulengvps.com
 .kuletco.com
+.kuleu.com
 .kuli.ren
 .kuli8.com
 .kuliwang.net
@@ -56729,6 +56907,7 @@
 .laizi.net
 .lajoson.com
 .lakala.com
+.lakecn.com
 .lalaba.com
 .lalavision.com
 .lalawaimai.com
@@ -57010,6 +57189,7 @@
 .laogu.com
 .laohaoren.com
 .laohu.com
+.laohu8.com
 .laohuabao.com
 .laohuangli.net
 .laohucaijing.com
@@ -57190,6 +57370,7 @@
 .lbbee.com
 .lbbniu.com
 .lbctjt.com
+.lbctrl.com
 .lbd-group.com
 .lbd99.com
 .lbddd.com
@@ -57208,6 +57389,7 @@
 .lbjsfz.com
 .lbjtjt.com
 .lbkaiguan.com
+.lbkrs.com
 .lbmobi.com
 .lbrencai.com
 .lbsdermyy.com
@@ -57332,6 +57514,7 @@
 .ldb.cc
 .ldbj.com
 .ldbmcs.com
+.ldboost.com
 .ldd.me
 .lddengine.com
 .lddgo.net
@@ -57348,6 +57531,7 @@
 .ldmap.net
 .ldmnq.com
 .ldoooo.com
+.ldplayer.net
 .ldqxn.com
 .ldrcw.com
 .ldseals.com
@@ -57790,6 +57974,7 @@
 .letwind.com
 .letwx.com
 .leuok.com
+.leux.net
 .levcauto.com
 .levect.com
 .level8cases.com
@@ -57877,6 +58062,7 @@
 .lfbxw.com
 .lfcharge.com
 .lfcmw.com
+.lfdapengu.com
 .lfdjex.com
 .lfex.com
 .lffloor.com
@@ -57972,6 +58158,7 @@
 .lhl.zone
 .lhmj.com
 .lhmp.cc
+.lhndksn.com
 .lhp-cdn-game.online
 .lhp-cdn-update.online
 .lhpharma.com
@@ -58037,6 +58224,7 @@
 .liangrunbio.com
 .liangshunet.com
 .liangtian-tech.com
+.lianguo-tech.com
 .lianguowang.com
 .liangwanjianshe.com
 .liangwei.cc
@@ -58045,6 +58233,7 @@
 .liangyi360.com
 .liangyiyy.com
 .liangyuan.com
+.liangyuji.com
 .liangzhishu.com
 .liangziheikeji.com
 .lianhaikeji.com
@@ -58162,6 +58351,7 @@
 .libssh.com
 .libsys.net
 .libtop.com
+.libtv.com
 .libvideo.com
 .lic-bcbc.com
 .lic-slf-dom.com
@@ -58364,6 +58554,8 @@
 .liketry.com
 .liking.site
 .likingfit.com
+.likli.chat
+.likli.net
 .likuso.com
 .lilacbbs.com
 .lilaigroup.com
@@ -58569,6 +58761,7 @@
 .linkdialy.com
 .linkeabc.com
 .linkease.com
+.linkease.net
 .linked-f.com
 .linked-reality.com
 .linkedbyx.com
@@ -58780,6 +58973,7 @@
 .litecoin.ink
 .litecoin.ren
 .litemob.net
+.litemob.vip
 .liteng-industry.com
 .litessl.com
 .lithomaterial.com
@@ -58886,6 +59080,7 @@
 .liuxianjt.com
 .liuxiaoer.com
 .liuxiaofan.com
+.liuxiaotong.com
 .liuxing.com
 .liuxingw.com
 .liuxuchao.com
@@ -59004,6 +59199,7 @@
 .liyuansz.com
 .liyugang.com
 .liyunde.com
+.liyunol.com
 .liyuplay.com
 .liyx.fun
 .lizaberese.com
@@ -59171,6 +59367,7 @@
 .lmkzx.com
 .lmlc.com
 .lmlq.com
+.lmm85.com
 .lmnano.com
 .lmnsaas.com
 .lmonkey.com
@@ -59297,6 +59494,7 @@
 .locvps.com
 .locvps.net
 .lodashjs.com
+.lodop.net
 .loexu.com
 .loftcn.com
 .lofter.com
@@ -60128,6 +60326,7 @@
 .luxemon.com
 .luxiangba.com
 .luxiangdong.com
+.luxiangwu.com
 .luxiangwu.net
 .luxiaoche.com
 .luxichemical.com
@@ -60305,6 +60504,7 @@
 .lx2.cok.elex.com
 .lx2.cok.elexapp.com
 .lx3.cok.elexapp.com
+.lx51ib3szv.cc
 .lx598.com
 .lx688.com
 .lxapk.com
@@ -60817,7 +61017,9 @@
 .ma.run
 .ma3you.com
 .ma5000.com
+.maa.plus
 .maaend.com
+.maafw.com
 .maanhui.com
 .maasdk.com
 .mabangerp.com
@@ -61139,6 +61341,7 @@
 .man6.org
 .managershare.com
 .manamana.net
+.manbangcredit.com
 .manben.com
 .manbenapi.com
 .manbetxoo.com
@@ -61166,6 +61369,7 @@
 .manfizz.com
 .manfred-auto.com
 .mangafuna.site
+.mangafuna.xyz
 .manganesenanhai.com
 .mangdream.com
 .mangg.com
@@ -61528,6 +61732,7 @@
 .mayiangel.com
 .mayicms.com
 .mayihr.com
+.mayihttp.com
 .mayiic.com
 .mayikankan.com
 .mayikt.com
@@ -61559,6 +61764,7 @@
 .mazhizuo.com
 .mazida.com
 .mb-go.com
+.mb518.com
 .mba518.com
 .mbabao.com
 .mbachina.com
@@ -62179,6 +62385,7 @@
 .mengdoc.com
 .mengdoctor.com
 .mengensha.com
+.mengfen.com
 .menggang.com
 .menggaole.com
 .menghailaw.com
@@ -62342,8 +62549,10 @@
 .mfk.com
 .mflady.com
 .mfniu.com
+.mfosunhani.com
 .mfpad.com
 .mfpay.net
+.mfpt8g.com
 .mfqqx.com
 .mfqyw.com
 .mfsj1908.com
@@ -62575,6 +62784,7 @@
 .micronetpay.com
 .microrui.net
 .microsate.com
+.microsoftuwp.com
 .microstarsoft.com
 .microstern.com
 .microtrading.com
@@ -62939,6 +63149,7 @@
 .minirizhi.com
 .minisforum.com
 .minishops.co
+.miniso.com
 .minisoyo.com
 .ministudy.com
 .minitiao.com
@@ -63076,6 +63287,7 @@
 .mixiaojin.com
 .mixin.cc
 .mixinshe.com
+.mixjia233.com
 .mixkr.com
 .mixly.org
 .mixmind.com
@@ -63334,6 +63546,7 @@
 .mobartsgame.com
 .mobawan.com
 .mobayx.com
+.mobbananagame.com
 .mobcb.com
 .mobcells.com
 .mobcloud.mobi
@@ -63615,6 +63828,9 @@
 .mooho.cloud
 .moojing.com
 .moolsun.com
+.moomoo.com
+.moomooequity.com
+.moomootrustee.com
 .moomv.com
 .moon-insight.com
 .moonbasa.com
@@ -63757,6 +63973,7 @@
 .mousycoder.com
 .moutaichina.com
 .mova-tech.com
+.movan.tech
 .movcam.com
 .movebroad.com
 .movelaser.com
@@ -64047,6 +64264,7 @@
 .mudu.tv
 .muduhs.com
 .muevcg.com
+.mufeikeji.com
 .mufengyue.com
 .muftc.com
 .muge.info
@@ -64073,6 +64291,7 @@
 .mulanlake.com
 .mulazim.com
 .mulightapp.com
+.mulingyuer.com
 .mulinsen.com
 .mulinyun.com
 .multi-parking.com
@@ -64572,6 +64791,7 @@
 .mytanwan.com
 .mytaofun.com
 .mytencentes.com
+.mytentv.com
 .mythbird.com
 .mythcall.com
 .mythcare.com
@@ -64628,6 +64848,7 @@
 .mz52.com
 .mz6.net
 .mz99.com
+.mzbcars.com
 .mzbei.com
 .mzbkw.com
 .mzboss.com
@@ -64684,6 +64905,7 @@
 .n-bros.net
 .n.biz
 .n0808.com
+.n0vadesktop.com
 .n12345.com
 .n1b.com
 .n2017.com
@@ -64716,6 +64938,7 @@
 .nagain.com
 .nagcloudcs.com
 .nagezan.net
+.nagi.fun
 .nahuayuan.com
 .nahuiyi.com
 .nahuo8.com
@@ -64835,6 +65058,7 @@
 .nanjingyinuo.com
 .nanjixiong.com
 .nanjtb.com
+.nanjyiyun.com
 .nankaimba.org
 .nanlew.com
 .nanlingwater.com
@@ -65536,6 +65760,7 @@
 .newzhongyuan.com
 .nexanl.com
 .nexaparty.com
+.nexprint.com
 .next-bei.com
 .next-playground.com
 .nextclass.club
@@ -65647,6 +65872,7 @@
 .nhfyyy.com
 .nhganggeban.com
 .nhhongyi.com
+.nhjdixj.com
 .nhjjlt.com
 .nhkaiyang.com
 .nhlq.com
@@ -65655,6 +65881,7 @@
 .nhnst.com
 .nhooo.com
 .nhspd.com
+.nht5dbh.cc
 .nhwa-group.com
 .nhygkj.com
 .nhzb.com
@@ -65750,6 +65977,7 @@
 .niimbot.com
 .niiwoo.com
 .nikanpian.com
+.nike.host
 .nike666.com
 .nikefans.com
 .nikkisoft.com
@@ -65802,6 +66030,7 @@
 .ningzhi.net
 .ningzhishidai.com
 .ningzhitec.com
+.niniyumaoyi.com
 .ninjacn.com
 .ninjadq.com
 .nint.com
@@ -66984,6 +67213,7 @@
 .npxsw.com
 .npz.com
 .nq6.com
+.nq6jitu4y.com
 .nq8.net
 .nqctek.com
 .nqez.com
@@ -67152,6 +67382,7 @@
 .nuanshi100.com
 .nuantingapp.com
 .nuantong8.com
+.nuanxinhm.com
 .nuanyuehanxing.com
 .nubb.com
 .nubia.com
@@ -67277,6 +67508,7 @@
 .nxnmedia.com
 .nxnresearch.com
 .nxny.com
+.nxog.fun
 .nxpta.com
 .nxrmyy.com
 .nxrrvmy.com
@@ -67509,6 +67741,7 @@
 .oejournal.org
 .oelove.com
 .oemao.com
+.oemdss.com
 .oemhouse.com
 .oemnew.com
 .oempromo.com
@@ -67563,6 +67796,7 @@
 .oh100.com
 .oh4k.com
 .ohausyt.com
+.ohdnhxj.com
 .ohedu.net
 .ohipic.com
 .ohltjt.com
@@ -67616,6 +67850,7 @@
 .ok619.com
 .ok888883.com
 .oka-vip.com
+.okaapps.com
 .okad.com
 .okada-china.com
 .okadwin.com
@@ -67650,6 +67885,7 @@
 .okki.com
 .okktee.com
 .oklaapp.com
+.oklink.com
 .oklinklink.com
 .okmao.com
 .okmart.com
@@ -67740,6 +67976,7 @@
 .omnijoi.com
 .omnivision-group.com
 .omnshoes.com
+.omobi.cc
 .omooo.com
 .omooo.net
 .omos88.com
@@ -68065,6 +68302,7 @@
 .optomedic.com
 .optuk2.com
 .optzmx.com
+.opus-gaming.com
 .opwill.com
 .opython.com
 .oqss.com
@@ -68095,6 +68333,7 @@
 .orbitmes.com
 .orbrand.com
 .orcadt.com
+.orcaterm.com
 .orchome.com
 .orcode.com
 .ordedr.com
@@ -68554,6 +68793,7 @@
 .paihb.com
 .paihotels.cc
 .paihuisy.com
+.paijitang.com
 .paikew.com
 .paiky.com
 .paiky.net
@@ -68732,6 +68972,7 @@
 .panyuwater.com
 .paodoo.com
 .paojiao.com
+.paojiaoyun.com
 .paoka.com
 .paokucloud.com
 .paolanhuanbao.com
@@ -69000,6 +69241,7 @@
 .pdfzj.com
 .pdgohome.com
 .pdgzf.com
+.pdhnx.com
 .pdhr.com
 .pdidc.com
 .pdie-expo.com
@@ -69053,6 +69295,7 @@
 .peer.as
 .peerkennel.com
 .pegbiocq.com
+.peidiannao.com
 .peidibrand.com
 .peidu.com
 .peihao.space
@@ -69098,6 +69341,7 @@
 .pelorseating.com
 .pemap.com
 .pemch.com
+.pen88.com
 .penavicoxm.com
 .pending-renewal-domain.com
 .pengbaoxuan.com
@@ -69398,6 +69642,7 @@
 .pic315.com
 .pic3733.com
 .pic720.com
+.picacgp.com
 .picatown.com
 .picbling.com
 .picc.com
@@ -69443,6 +69688,8 @@
 .piimg.com
 .piios.com
 .pikoplay.com
+.pikpak.me
+.pikpakdrive.com
 .pil0txia.com
 .pilidns.com
 .pilifu.com
@@ -69495,6 +69742,7 @@
 .pingevip.com
 .pingfangx.com
 .pingfanli.com
+.pingfanxt.com
 .pinggao.com
 .pinggaogroup.com
 .pinggu.com
@@ -69870,6 +70118,7 @@
 .poke203.com
 .poke88.com
 .pokemmc.com
+.pokemon-unitepgame.com
 .pokemon.vip
 .pokerbros.net
 .pokermate.net
@@ -70011,6 +70260,7 @@
 .powerchinanewenergy.com
 .powerchinashow.com
 .powerchinayun.com
+.powercx.com
 .powerde.com
 .powereasy.net
 .poweremarket.com
@@ -70275,6 +70525,7 @@
 .prs-motion.com
 .prsgl.com
 .prteco.com
+.prts.plus
 .prts.wiki
 .prttech.com
 .prvchina.com
@@ -70458,6 +70709,7 @@
 .pupuapi.com
 .pupufz.com
 .pupugo.com
+.pupumall.cc
 .pupumall.com
 .pupumall.net
 .pupurazzi.com
@@ -71287,6 +71539,7 @@
 .qianzhou.shop
 .qianzhu8.com
 .qianzhuvisa.com
+.qiao-cn.com
 .qiaobo.net
 .qiaobocnc.com
 .qiaobuqiao.com
@@ -71651,10 +71904,12 @@
 .qingshigame.com
 .qingshou.online
 .qingshow.net
+.qingshuimengw.com
 .qingshuo.com
 .qingshuxuetang.com
 .qingsongchou.com
 .qingsongjituan.com
+.qingsongjkkj.com
 .qingsonngxx.com
 .qingstor.com
 .qingtaoke.com
@@ -72382,6 +72637,7 @@
 .qsw.la
 .qswk.com
 .qswnet.com
+.qswpt.com
 .qsxiaoshuo.com
 .qsxiu.com
 .qsxuke.com
@@ -72507,6 +72763,7 @@
 .quansucloud.com
 .quantacn.com
 .quantaoyougou.com
+.quantil.com
 .quantilcn.net
 .quantilng.com
 .quantobio.com
@@ -73245,6 +73502,7 @@
 .qzxdianzi.com
 .qzxkeji.com
 .qzxx.com
+.qzy.xyz
 .qzyckhzx.com
 .qzynhhmm.com
 .qzyonyou.com
@@ -73266,6 +73524,7 @@
 .r-tms.net
 .r.bing.com
 .r.biz
+.r11cc.com
 .r12345.com
 .r147emh.com
 .r1y.com
@@ -73626,6 +73885,8 @@
 .rebang.today
 .rebatesme.com
 .rebo-group.com
+.recaptcha-cn.net
+.recaptcha.net
 .rechaos.com
 .recitymedia.com
 .reckfeng.com
@@ -74195,6 +74456,7 @@
 .rnhy.net
 .rnmachine.com
 .rnote.com
+.ro1029mango.com
 .ro50.com
 .road-group.com
 .roaderp.com
@@ -74235,6 +74497,7 @@
 .rock-chips.com
 .rockbrain.net
 .rockbundartmuseum.org
+.rockchips.net
 .rockdata.net
 .rockemb.com
 .rockerfm.com
@@ -74251,6 +74514,7 @@
 .rockyglass.com
 .roclee.com
 .rocoswatch.com
+.rocrp.net
 .roffar.com
 .roguelike.com
 .rohm-chip.com
@@ -75665,6 +75929,7 @@
 .sci-bioland.com
 .sci-fifans.net
 .sci-gz.com
+.sci-hub.ee
 .sci-hub.shop
 .sci-inv.com
 .sci-it.com
@@ -76274,6 +76539,7 @@
 .sdtlpm.com
 .sdtlyyjt.com
 .sdtryyjt.com
+.sdtsdt.net
 .sdtwxx.com
 .sdtxmq.com
 .sdtylq.net
@@ -76736,6 +77002,7 @@
 .sf024.com
 .sf2021.com
 .sf7.net
+.sf701.com
 .sf888.net
 .sfacg.com
 .sfadx.com
@@ -76928,6 +77195,7 @@
 .sh-nemoto.com
 .sh-oca.com
 .sh-pet.com
+.sh-playmax.com
 .sh-pn.com
 .sh-pod1-smp-device.apple.com
 .sh-pod2-smp-device.apple.com
@@ -77430,6 +77698,7 @@
 .shccio.com
 .shccpx.net
 .shccxy.com
+.shccywlkj.xyz
 .shcd.cc
 .shcell.com
 .shcell.org
@@ -77534,6 +77803,7 @@
 .shelter-china.com
 .shelterdome.net
 .shelwee.com
+.shemen365.com
 .shen-grh.com
 .shen-nao.com
 .shen-xi.com
@@ -78471,6 +78741,7 @@
 .shrrjt.com
 .shruanjie.com
 .shruisong.net
+.shrxnet.com
 .shry.net
 .shryou.com
 .shsaic.net
@@ -78657,6 +78928,7 @@
 .shuhaochaxun.com
 .shuhegroup.com
 .shuhenglib.com
+.shuhepay.com
 .shuhonggz.com
 .shuhua.com
 .shuhuast.com
@@ -78992,6 +79264,7 @@
 .shyrcw.com
 .shyrcw.net
 .shysjt.com
+.shytkjgs.com
 .shyuanye.com
 .shyueai.com
 .shyueyanghospital.com
@@ -79103,6 +79376,7 @@
 .sif.com
 .sifalu.com
 .sifangbazhu.tech
+.sifangclub.com
 .sifanggroup.com
 .sifangoa.com
 .sifary.com
@@ -79489,6 +79763,7 @@
 .sinyuan.com
 .sinzk.com
 .siobp.com
+.sioeye.com
 .siomxity.com
 .siomxity.net
 .sipai.com
@@ -80133,6 +80408,7 @@
 .smuszh.com
 .smuszsh.com
 .smvip8.com
+.smw9t0a.cc
 .smwd.tech
 .smxdiy.com
 .smxgjj.com
@@ -80289,6 +80565,7 @@
 .sobute.com
 .socang.com
 .socay.com
+.socbro.com
 .soccerbar.cc
 .socchina.net
 .soche8.com
@@ -81192,6 +81469,7 @@
 .starfishcloud.com
 .starfivetech.com
 .stargame.com
+.stargame.group
 .starhalo.mobi
 .staringos.com
 .starkai.com
@@ -81573,6 +81851,7 @@
 .suitaichem.com
 .suitdaily.com
 .suiunited.com
+.suiwan.com
 .suixianwang.net
 .suixin8.com
 .suixingpay.com
@@ -81808,6 +82087,7 @@
 .suntop168.com
 .suntray.com
 .suntrayoa.com
+.suntree-group.com
 .suntront.com
 .sunup.name
 .sunup3d.com
@@ -81903,6 +82183,7 @@
 .supermapcloud.com
 .supermapol.com
 .supernode.pro
+.superpande.com
 .superpb.com
 .superpowercn.com
 .superqq.com
@@ -82204,6 +82485,7 @@
 .sxd408.com
 .sxdagang.com
 .sxddy.com
+.sxdidc.com
 .sxdkj.com
 .sxds.com
 .sxdzyp.com
@@ -82249,6 +82531,7 @@
 .sxjbswyy.com
 .sxjcdyy.com
 .sxjd-cn.com
+.sxjd.ink
 .sxjdfreight.com
 .sxjdpm.com
 .sxjfloor.com
@@ -83275,6 +83558,7 @@
 .sztalent.org
 .sztanzo.com
 .sztara.com
+.sztbkj.com
 .sztc.com
 .sztd123.com
 .szte.com
@@ -83417,6 +83701,7 @@
 .szyptx.net
 .szyqjzxh.com
 .szyran.com
+.szyrtech.com
 .szys.net
 .szysjt.com
 .szysmpay.com
@@ -83800,6 +84085,7 @@
 .tanshudata.com
 .tansiling.com
 .tansoole.com
+.tantaly.com
 .tantanapp.com
 .tantanscience.com
 .tantu.com
@@ -84657,6 +84943,7 @@
 .tencentlink.com
 .tencentlkfz.com
 .tencentlog.com
+.tencentmaas.com
 .tencentmail.com
 .tencentmdb.com
 .tencentmeeting.com
@@ -84911,6 +85198,7 @@
 .tftplay.com
 .tfxqrmyy.com
 .tfyum.net
+.tfzhjg.com
 .tfzikao.com
 .tfzq.com
 .tg-vision.com
@@ -85044,6 +85332,7 @@
 .thepuli.com
 .theringlive.com
 .thesetech.com
+.theshikilab.com
 .thesmartmelon.com
 .theszt.com
 .thetali.com
@@ -85058,6 +85347,7 @@
 .thewhitedragons.com
 .thewowa.com
 .thexnode.com
+.theyojoy.com
 .theytree.com
 .thfdc.net
 .thfdcsoft.com
@@ -85164,6 +85454,7 @@
 .thz56.com
 .thzab.com
 .thztv.net
+.thzu.cc
 .ti-solar.com
 .ti0s.com
 .tiamaes.com
@@ -85507,8 +85798,12 @@
 .tiger-info.com
 .tiger-motion.com
 .tiger2doudou.com
+.tigerbbs.com
+.tigerbrokers.com
+.tigerbrokers.net
 .tigerdns.com
 .tigeresop.com
+.tigerfintech.com
 .tigermed.net
 .tigermedgrp.com
 .tigersecurities.com
@@ -85774,6 +86069,7 @@
 .tjmhc.com
 .tjmldy.com
 .tjmuch.com
+.tjnhscgs.com
 .tjnjw.com
 .tjoy.biz
 .tjpa-china.org
@@ -85959,6 +86255,7 @@
 .tljob8001.com
 .tljwbj.com
 .tljx.net
+.tlkg.com
 .tlomo.com
 .tloongroup.com
 .tlqwine.com
@@ -86297,6 +86594,7 @@
 .tool.la
 .tool.lu
 .tool56.com
+.tooldeer.com
 .tooleemesse.com
 .toolgg.com
 .toolkk.com
@@ -86364,6 +86662,7 @@
 .topit.pro
 .topjoy.com
 .topjoycloud.com
+.topkee.com
 .topkhealth.com
 .topku.com
 .toploong.com
@@ -86568,6 +86867,7 @@
 .toysir.com
 .toysol.com
 .toywx.com
+.tozzger.com
 .tp-data.com
 .tp-hivi.com
 .tp82.com
@@ -86648,6 +86948,7 @@
 .traceint.com
 .tracestour.com
 .tracevision.tv
+.tracker.ink
 .trackingio.com
 .trackingmore.com
 .tracup.com
@@ -87654,6 +87955,7 @@
 .tyjsq.com
 .tykd.com
 .tykmedicines.com
+.tylk.cc
 .tylls.com
 .tymcdn.com
 .tymotor.cc
@@ -87827,11 +88129,14 @@
 .u520.net
 .u58.com
 .u581.com
+.u5nm5uvh1w.com
 .u5wan.com
 .u6ex.com
 .u72.net
+.u77.games
 .u78785.com
 .u7u9.com
+.u7ygkovbl.cc
 .u88.com
 .u8ad.com
 .u8e.com
@@ -88475,6 +88780,7 @@
 .upkao.com
 .upkk.com
 .upkuajing.com
+.uploadlog.com
 .uplookedu.com
 .uplooking.com
 .upluck.cc
@@ -89074,6 +89380,7 @@
 .vephp.com
 .veqxiu.net
 .ver.cc
+.verdigz.com
 .vergilisme.com
 .verify5.com
 .verisilicon.com
@@ -89389,6 +89696,7 @@
 .visajx.com
 .visanc.com
 .visas.to
+.visaselectrewardhk.com
 .visasoo.com
 .visaun.com
 .visbodyfit.com
@@ -89721,6 +90029,7 @@
 .voleai.com
 .volit.com
 .volkswagen-anhui.com
+.volkswagen-cea.com
 .volleyballchina.com
 .volleychina.org
 .voltmemo.com
@@ -89783,6 +90092,7 @@
 .vpsaa.net
 .vpscang.com
 .vpsce.com
+.vpscompass.com
 .vpser.com
 .vpser.net
 .vpsguo.com
@@ -90646,6 +90956,7 @@
 .wboll.com
 .wbolt.com
 .wbpvc.com
+.wbrks.com
 .wbstar.com
 .wbsz.com
 .wbt5.com
@@ -90822,6 +91133,7 @@
 .webkv.com
 .webmaster.me
 .webmulu.com
+.webnovel.com
 .webok.me
 .webok.net
 .webond.net
@@ -90922,6 +91234,7 @@
 .weflywifi.com
 .wefunbio.com
 .wefunol.com
+.weg.fan
 .wegame.com
 .wegameapi.com
 .wegamedesign.com
@@ -90931,6 +91244,8 @@
 .wegamex.com.hk
 .wegdj.com
 .wegene.com
+.wegfan.com
+.wegic.ai
 .wego-healthcare.com
 .wegooooo.com
 .wehandbio.com
@@ -91017,6 +91332,7 @@
 .weighment.com
 .weigongju.org
 .weiguan.com
+.weiguangshanyao.com
 .weiguanlaw.com
 .weihaibsy.com
 .weihaicollege.com
@@ -91652,6 +91968,7 @@
 .wg999.com
 .wgc2025.com
 .wgce.space
+.wget.la
 .wghai.net
 .wghaos.com
 .wghostk.com
@@ -91804,6 +92121,7 @@
 .whgmbwg.com
 .whgnjt.com
 .whgnyy.com
+.whgqkj.com
 .whgtgh.com
 .whguangguyun.com
 .whguanshan.com
@@ -91873,6 +92191,7 @@
 .whjh120.com
 .whjiahai.com
 .whjiaoy.com
+.whjie.com
 .whjiku.com
 .whjinlong.com
 .whjkcj.com
@@ -91979,6 +92298,7 @@
 .whsdsyy.com
 .whsgj.com
 .whsgyy.com
+.whshila.com
 .whsir.com
 .whsjfs.com
 .whsjytyy.com
@@ -92069,6 +92389,7 @@
 .whxwxzxc.com
 .whxy.net
 .whxysz.net
+.whyaqianyin.com
 .whybh2015.com
 .whycan.com
 .whycw.com
@@ -92351,6 +92672,7 @@
 .wio2o.com
 .wiot.host
 .wipanda.com
+.wirefee.site
 .wireless-driver.com
 .wireless-tag.com
 .wirelesschina-summit.com
@@ -92589,6 +92911,7 @@
 .wlxtbj.com
 .wlxww.com
 .wlyfw.com
+.wlygrowth.com
 .wlyjbl.com
 .wlyongli.com
 .wlysjt.com
@@ -92641,6 +92964,7 @@
 .wmslz.com
 .wmsub.com
 .wmupd.com
+.wmvbo.com
 .wmvideo.com
 .wmviv.com
 .wmwm.com
@@ -92739,6 +93063,7 @@
 .wobwxe.com
 .woc.space
 .woc88.com
+.woca.fun
 .wochacha.com
 .woda.com
 .wodasi.com
@@ -93306,6 +93631,7 @@
 .wufan88.com
 .wufangzhai.com
 .wufazhuce.com
+.wufengdianzi.com
 .wufun.net
 .wufunb.com
 .wuganpark.com
@@ -93329,7 +93655,9 @@
 .wuhanghyy.com
 .wuhanhexin.com
 .wuhanins.com
+.wuhanjijin.com
 .wuhanjingce.com
+.wuhanjingshi.com
 .wuhankb.com
 .wuhankq.com
 .wuhanlanqing.com
@@ -93470,6 +93798,7 @@
 .wushuzw.com
 .wushuzw.org
 .wusong.com
+.wustec.com
 .wusuhan.com
 .wusunjiance.net
 .wusunk.com
@@ -93904,6 +94233,7 @@
 .wyshuoshuo.com
 .wysls.com
 .wysm88.com
+.wyswgb.com
 .wyteam.net
 .wytracir.com
 .wytx.net
@@ -94161,6 +94491,7 @@
 .xahxyk.com
 .xaidc.com
 .xainjo.com
+.xaippc.com
 .xaixs.org
 .xajfwy.com
 .xajiason.com
@@ -94428,6 +94759,7 @@
 .xdapp.com
 .xdbcb8.com
 .xdbin.com
+.xdc.at
 .xdcdn.com
 .xdcdn.net
 .xdcg100.com
@@ -94459,6 +94791,7 @@
 .xdkjjy.com
 .xdmb.xyz
 .xdmssp.com
+.xdmtat.com
 .xdn001.com
 .xdn10000.com
 .xdn2.com
@@ -94673,6 +95006,7 @@
 .xh0523.com
 .xh1958.com
 .xh39.com
+.xhair.pro
 .xhaiwai.com
 .xhante.com
 .xhay1122.com
@@ -95063,6 +95397,7 @@
 .xiaodigu.com
 .xiaoding110.com
 .xiaodingchui.com
+.xiaodingfang.com
 .xiaodiyouxi.com
 .xiaodongrui.com
 .xiaodongxier.com
@@ -95129,6 +95464,7 @@
 .xiaohongshu.net
 .xiaohouyisheng.com
 .xiaohouyunyin.com
+.xiaohu8.com
 .xiaohua8.com
 .xiaohuabaichu.com
 .xiaohuabuluo.com
@@ -95176,6 +95512,7 @@
 .xiaokepu.com
 .xiaokjwl.com
 .xiaokjwl66.com
+.xiaokuai.com
 .xiaokuihua.net
 .xiaokusha.com
 .xiaolachuxing.com
@@ -95389,6 +95726,7 @@
 .xiaoyanjiusheng.com
 .xiaoyantong.com
 .xiaoyanwenxue.com
+.xiaoyao.co
 .xiaoyaodsx.com
 .xiaoyaoxi.com
 .xiaoyaoyou.com
@@ -96814,6 +97152,7 @@
 .xn--2cyr99a.com
 .xn--2quu5hi8e69p.com
 .xn--2vra6db.com
+.xn--2vxsp6vi4j.com
 .xn--3bs70igqdr64f.com
 .xn--3bs781ecijtrt.com
 .xn--3bsp13hurlcwb.com
@@ -96965,6 +97304,7 @@
 .xn--ruqz9zcojm5sf19a.com
 .xn--s4t325g.com
 .xn--ses554g
+.xn--sgt856gbjl.cc
 .xn--sosw2ge0bs10aoq0a.com
 .xn--swts8irvtrtr.com
 .xn--tfr181fg2az43a.com
@@ -98166,6 +98506,7 @@
 .xzjiufa.com
 .xzjsxy.com
 .xzjtkg.com
+.xzjykj.com
 .xzkd.com
 .xzking.com
 .xzkssb.com
@@ -98246,6 +98587,7 @@
 .y007.com
 .y1995.com
 .y1v.com
+.y1yun.net
 .y2002.com
 .y2531.com
 .y3pm.com
@@ -98537,6 +98879,7 @@
 .yantangmilk.com
 .yantao.wiki
 .yantaparking.com
+.yantaqu.com
 .yantian-port.com
 .yantu360.net
 .yantubbs.com
@@ -98870,6 +99213,7 @@
 .ycnevpds.com
 .ycny.com
 .ycoa0898.com
+.ycoo.net
 .ycool.com
 .ycpack.net
 .ycpec.com
@@ -99681,6 +100025,7 @@
 .yikao88.com
 .yikaoapp.com
 .yikaochacha.com
+.yikeapi.com
 .yikebus.com
 .yikedou.com
 .yikeou.com
@@ -100085,6 +100430,7 @@
 .yishang.cc
 .yishangwang.com
 .yishangye.com
+.yishares.com
 .yishengfanyi.com
 .yishihui.com
 .yishihui.net
@@ -100111,6 +100457,7 @@
 .yisu.com
 .yisuan.net
 .yisuddoscdn.com
+.yisudian.com
 .yisuoyi.com
 .yit.com
 .yitai17.com
@@ -100204,6 +100551,7 @@
 .yixiu.cloud
 .yixiubx.com
 .yixiuxueyuan.com
+.yixlab.com
 .yixuan.net
 .yixue.com
 .yixue99.com
@@ -100778,6 +101126,8 @@
 .yohuu.com
 .yojcool.com
 .yojochina.com
+.yojoy.mobi
+.yojoy.vip
 .yoju360.com
 .yoju360.net
 .yoka.com
@@ -100923,6 +101273,7 @@
 .yorlaw.com
 .yorui.net
 .yoseleather.com
+.yostar.net
 .yostatic.com
 .yosulife.com
 .yot-mt.com
@@ -101399,6 +101750,7 @@
 .ypzdw.com
 .ypzhushou.com
 .yqacg.com
+.yqb.at
 .yqb.com
 .yqb920.com
 .yqbank.com
@@ -101466,6 +101818,7 @@
 .yrmpay.com
 .yrobot.com
 .yrom.net
+.yrqvlchq5.com
 .yrtgame.com
 .yrtyyds.com
 .yruan.com
@@ -101747,6 +102100,7 @@
 .yuanqiao.net
 .yuanqiao.pw
 .yuanqidesk.com
+.yuanqidesk3.com
 .yuanqilt.com
 .yuanqingsh.com
 .yuanqisenlin.com
@@ -101949,6 +102303,7 @@
 .yueye7.com
 .yueyear.com
 .yueyitingxin.com
+.yueyouqu.com
 .yueyouxs.com
 .yueyu114.com
 .yueyuanzhiye.com
@@ -102117,6 +102472,7 @@
 .yuncechina.com
 .yunceng.com
 .yunchelogistics.com
+.yunchen888.com
 .yuncheng.com
 .yunchexing.com
 .yunchip.com
@@ -102812,6 +103168,7 @@
 .yyds.space
 .yydsok.com
 .yydsym.com
+.yydsys.de
 .yydszp.com
 .yydy.com
 .yydzh.com
@@ -102888,6 +103245,7 @@
 .yywz123.com
 .yywzw.com
 .yyx.com
+.yyxdmn.com
 .yyxfilm.com
 .yyxfplayer.com
 .yyxmgl.com
@@ -103107,6 +103465,7 @@
 .z6e.com
 .z7xz.com
 .z888.net
+.z8api.com
 .z8q.cc
 .z9cdn.com
 .za-cosmetics.com
@@ -103211,6 +103570,7 @@
 .zaofabiao.com
 .zaofacai.com
 .zaogai.com
+.zaohaowu.net
 .zaojiadoc.com
 .zaojiance.com
 .zaojiance.net
@@ -103494,6 +103854,7 @@
 .zdnscloud.com
 .zdnscloud.info
 .zdnscloud.net
+.zdnsgtld.com
 .zdnymc.com
 .zdomo.com
 .zdong.net
@@ -103541,6 +103902,7 @@
 .zebraenglish.com
 .zebred.com
 .zecsma.com
+.zeda.net
 .zeda1.com
 .zedyer.com
 .zeedao.com
@@ -103582,6 +103944,7 @@
 .zenithspace.net
 .zenixauto.com
 .zenkungforging.com
+.zenlesszonezero.com
 .zenmen.com
 .zenner-metering.com
 .zeno-tech.com
@@ -104486,6 +104849,7 @@
 .zhi.hu
 .zhi10.com
 .zhi3.net
+.zhi35.com
 .zhiangit.com
 .zhiangroup.com
 .zhiannet.com
@@ -104607,6 +104971,7 @@
 .zhijian114.com
 .zhijianbao.com
 .zhijianchuhai.com
+.zhijianfengyi.com
 .zhijiangames.com
 .zhijiaow.com
 .zhijiaow.net
@@ -105174,6 +105539,7 @@
 .zhuangjiba.com
 .zhuangjidiy.com
 .zhuangjinshanhe.com
+.zhuangjitang.com
 .zhuangjizhuli.net
 .zhuangkou.com
 .zhuangku.com
@@ -107371,6 +107737,7 @@
 .zxnic.net
 .zxnrh.com
 .zxoid.com
+.zxp7.cc
 .zxpcloud.com
 .zxpec.com
 .zxpmq.com
@@ -107380,6 +107747,7 @@
 .zxsauto.com
 .zxshe.com
 .zxsmd.com
+.zxstech.com
 .zxstyl.com
 .zxswjx.com
 .zxsx.org
@@ -107544,6 +107912,7 @@
 .zyxintuo.com
 .zyxmmovie.com
 .zyxr.com
+.zyxwvutsrqpo.com
 .zyxxlyg.com
 .zyxyfy.com
 .zyxzyyy.com
@@ -107641,6 +108010,7 @@
 .zzkjgy.com
 .zzkk.cc
 .zzksjx.com
+.zzlcjj.xyz
 .zzlgxy.net
 .zzlinggong.com
 .zzliot.com
