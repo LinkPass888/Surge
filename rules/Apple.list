@@ -1,7 +1,7 @@
 # NAME: Apple
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 864
+# TOTAL: 862
 # 源自 blackmatrix7 Apple_Domain，剔除 547 条山寨 Beats 钓鱼域名，合并被父域覆盖的条目；IP 段含 17.0.0.0/8
 # 2026-12-13 按 NS 核验剔除非 Apple 山寨及失效域名 163 条；Apple 防御性注册域名（*.ns.apple.com）保留
 
@@ -504,7 +504,6 @@ DOMAIN-SUFFIX,appstore.hk
 DOMAIN-SUFFIX,appstore.my
 DOMAIN-SUFFIX,appstore.ph
 DOMAIN-SUFFIX,asto.re
-DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,darwinsource.com
 DOMAIN-SUFFIX,darwinsource.org
 DOMAIN-SUFFIX,darwinsourcecode.com
@@ -853,7 +852,6 @@ DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
 DOMAIN-SUFFIX,apzones.com
 DOMAIN-SUFFIX,icloud-content.com.cn
-DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,apple.news
 DOMAIN-SUFFIX,applemusic.com
 IP-CIDR,63.92.224.0/19,no-resolve
