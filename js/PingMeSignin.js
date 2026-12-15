@@ -82,7 +82,7 @@ async function startTasks() {
             if (d.retcode === 0) notifyMsg.push(`✅ 签到：${(d.result?.bonusHint || d.retmsg || '').replace(/\n/g, ' ')}`);
             else if (/already|已签|签到过/i.test(d.retmsg || '')) {
                 console.log("PingMe 今日已签到，跳过");
-                return $done();
+                return;
             }
             else notifyMsg.push(`⚠️ 签到：${d.retmsg}`);
         } catch (e) {
@@ -221,8 +221,14 @@ if (typeof $request !== 'undefined' && $request && $request.url && $request.url.
         paramsRaw: parseRawQuery($request.url),
         headers: $request.headers || {}
     };
+    let changed = true;
+    try {
+        const old = JSON.parse($persistentStore.read(ckKey) || 'null');
+        const strip = p => JSON.stringify(Object.keys(p || {}).filter(k => k !== 'sign' && k !== 'signDate').sort().map(k => [k, p[k]]));
+        changed = !old || strip(old.paramsRaw) !== strip(capture.paramsRaw);
+    } catch (e) {}
     $persistentStore.write(JSON.stringify(capture), ckKey);
-    notify('PingMe 获取成功✅', '现在你可以禁用此配置了');
+    if (changed) notify('PingMe 获取成功✅', '签到参数已更新');
     $done({});
 } else {
     startTasks();
@@ -235,7 +241,9 @@ function parseRawQuery(url) {
         if (!pair) return;
         const idx = pair.indexOf('=');
         if (idx < 0) return;
-        rawMap[pair.slice(0, idx)] = pair.slice(idx + 1);
+        const value = pair.slice(idx + 1);
+        try { rawMap[pair.slice(0, idx)] = decodeURIComponent(value); }
+        catch (e) { rawMap[pair.slice(0, idx)] = value; }
     });
     return rawMap;
 }
