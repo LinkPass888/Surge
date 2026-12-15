@@ -58,7 +58,7 @@ async function startTasks() {
                                 notifyMsg.push(`🎬 视频${i}：+${d.result?.bonus || '?'} Coins`);
                                 resolve(next());
                             } else {
-                                notifyMsg.push(`⏸ 视频${i}：${d.retmsg}`);
+                                console.log(`⏸ 视频${i}：${d.retmsg}`);
                                 resolve();
                             }
                         } catch (e) {
@@ -76,19 +76,14 @@ async function startTasks() {
     }
 
     try {
-        const res1 = await fetchApi('queryBalanceAndBonus');
-        try {
-            const d = JSON.parse(res1.body);
-            if (d.retcode === 0) notifyMsg.push(`💰 运行前余额：${d.result.balance} Coins`);
-            else notifyMsg.push(`⚠️ 查询：${d.retmsg}`);
-        } catch (e) {
-            notifyMsg.push('❌ 查询：解析失败');
-        }
-
         const res2 = await fetchApi('checkIn');
         try {
             const d = JSON.parse(res2.body);
             if (d.retcode === 0) notifyMsg.push(`✅ 签到：${(d.result?.bonusHint || d.retmsg || '').replace(/\n/g, ' ')}`);
+            else if (/already|已签|签到过/i.test(d.retmsg || '')) {
+                console.log("PingMe 今日已签到，跳过");
+                return $done();
+            }
             else notifyMsg.push(`⚠️ 签到：${d.retmsg}`);
         } catch (e) {
             notifyMsg.push('❌ 签到：解析失败');
@@ -220,4 +215,27 @@ function MD5(string) {
     return (WordToHex(a) + WordToHex(b) + WordToHex(c) + WordToHex(d)).toLowerCase();
 }
 
-startTasks();
+if (typeof $request !== 'undefined' && $request && $request.url && $request.url.includes('/app/queryBalanceAndBonus')) {
+    const capture = {
+        url: $request.url,
+        paramsRaw: parseRawQuery($request.url),
+        headers: $request.headers || {}
+    };
+    $persistentStore.write(JSON.stringify(capture), ckKey);
+    notify('PingMe 获取成功✅', '现在你可以禁用此配置了');
+    $done({});
+} else {
+    startTasks();
+}
+
+function parseRawQuery(url) {
+    const query = (url.split('?')[1] || '').split('#')[0];
+    const rawMap = {};
+    query.split('&').forEach(pair => {
+        if (!pair) return;
+        const idx = pair.indexOf('=');
+        if (idx < 0) return;
+        rawMap[pair.slice(0, idx)] = pair.slice(idx + 1);
+    });
+    return rawMap;
+}
