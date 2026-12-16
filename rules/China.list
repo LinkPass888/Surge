@@ -1,7 +1,7 @@
 # NAME: China
 # AUTHOR: LinkPass888
 # REPO: https://github.com/LinkPass888/Surge
-# TOTAL: 108120
+# TOTAL: 108123
 # DOMAIN-SET 格式：.example.com 匹配自身及子域
 # 数据源：Loyalsoldier/surge-rules direct.txt（accelerated-domains.china + apple-list + google-cn 等），
 # 加上 Sukka domestic 独有项与国产 AI 域名。手动同步，不自动更新。
@@ -9153,6 +9153,7 @@
 .agitationi.com
 .agitekservice.com
 .aglory.com
+.agm.lat
 .agnaw.com
 .agora.io
 .agoralab.co
@@ -19422,6 +19423,7 @@
 .chiheba.com
 .chihkao.com
 .chihm.com
+.chii.sarl
 .chiji-h5.com
 .chiji.app
 .childjia.com
@@ -54971,6 +54973,7 @@
 .kazhifu.com
 .kazithai.com
 .kazl.com
+.kazumi.fyi
 .kb.com
 .kb54.com
 .kb9.com
