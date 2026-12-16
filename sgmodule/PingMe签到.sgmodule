@@ -2,13 +2,16 @@
 #!desc=获取 PingMe 签到参数并执行每日定时签到任务。
 #!author=fmz200
 #!category=定时任务
+#!arguments=notify_mode:exception
+#!arguments-desc=notify_mode 通知模式：exception=仅异常通知，正常签到/已签到不提醒（默认）；all=每次都通知
+# notify_mode=exception 仅异常才通知（签到异常/解析失败/请求失败/任务失败），正常签到与已签到静默；notify_mode=all 每次运行都通知
 
 [Script]
 # 获取签到参数 (需手动触发一次：打开 PingMe App 并进入相关余额页面)
 PingMe获取签到参数 = type=http-request, pattern=^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus, script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/PingMeSignin.js, timeout=60
 
 # 定时签到任务 (每天 08:30 和 20:30 执行)
-PingMe签到 = type=cron, cronexp="46 7,19 * * *", script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/PingMeSignin.js, timeout=120, wake-system=1
+PingMe签到 = type=cron, cronexp="46 7,19 * * *", script-path=https://raw.githubusercontent.com/LinkPass888/Surge/refs/heads/main/js/PingMeSignin.js, timeout=120, wake-system=1, argument="{{{notify_mode}}}"
 
 [MITM]
 hostname = %APPEND% api.pingmeapp.net

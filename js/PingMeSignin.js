@@ -10,6 +10,9 @@ const VIDEO_DELAY = 8000;
 const ICON_URL = 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/PingMe.png';
 
 let notifyMsg = [];
+let hasException = false;
+const NOTIFY_MODE = (typeof $argument !== 'undefined' && $argument) ? String($argument).trim() : 'exception';
+const notifyNormal = NOTIFY_MODE !== 'exception';
 
 function notify(title, body) {
     $notification.post(title, '', body, { 'media-url': ICON_URL });
@@ -62,11 +65,11 @@ async function startTasks() {
                                 resolve();
                             }
                         } catch (e) {
-                            notifyMsg.push(`❌ 视频${i}：解析失败`);
+                            hasException = true; notifyMsg.push(`❌ 视频${i}：解析失败`);
                             resolve();
                         }
                     }).catch(err => {
-                        notifyMsg.push(`❌ 视频${i}：${err.error || '请求失败'}`);
+                        hasException = true; notifyMsg.push(`❌ 视频${i}：${err.error || '请求失败'}`);
                         resolve();
                     });
                 }, i === 0 ? 1500 : VIDEO_DELAY);
@@ -85,9 +88,9 @@ async function startTasks() {
                 alreadySigned = true;
                 console.log("PingMe 今日已签到，静默跑视频奖励");
             }
-            else notifyMsg.push(`⚠️ 签到：${d.retmsg}`);
+            else { hasException = true; notifyMsg.push(`⚠️ 签到：${d.retmsg}`); }
         } catch (e) {
-            notifyMsg.push('❌ 签到：解析失败');
+            hasException = true; notifyMsg.push('❌ 签到：解析失败');
         }
 
         await doVideoLoop(MAX_VIDEO);
@@ -100,7 +103,7 @@ async function startTasks() {
             console.log("查询最新余额失败！");
         }
 
-        if (alreadySigned) console.log('PingMe 已签到，静默完成\n' + notifyMsg.join('\n'));
+        if ((alreadySigned || !notifyNormal) && !hasException) console.log('PingMe 静默完成\n' + notifyMsg.join('\n'));
         else notify('PingMe签到 🎉 任务完成', notifyMsg.join('\n'));
     } catch (err) {
         notify('PingMe签到 ❌ 任务失败', notifyMsg.join('\n') + '\n' + (err.error || String(err)));
@@ -230,7 +233,7 @@ if (typeof $request !== 'undefined' && $request && $request.url && $request.url.
         changed = !old || strip(old.paramsRaw) !== strip(capture.paramsRaw);
     } catch (e) {}
     $persistentStore.write(JSON.stringify(capture), ckKey);
-    if (changed) notify('PingMe 获取成功✅', '签到参数已更新');
+    if (changed && notifyNormal) notify('PingMe 获取成功✅', '签到参数已更新');
     $done({});
 } else {
     startTasks();
