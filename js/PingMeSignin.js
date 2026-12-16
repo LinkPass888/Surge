@@ -75,14 +75,15 @@ async function startTasks() {
         return next();
     }
 
+    let alreadySigned = false;
     try {
         const res2 = await fetchApi('checkIn');
         try {
             const d = JSON.parse(res2.body);
             if (d.retcode === 0) notifyMsg.push(`✅ 签到：${(d.result?.bonusHint || d.retmsg || '').replace(/\n/g, ' ')}`);
-            else if (/already|已签|签到过/i.test(d.retmsg || '')) {
-                console.log("PingMe 今日已签到，跳过");
-                return;
+            else if (/already|已签|签到过|签过到|已经签/i.test(d.retmsg || '')) {
+                alreadySigned = true;
+                console.log("PingMe 今日已签到，静默跑视频奖励");
             }
             else notifyMsg.push(`⚠️ 签到：${d.retmsg}`);
         } catch (e) {
@@ -99,7 +100,8 @@ async function startTasks() {
             console.log("查询最新余额失败！");
         }
 
-        notify('PingMe签到 🎉 任务完成', notifyMsg.join('\n'));
+        if (alreadySigned) console.log('PingMe 已签到，静默完成\n' + notifyMsg.join('\n'));
+        else notify('PingMe签到 🎉 任务完成', notifyMsg.join('\n'));
     } catch (err) {
         notify('PingMe签到 ❌ 任务失败', notifyMsg.join('\n') + '\n' + (err.error || String(err)));
     } finally {
