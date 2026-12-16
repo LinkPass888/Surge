@@ -263,7 +263,7 @@ function parseCatalog(payload) {
   return out;
 }
 // cb(err, models)：缓存新鲜直接回，否则在线拉，失败回退缓存/静态兜底
-function getCatalog(token, cb) {
+function getCatalog(token, cb, retried) {
   const cached = loadCatalog();
   if (cached && cached.models && cached.models.length && Date.now() - cached.at < CAT_TTL) {
     return cb(null, cached.models);
@@ -271,6 +271,12 @@ function getCatalog(token, cb) {
   $httpClient.get(
     { url: LLM + "/model_catalog", headers: { Authorization: "Bearer " + token, Accept: "application/json" }, timeout: 15 },
     function (err, resp, data) {
+      if (!err && resp && resp.status === 401 && !retried && !A.token) {
+        return refreshToken(function (e2, t2) {
+          if (e2) return cb(null, (cached && cached.models) || FALLBACK_MODELS);
+          getCatalog(t2, cb, true);
+        });
+      }
       let models = [];
       if (!err && resp && resp.status === 200) {
         try { models = parseCatalog(JSON.parse(data)); } catch (e) { models = []; }
@@ -289,6 +295,7 @@ function mapModel(m) {
   const k = (m || "").toLowerCase().replace(/[^a-z0-9.]/g, "");
   if (!k) return "raccoon-chat-ml-5-5";
   if (k.indexOf("glm") >= 0) return "sn-glm-5-3-flash";
+  if (/^(gpt|o1|o3|o4|claude|gemini|deepseek|kimi|qwen|llama|mistral)/.test(k)) return "raccoon-chat-ml-5-5";
   if (k.indexOf("raccoon") >= 0 || k.indexOf("office") >= 0) {
     const cat = loadCatalog();
     if (cat && cat.models) {
@@ -458,6 +465,8 @@ if (typeof $request === "undefined" || !$request || !$request.url) {
       let reqBody;
       try { reqBody = JSON.parse($request.body || "{}"); } catch (err) { return errResp(400, "请求体不是合法 JSON"); }
       reqBody.model = mapModel(reqBody.model);
+      const catCache = loadCatalog();
+      if (!catCache || Date.now() - catCache.at >= CAT_TTL) getCatalog(token, function () {});
       // stream 原样透传：客户端要流式给流式，要 JSON 给 JSON（llm/v2 是标准 OpenAI 网关）
       const headers = { "Content-Type": "application/json", Accept: "*/*", Authorization: "Bearer " + token };
       $done({
@@ -493,8 +502,7 @@ if (typeof $request === "undefined" || !$request || !$request.url) {
         function (err, resp, data) {
           jsonResp(200, {
             http: resp ? resp.status : 0,
-            token_head: token.slice(0, 12),
-            body_head: String(data || err || "").slice(0, 3000),
+            body_head: String(data || err || "").slice(0, 500),
           });
         }
       );
