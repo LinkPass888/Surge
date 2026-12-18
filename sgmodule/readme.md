@@ -26,3 +26,4 @@
 1. 在 Surge 中打开 **模块** 界面
 2. 选择 **从 URL 下载**
 3. 输入对应模块的 raw URL（推荐）
+| **Spotify.sgmodule** | Spotify 会员配置、去广告、歌词补全与简中翻译 |

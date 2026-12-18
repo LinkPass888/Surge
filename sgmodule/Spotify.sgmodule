@@ -1,0 +1,43 @@
+#!name=Spotify Premium
+#!desc=会员配置、去广告（preroll/首页/搜索/弹窗），歌词补全与简中翻译优先
+#!category=去广告
+#!date=2026-12-18
+#!version=2026.12.18.1
+#!arguments=Lyrics:"true",Translate:"true",TargetLanguage:"zh-CN",Ads:"true"
+#!arguments-desc=Lyrics：启用歌词补全。Translate：启用歌词翻译。TargetLanguage：翻译目标语言，默认 zh-CN。Ads：启用去广告。歌词优先用网易云现成简中翻译（按时间轴对齐），其次 Google/备用机翻；无官方歌词时按歌名、歌手、时长评分匹配网易云/LRCLIB 补全。更新后请停用其他 Spotify 歌词/去广告模块，避免重复处理同一接口。基于 Reukix/ukix（MIT）优化。
+
+[Rule]
+AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+DOMAIN,adeventtracker.spotify.com,REJECT
+
+[Header Rewrite]
+http-request ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
+
+[URL Rewrite]
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/pendragon - reject
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/pam-view-service\/ - reject
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq - reject
+
+[Map Local]
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/gabo-receiver-service data-type=text data="" status-code=200 header="Cache-Control:no-cache|Content-Length:0"
+
+[Script]
+spotify-ads = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/ads\/v[0-9]+\/ads\/?(?:\?[^#]*)?$,requires-body=1,max-size=1048576,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-ads.js,argument=Ads={{{Ads}}}
+
+spotify-home = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-home.js,argument=Ads={{{Ads}}}
+
+spotify-search = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/browsita\/v[0-9]+\/browse,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-search.js,argument=Ads={{{Ads}}}
+
+spotify-scroll = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-lyrics.js,argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}
+
+spotify-lyrics = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=20,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-lyrics.js,argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}
+
+spotify-lyrics-metadata = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-lyrics.js,argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}
+
+spotify-lyrics-playback = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-lyrics.js,argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}
+
+spotify-proto = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-proto.js
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
