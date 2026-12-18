@@ -155,27 +155,33 @@
       const headers = { "User-Agent": "UKIX-Spotify-Lyrics/1.0", Accept: "application/json,text/html", ...(options.headers || {}) };
       if (vendor === "netease") headers.Referer = "https://music.163.com/";
       if (vendor === "qq") headers.Referer = "https://c.y.qq.com/";
-      // Construct fresh headers: never forward Spotify tokens, cookies or device IDs.
-      const request = { url: address, headers, timeout: Math.max(1, Math.min(3, Math.floor((deadline - now()) / 1000))), "auto-cookie": false };
-      if (options.body !== undefined) request.body = options.body;
-      const send = options.body !== undefined ? $httpClient.post : $httpClient.get;
-      send.call($httpClient, request, (error, response, body) => {
-        const status = Number(response?.status || response?.statusCode);
-        const bodyText = typeof body === "string" ? body : "";
-        // Google answers a flagged egress IP with a 302 to /sorry/ (captcha),
-        // which Surge follows; treat that final page as a long cooldown so the
-        // fallback providers get used instead of retrying Google every song.
-        const captcha = /\/sorry\/|unusual traffic/i.test(bodyText.slice(0, 4096));
-        if (status === 429 || status === 503 || status === 403 || captcha) {
-          const retry = String(header(response.headers, "retry-after"));
-          const seconds = /^\d+$/.test(retry) ? Number(retry) : Math.max(0, (Date.parse(retry) - now()) / 1000);
-          const fallback = vendor.startsWith("google") ? 1800 : 120;
-          save(value => { value.cooldowns = value.cooldowns || {}; value.cooldowns[vendor] = now() + (Number.isFinite(seconds) && seconds > 0 ? Math.max(1, seconds) : fallback) * 1000 + 500; });
-        }
-        if (error || !response || status !== 200 || captcha) return reject(new Error("lookup unavailable"));
-        if ((typeof body === "string" ? body.length : body?.byteLength || 0) > 307200) return reject(new Error("lookup oversized"));
-        try { resolve(typeof body === "string" ? body : text(bytes(body))); } catch (e) { reject(e); }
-      });
+      const attempt = () => {
+        // Construct fresh headers: never forward Spotify tokens or cookies.
+        const request = { url: address, headers, timeout: Math.max(1, Math.min(2, Math.floor((deadline - now()) / 1000))), "auto-cookie": false };
+        if (options.body !== undefined) request.body = options.body;
+        const send = options.body !== undefined ? $httpClient.post : $httpClient.get;
+        send.call($httpClient, request, (error, response, body) => {
+          const status = Number(response?.status || response?.statusCode);
+          const bodyText = typeof body === "string" ? body : "";
+          // Google answers a flagged egress IP with a 302 to /sorry/ (captcha),
+          // which Surge follows; treat that final page as a long cooldown so
+          // fallback providers get used instead of retrying Google every song.
+          const captcha = /\/sorry\/|unusual traffic/i.test(bodyText.slice(0, 4096));
+          const failed = error || !response || status !== 200 || captcha
+            || (typeof body === "string" ? body.length : body?.byteLength || 0) > 307200;
+          if (failed) {
+            if (status === 429 || status === 503 || status === 403 || captcha) {
+              const retry = String(header(response?.headers, "retry-after"));
+              const seconds = /^\d+$/.test(retry) ? Number(retry) : Math.max(0, (Date.parse(retry) - now()) / 1000);
+              const fallback = vendor.startsWith("google") ? 1800 : 120;
+              save(value => { value.cooldowns = value.cooldowns || {}; value.cooldowns[vendor] = now() + (Number.isFinite(seconds) && seconds > 0 ? Math.max(1, seconds) : fallback) * 1000 + 500; });
+            }
+            return reject(new Error("lookup unavailable"));
+          }
+          try { resolve(typeof body === "string" ? body : text(bytes(body))); } catch (e) { reject(e); }
+        });
+      };
+      attempt();
     });
   }
   const json = async (address, vendor, options) => JSON.parse(await http(address, vendor, options));
@@ -388,17 +394,27 @@
     if (entry?.expires > now()) return entry.result || null;
     const info = await infoFor(id);
     if (!info) return null;
-    // Sequential on purpose: parallel providers would hold several search
-    // and lyric payloads at once, which matters under Surge iOS memory caps.
+    // Two parallel stages: at most two provider payloads in flight (memory),
+    // but a dead provider no longer serializes the whole chain.
     let complete = true;
-    for (const provider of [netease, qq, kugou, lrclib]) {
-      try {
-        const result = await provider(info);
-        if (result) { storeTrack(id, { result, expires: now() + 7 * DAY }); return result; }
-      } catch (_) { complete = false; }
+    for (const stage of [[netease, qq], [kugou, lrclib]]) {
+      const pending = stage.map(provider => provider(info).then(value => ({ value }), () => ({ value: null, failed: true })));
+      let result = null;
+      for (const item of pending) {
+        const settled = await item;
+        if (settled.failed) complete = false;
+        if (settled.value) { result = settled.value; break; }
+      }
+      if (result) {
+        console.log("Spotify lyrics: filled by " + result.provider);
+        storeTrack(id, { result, expires: now() + 7 * DAY });
+        return result;
+      }
       if (now() >= deadline) { complete = false; break; }
     }
-    if (complete) storeTrack(id, { result: null, expires: now() + 15 * 60000 });
+    // Cache misses briefly even on partial failure: the app asks for lyrics
+    // several times per song and must not rerun the whole chain each time.
+    storeTrack(id, { result: null, expires: now() + (complete ? 15 : 5) * 60000 });
     return null;
   }
   const languageKey = lang => /^zh(?:-|$)/i.test(lang) ? "zh" : String(lang).toLowerCase();
@@ -461,6 +477,7 @@
     for (let i = 0; i < sourceText.length; i++) hash = ((hash << 5) + hash + sourceText.charCodeAt(i)) >>> 0;
     const source = sourceText.length + ":" + hash, saved = cache().tracks[id]?.translations?.[target];
     if (saved?.source === source && saved.expires > now()) return saved.lines;
+    if (saved?.failedSource === source && saved.failedUntil > now()) return null;
     const detected = detectSource(lines);
     if (languageKey(detected) === languageKey(target)) return null;
     let output = null;
@@ -469,12 +486,18 @@
     if (/^zh(?:-|$)/i.test(target)) {
       try {
         const info = await infoFor(id);
-        const found = info && await neteaseFetch(info);
-        if (found?.translated?.length) output = alignTranslation(lines, found.translated);
-        if (!output && info) {
-          const qqFound = await qqFetch(info);
-          if (qqFound?.translated?.length) output = alignTranslation(lines, qqFound.translated);
-        }
+        if (info) {
+          const pending = [neteaseFetch(info), qqFetch(info)]
+            .map(promise => promise.then(value => ({ value }), () => ({ value: null, failed: true })));
+          const outcomes = [];
+          for (const item of pending) {
+            const settled = await item;
+            outcomes.push(settled.failed ? "err" : (settled.value?.translated?.length || 0));
+            if (settled.value?.translated?.length) output = alignTranslation(lines, settled.value.translated);
+            if (output) break;
+          }
+          console.log("Spotify lyrics: zh lookup netease=" + outcomes[0] + " qq=" + (outcomes[1] ?? "skip") + " aligned=" + Boolean(output));
+        } else console.log("Spotify lyrics: zh lookup skipped, no track info");
       } catch (_) { /* Machine translation below. */ }
     }
     if (!output) {
@@ -483,7 +506,10 @@
       const unique = [...new Set(lines.map(l => l.words.trim()).filter(w => w && /[\p{L}]/u.test(w)))];
       if (!unique.length || unique.some(w => w.length > 900)) return null;
       const translated = await machineTranslate(unique, detected);
-      if (!translated) return null;
+      if (!translated) {
+        storeTrack(id, { translations: { ...(cache().tracks[id]?.translations || {}), [target]: { failedSource: source, failedUntil: now() + 10 * 60000 } } });
+        return null;
+      }
       const map = new Map(unique.map((w, i) => [w, translated[i] || ""]));
       output = lines.map(l => map.get(l.words.trim()) || "");
     }
