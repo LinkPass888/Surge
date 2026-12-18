@@ -17,7 +17,7 @@
 | **raccoon-openai.js** | 商汤小浣熊 OpenAI 兼容反代 + 每日签到 | 小浣熊OpenAI反代 |
 | **sky-queue-bypass.js** | Sky光·遇排队响应改写 | SkyQueueBypass |
 | **testflight.js** | TestFlight 公测名额监控 | TestFlight监控 |
-| **Spotify-lyrics.js** | Spotify 歌词补全与简中翻译（网易云译文对齐 + 机翻兜底） | Spotify |
+| **Spotify-lyrics.js** | Spotify 歌词补全与简中翻译（网易云/QQ 译文对齐 + 酷狗/LRCLIB 兜底 + 机翻） | Spotify |
 | **Spotify-ads.js** | Spotify preroll 广告 pod 清空 | Spotify |
 | **Spotify-home.js** | Spotify 首页广告 section 移除 | Spotify |
 | **Spotify-search.js** | Spotify 搜索页赞助块隐藏 | Spotify |

@@ -4,6 +4,8 @@
 // - Netease tlyric aligned by timestamp (median offset) before machine translation
 // - translation provider chain with dedupe, captcha cooldown and fallbacks
 // - alternatives reordered target-first and advertised in field 19
+// - QQ Music / Kugou plain-LRC fallbacks (no QRC/KRC decryption), providers
+//   run sequentially and cache stays small for Surge iOS memory limits
 (() => {
   const KEY = "UKIX.Spotify.Lyrics.v2";
   const DAY = 86400000;
@@ -115,11 +117,14 @@
     }
     return output.padStart(22, "0");
   }
+  let cacheMemo = null;
   function cache() {
+    if (cacheMemo) return cacheMemo;
     try {
       const value = JSON.parse($persistentStore.read(KEY) || "{}");
-      return value.version === 1 && value.tracks && typeof value.tracks === "object" ? value : { version: 1, tracks: {}, cooldowns: {} };
-    } catch (_) { return { version: 1, tracks: {}, cooldowns: {} }; }
+      cacheMemo = value.version === 1 && value.tracks && typeof value.tracks === "object" ? value : { version: 1, tracks: {}, cooldowns: {} };
+    } catch (_) { cacheMemo = { version: 1, tracks: {}, cooldowns: {} }; }
+    return cacheMemo;
   }
   function save(change) {
     try {
@@ -128,7 +133,7 @@
       let size = 0;
       for (const [i, id] of ids.entries()) {
         size += JSON.stringify(value.tracks[id]).length;
-        if (i >= 40 || size > 500000) delete value.tracks[id];
+        if (i >= 20 || size > 262144) delete value.tracks[id];
       }
       $persistentStore.write(JSON.stringify(value), KEY);
     } catch (_) { console.log("Spotify lyrics: cache write skipped"); }
@@ -144,13 +149,17 @@
     const key = Object.keys(headers || {}).find(k => k.toLowerCase() === name);
     return key ? headers[key] : "";
   }
-  function http(address, vendor) {
+  function http(address, vendor, options = {}) {
     return new Promise((resolve, reject) => {
       if (now() >= deadline || (cache().cooldowns?.[vendor] || 0) > now()) return reject(new Error("lookup deferred"));
-      const headers = { "User-Agent": "UKIX-Spotify-Lyrics/1.0 (https://github.com/Reukix/ukix)", Accept: "application/json,text/html" };
+      const headers = { "User-Agent": "UKIX-Spotify-Lyrics/1.0", Accept: "application/json,text/html", ...(options.headers || {}) };
       if (vendor === "netease") headers.Referer = "https://music.163.com/";
+      if (vendor === "qq") headers.Referer = "https://c.y.qq.com/";
       // Construct fresh headers: never forward Spotify tokens, cookies or device IDs.
-      $httpClient.get({ url: address, headers, timeout: Math.max(1, Math.min(4, Math.floor((deadline - now()) / 1000))), "auto-cookie": false }, (error, response, body) => {
+      const request = { url: address, headers, timeout: Math.max(1, Math.min(3, Math.floor((deadline - now()) / 1000))), "auto-cookie": false };
+      if (options.body !== undefined) request.body = options.body;
+      const send = options.body !== undefined ? $httpClient.post : $httpClient.get;
+      send.call($httpClient, request, (error, response, body) => {
         const status = Number(response?.status || response?.statusCode);
         const bodyText = typeof body === "string" ? body : "";
         // Google answers a flagged egress IP with a 302 to /sorry/ (captcha),
@@ -164,12 +173,29 @@
           save(value => { value.cooldowns = value.cooldowns || {}; value.cooldowns[vendor] = now() + (Number.isFinite(seconds) && seconds > 0 ? Math.max(1, seconds) : fallback) * 1000 + 500; });
         }
         if (error || !response || status !== 200 || captcha) return reject(new Error("lookup unavailable"));
+        if ((typeof body === "string" ? body.length : body?.byteLength || 0) > 307200) return reject(new Error("lookup oversized"));
         try { resolve(typeof body === "string" ? body : text(bytes(body))); } catch (e) { reject(e); }
       });
     });
   }
-  const json = async (address, vendor) => JSON.parse(await http(address, vendor));
+  const json = async (address, vendor, options) => JSON.parse(await http(address, vendor, options));
+  function base64Text(value) {
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const clean = String(value || "").replace(/[^A-Za-z0-9+/=]/g, "");
+    const out = [];
+    for (let i = 0; i < clean.length; i += 4) {
+      const n = [0, 1, 2, 3].map(j => alphabet.indexOf(clean[i + j] || "="));
+      out.push((n[0] << 2) | (n[1] >> 4));
+      if (clean[i + 2] !== "=") out.push(((n[1] & 15) << 4) | (n[2] >> 2));
+      if (clean[i + 3] !== "=") out.push(((n[2] & 3) << 6) | n[3]);
+    }
+    return text(new Uint8Array(out));
+  }
   const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+  // Compact alias subset (Lyricify's full table has 2077 entries; this keeps
+  // the common Chinese/Japanese/Korean names without bloating the script).
+  const ARTIST_ALIAS = { "jay chou": "周杰伦", "jj lin": "林俊杰", "eason chan": "陈奕迅", "jolin tsai": "蔡依林", "leehom wang": "王力宏", "david tao": "陶喆", "mayday": "五月天", "g.e.m.": "邓紫棋", "li ronghao": "李荣浩", "joker xue": "薛之谦", "eric chou": "周兴哲", "yoga lin": "林宥嘉", "stefanie sun": "孙燕姿", "angela chang": "张韶涵", "fish leong": "梁静茹", "rainie yang": "杨丞琳", "will pan": "潘玮柏", "cyndi wang": "王心凌", "hebe tien": "田馥甄", "sodagreen": "苏打绿", "wu bai": "伍佰", "jacky cheung": "张学友", "andy lau": "刘德华", "faye wong": "王菲", "sandy lam": "林忆莲", "karen mok": "莫文蔚", "joey yung": "容祖儿", "hins cheung": "张敬轩", "khalil fong": "方大同", "tanya chua": "蔡健雅", "a-mei": "张惠妹", "jam hsiao": "萧敬腾", "lala hsu": "徐佳莹", "crowd lu": "卢广仲", "kenshi yonezu": "米津玄師", "fujii kaze": "藤井风", "hikaru utada": "宇多田光", "aimyon": "あいみょん", "yuuri": "優里", "iu": "IU", "taeyeon": "金泰妍" };
+  const aliasArtist = name => ARTIST_ALIAS[String(name || "").trim().toLowerCase()] || name;
   const stripSuffix = value => String(value || "")
     .replace(/\((?:feat\.?|with|remaster(?:ed)?|live|acoustic|instrumental|version|edit|explicit)[^)]*\)/gi, "")
     .replace(/\[(?:feat\.?|remaster(?:ed)?)[^\]]*\]/gi, "")
@@ -183,7 +209,7 @@
     let score = 0;
     if (wantTitle && wantTitle === gotTitle) score += 50;
     else if (wantTitle.length >= 4 && gotTitle.length >= 4 && (wantTitle.includes(gotTitle) || gotTitle.includes(wantTitle))) score += 30;
-    const wantArtists = info.artists.map(a => normalize(stripSuffix(a))).filter(Boolean);
+    const wantArtists = info.artists.flatMap(a => [a, aliasArtist(a)]).map(a => normalize(stripSuffix(a))).filter(Boolean);
     const gotArtists = (artists || []).flatMap(a => String(a).split(/\s*(?:,|&|\/|;|feat\.?)\s*/i)).map(a => normalize(stripSuffix(a))).filter(Boolean);
     if (gotArtists.some(a => wantArtists.includes(a))) score += 30;
     else if (gotArtists.some(a => a.length >= 3 && wantArtists.some(w => w.includes(a) || a.includes(w)))) score += 18;
@@ -206,7 +232,7 @@
     for (const row of input.split(/\r?\n/)) {
       const times = [...row.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
       const words = row.replace(/\[[^\]]*\]/g, "").trim();
-      if (!words) continue;
+      if (!words || /^(?:作词|作曲|编曲|制作人|词|曲|演唱|原唱)\s*[:：]/.test(words)) continue;
       if (times.length) for (const t of times) lines.push({ start: Math.max(0, Number(t[1]) * 60000 + Number(t[2]) * 1000 + Number((t[3] || "").padEnd(3, "0")) + offset), words, syllables: [] });
       else if (plain && !/^\s*\[[a-z]+:/i.test(row)) lines.push({ start: 0, words, syllables: [] });
     }
@@ -261,7 +287,7 @@
   const neteaseMemo = new Map();
   function neteaseFetch(info) {
     if (!neteaseMemo.has(info.id)) neteaseMemo.set(info.id, (async () => {
-      const queries = [info.title + " " + info.artists[0], info.title];
+      const queries = [info.title + " " + aliasArtist(info.artists[0]), info.title];
       const seen = new Set();
       for (const query of queries) {
         const search = await json("https://music.163.com/api/cloudsearch/pc?type=1&limit=10&offset=0&s=" + encodeURIComponent(query), "netease");
@@ -293,6 +319,50 @@
   async function netease(info) {
     return (await neteaseFetch(info))?.result || null;
   }
+  const qqMemo = new Map();
+  function qqFetch(info) {
+    if (!qqMemo.has(info.id)) qqMemo.set(info.id, (async () => {
+      // Desktop search returns empty lists; the Mobile interface works.
+      const payload = JSON.stringify({ comm: { ct: 19, cv: 1873, format: "json" }, req_1: { method: "DoSearchForQQMusicMobile", module: "music.search.SearchCgiService", param: { num_per_page: 10, page_num: 1, query: info.title + " " + aliasArtist(info.artists[0]), search_type: 0 } } });
+      const search = await json("https://u.y.qq.com/cgi-bin/musicu.fcg", "qq", { body: payload, headers: { "Content-Type": "application/json" } });
+      const body = search?.req_1?.data?.body || {};
+      const list = body.item_song || body.song?.list || [];
+      const songs = list.map((song, rank) => ({ song, score: matchScore(info, song.name || song.title, (song.singer || []).map(a => a.name), Number(song.interval) * 1000, rank) }))
+        .filter(x => x.score >= 55 && x.song.mid).sort((a, b) => b.score - a.score);
+      for (const { song } of songs.slice(0, 2)) {
+        const form = "songmid=" + encodeURIComponent(song.mid) + "&g_tk=5381&format=json&inCharset=utf8&outCharset=utf8&platform=yqq&needNewCode=0";
+        const data = await json("https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg", "qq", { body: form, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+        const lines = lrc(base64Text(data?.lyric));
+        if (!meaningful(lines)) continue;
+        const translated = lrc(base64Text(data?.trans));
+        const alternatives = [];
+        if (/^zh(?:-|$)/i.test(target) && translated.length) {
+          const aligned = alignTranslation(lines, translated);
+          if (aligned) alternatives.push({ language: "zh", lines: aligned });
+        }
+        return { result: { sync: 1, lines, provider: "QQMusic", providerId: String(song.mid), alternatives }, translated };
+      }
+      return null;
+    })());
+    return qqMemo.get(info.id);
+  }
+  async function qq(info) { return (await qqFetch(info))?.result || null; }
+  async function kugou(info) {
+    const query = encodeURIComponent(info.title + " " + aliasArtist(info.artists[0]));
+    const search = await json("http://mobilecdn.kugou.com/api/v3/search/song?format=json&page=1&pagesize=10&showtype=1&keyword=" + query, "kugou");
+    const list = search?.data?.info || [];
+    const songs = list.map((song, rank) => ({ song, score: matchScore(info, song.songname, String(song.singername || "").split("、"), Number(song.duration) * 1000, rank) }))
+      .filter(x => x.score >= 55 && x.song.hash).sort((a, b) => b.score - a.score);
+    for (const { song } of songs.slice(0, 2)) {
+      const found = await json("https://lyrics.kugou.com/search?ver=1&man=yes&client=pc&keyword=" + query + "&duration=" + Number(song.duration) * 1000 + "&hash=" + song.hash, "kugou");
+      const candidate = (found?.candidates || []).find(c => !info.durationMs || Math.abs(Number(c.duration) - info.durationMs) <= 3000) || found?.candidates?.[0];
+      if (!candidate) continue;
+      const data = await json("https://lyrics.kugou.com/download?ver=1&client=pc&id=" + candidate.id + "&accesskey=" + candidate.accesskey + "&fmt=lrc&charset=utf8", "kugou");
+      const lines = lrc(base64Text(data?.content));
+      if (meaningful(lines)) return { sync: 1, lines, provider: "Kugou", providerId: String(candidate.id), alternatives: [] };
+    }
+    return null;
+  }
   async function lrclib(info) {
     const query = "track_name=" + encodeURIComponent(info.title) + "&artist_name=" + encodeURIComponent(info.artists[0]);
     const accept = (record, rank) => record && !record.instrumental
@@ -318,10 +388,16 @@
     if (entry?.expires > now()) return entry.result || null;
     const info = await infoFor(id);
     if (!info) return null;
-    const settled = await Promise.allSettled([netease(info), lrclib(info)]);
-    const complete = settled.every(x => x.status === "fulfilled");
-    const result = settled.map(x => x.status === "fulfilled" ? x.value : null).find(Boolean);
-    if (result) { storeTrack(id, { result, expires: now() + 7 * DAY }); return result; }
+    // Sequential on purpose: parallel providers would hold several search
+    // and lyric payloads at once, which matters under Surge iOS memory caps.
+    let complete = true;
+    for (const provider of [netease, qq, kugou, lrclib]) {
+      try {
+        const result = await provider(info);
+        if (result) { storeTrack(id, { result, expires: now() + 7 * DAY }); return result; }
+      } catch (_) { complete = false; }
+      if (now() >= deadline) { complete = false; break; }
+    }
     if (complete) storeTrack(id, { result: null, expires: now() + 15 * 60000 });
     return null;
   }
@@ -380,7 +456,10 @@
   }
   async function translations(id, lines, alternatives) {
     if (!translate || alternatives.some(a => languageKey(a.language) === languageKey(target))) return null;
-    const source = lines.map(line => line.words).join("\n"), saved = cache().tracks[id]?.translations?.[target];
+    const sourceText = lines.map(line => line.words).join("\n");
+    let hash = 5381;
+    for (let i = 0; i < sourceText.length; i++) hash = ((hash << 5) + hash + sourceText.charCodeAt(i)) >>> 0;
+    const source = sourceText.length + ":" + hash, saved = cache().tracks[id]?.translations?.[target];
     if (saved?.source === source && saved.expires > now()) return saved.lines;
     const detected = detectSource(lines);
     if (languageKey(detected) === languageKey(target)) return null;
@@ -392,6 +471,10 @@
         const info = await infoFor(id);
         const found = info && await neteaseFetch(info);
         if (found?.translated?.length) output = alignTranslation(lines, found.translated);
+        if (!output && info) {
+          const qqFound = await qqFetch(info);
+          if (qqFound?.translated?.length) output = alignTranslation(lines, qqFound.translated);
+        }
       } catch (_) { /* Machine translation below. */ }
     }
     if (!output) {
