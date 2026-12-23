@@ -3,7 +3,7 @@
 #REPO: https://github.com/Serein1202/ios_rule_script-blackmatrix7
 #UPDATED: 2026-11-22
 #MERGED: 2026-06-15 17:56
-#TOTAL: 22
+#TOTAL: 23
 #2026-12-13 收窄：genai 改后缀并补 siri.apple.com；17.0.0.0/8 删除后 Siri AI 用不了，2026-12-14 加回
 
 //Apple Intelligence 核心域名
@@ -39,3 +39,4 @@ DOMAIN,wps.apple.com
 
 //窄网段兜底（Siri 无域名 IP 流量；避开 Apple ID 登录的 17.23/17.157 段）
 IP-CIDR,17.248.192.0/18,no-resolve
+IP-CIDR,17.250.0.0/16,no-resolve
