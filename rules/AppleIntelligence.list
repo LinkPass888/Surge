@@ -3,7 +3,7 @@
 #REPO: https://github.com/Serein1202/ios_rule_script-blackmatrix7
 #UPDATED: 2026-11-22
 #MERGED: 2026-06-15 17:56
-#TOTAL: 8
+#TOTAL: 17
 #2026-12-13 收窄：genai 改后缀并补 siri.apple.com；17.0.0.0/8 删除后 Siri AI 用不了，2026-12-14 加回
 
 //Apple Intelligence 核心域名
@@ -17,5 +17,18 @@ DOMAIN-SUFFIX,apple-relay.akamaized.net
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
 
-//IP段兜底
-IP-CIDR,17.0.0.0/8,no-resolve
+//Siri（guzzoni/smoot/cp4/gspe1-ssl 自 AIGC.list 移入）
+DOMAIN-SUFFIX,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,api-siri-prod.apple.com
+DOMAIN,seed.siri.apple.com
+
+//Private Relay 补充
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN-SUFFIX,cp4.cloudflare.com
+
+//定位服务
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN,wps.apple.com
