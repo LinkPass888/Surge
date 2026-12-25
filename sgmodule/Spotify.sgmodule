@@ -1,8 +1,8 @@
 #!name=Spotify Premium
 #!desc=会员配置、去广告（preroll/首页/搜索/弹窗），歌词补全与简中翻译优先
 #!category=去广告
-#!date=2026-12-18
-#!version=2026.12.18.3
+#!date=2026-12-25
+#!version=2026.12.25.1
 #!arguments=Lyrics:"true",Translate:"true",TargetLanguage:"zh-CN",Ads:"true"
 #!arguments-desc=Lyrics：启用歌词补全。Translate：启用歌词翻译。TargetLanguage：翻译目标语言，默认 zh-CN。Ads：启用去广告。歌词优先用网易云/QQ音乐现成简中翻译（按时间轴对齐），其次 Google/备用机翻；无官方歌词时按歌名、歌手（含艺人别名）、时长评分匹配，依次用网易云、QQ音乐、酷狗、LRCLIB 补全，源间串行兜底控制内存。更新后请停用其他 Spotify 歌词/去广告模块，避免重复处理同一接口。基于 Reukix/ukix（MIT）优化。
 
@@ -27,7 +27,7 @@ spotify-ads = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(
 
 spotify-home = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-home.js?v=20261218.3,argument=Ads={{{Ads}}}
 
-spotify-search = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/browsita\/v[0-9]+\/browse,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-search.js?v=20261218.3,argument=Ads={{{Ads}}}
+spotify-search = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/browsita\/v[0-9]+\/browse,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=5,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-search.js?v=20261225.1,argument=Ads={{{Ads}}}
 
 spotify-scroll = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$,requires-body=true,binary-body-mode=true,max-size=1048576,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Spotify-lyrics.js?v=20261218.3,argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}
 
