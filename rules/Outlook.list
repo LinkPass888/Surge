@@ -1,0 +1,14 @@
+# NAME: Outlook
+# AUTHOR: LinkPass888
+# REPO: https://github.com/LinkPass888/Surge
+# TOTAL: 8
+# Outlook 邮箱登录与收发；不含 DOMAIN-KEYWORD,microsoft（会吞掉 Copilot 等域名）
+
+DOMAIN-SUFFIX,hotmail.com
+DOMAIN-SUFFIX,live.com
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN-SUFFIX,office365.com
+DOMAIN-SUFFIX,outlook.com
+DOMAIN-SUFFIX,outlookmobile.com
