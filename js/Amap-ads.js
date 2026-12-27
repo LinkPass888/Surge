@@ -71,18 +71,19 @@
       const blocks = body.split(/\r?\n\r?\n/);
       const kept = [];
       const dropped = [];
+      let seq = 1;
       for (const block of blocks) {
         const trimmed = block.trim();
         if (!trimmed) continue;
         const lines = trimmed.split(/\r?\n/);
-        const dataLine = lines.find((l) => l.startsWith("data:"));
-        if (!dataLine) {
+        const dataIdx = lines.findIndex((l) => l.startsWith("data:"));
+        if (dataIdx === -1) {
           kept.push(trimmed);
           continue;
         }
         let parsed = null;
         try {
-          parsed = JSON.parse(dataLine.slice(5).trim());
+          parsed = JSON.parse(lines[dataIdx].slice(5).trim());
         } catch (e) {
           kept.push(trimmed);
           continue;
@@ -90,7 +91,22 @@
         const schemas = [];
         collectSchemas(parsed, schemas);
         if (!schemas.length || schemas.every((s) => HOME_QS_KEEP_SCHEMAS.has(s))) {
-          kept.push(trimmed);
+          let changed = false;
+          if (parsed && typeof parsed === "object" && "seq" in parsed) {
+            parsed.seq = String(seq);
+            changed = true;
+          }
+          if (parsed && typeof parsed === "object" && parsed.is_done === true && "has_more" in parsed) {
+            parsed.has_more = false;
+            changed = true;
+          }
+          seq += 1;
+          if (changed) {
+            lines[dataIdx] = "data: " + JSON.stringify(parsed);
+            kept.push(lines.join("\n"));
+          } else {
+            kept.push(trimmed);
+          }
         } else {
           dropped.push(schemas.join("+"));
         }
