@@ -22,13 +22,13 @@
 | **小浣熊OpenAI反代.sgmodule** | 商汤小浣熊包装成 OpenAI 兼容 API，附每日签到 |
 | **Spotify.sgmodule** | Spotify 会员配置、去广告、歌词补全与简中翻译 |
 | **高德地图去广告.sgmodule** | 高德地图去广告（开屏、首页、打车页、我的页广告位），功能数据保留 |
+| **微信小程序去广告.sgmodule** | 微信小程序与公众号图文去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| **菜鸟裹裹去广告.sgmodule** | 菜鸟裹裹及支付宝小程序去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| **酷安去广告.sgmodule** | 酷安去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| **闲鱼去广告.sgmodule** | 闲鱼去广告（转 Surge 原生格式，原作 @ddgksf2013） |
 
 ## 使用方法
 
 1. 在 Surge 中打开 **模块** 界面
 2. 选择 **从 URL 下载**
 3. 输入对应模块的 raw URL（推荐）
-| `微信小程序去广告.sgmodule` | 微信小程序与公众号图文去广告（转 Surge 原生格式，原作 @ddgksf2013） |
-| `菜鸟裹裹去广告.sgmodule` | 菜鸟裹裹及支付宝小程序去广告（转 Surge 原生格式，原作 @ddgksf2013） |
-| `酷安去广告.sgmodule` | 酷安去广告（转 Surge 原生格式，原作 @ddgksf2013） |
-| `闲鱼去广告.sgmodule` | 闲鱼去广告（转 Surge 原生格式，原作 @ddgksf2013） |
