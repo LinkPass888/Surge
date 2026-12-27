@@ -35,6 +35,13 @@
   const PROFILE_AD_CARDS = /^(ContentCenterFeed|CommonActivityCard|PopularActivitiesCard)/;
   // 我的 page entry the owner does not want at all.
   const PROFILE_DROP_ENTRY = "借钱";
+  // Essential home_qs tools to keep when filtering the ai_rec SSE stream.
+  const HOME_QS_KEEP_SCHEMAS = new Set([
+    "导航接续和行程中工具",
+    "通勤路线规划",
+    "常去地点工具",
+  ]);
+
 
   const url = String($request.url || "");
 
@@ -47,6 +54,61 @@
         ? new TextDecoder().decode(body)
         : new TextDecoder().decode(new Uint8Array(body));
     }
+
+    if (/\/v[0-9]+\/ai_rec\/home_qs/.test(url)) {
+      const collectSchemas = (node, out) => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          for (const item of node) collectSchemas(item, out);
+          return;
+        }
+        if (typeof node.__agent_schema_name === "string" && node.__agent_schema_name) {
+          out.push(node.__agent_schema_name);
+        }
+        for (const k of Object.keys(node)) collectSchemas(node[k], out);
+      };
+
+      const blocks = body.split(/\r?\n\r?\n/);
+      const kept = [];
+      const dropped = [];
+      for (const block of blocks) {
+        const trimmed = block.trim();
+        if (!trimmed) continue;
+        const lines = trimmed.split(/\r?\n/);
+        const dataLine = lines.find((l) => l.startsWith("data:"));
+        if (!dataLine) {
+          kept.push(trimmed);
+          continue;
+        }
+        let parsed = null;
+        try {
+          parsed = JSON.parse(dataLine.slice(5).trim());
+        } catch (e) {
+          kept.push(trimmed);
+          continue;
+        }
+        const schemas = [];
+        collectSchemas(parsed, schemas);
+        if (!schemas.length || schemas.every((s) => HOME_QS_KEEP_SCHEMAS.has(s))) {
+          kept.push(trimmed);
+        } else {
+          dropped.push(schemas.join("+"));
+        }
+      }
+      if (!dropped.length) return $done({});
+      const path = url.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+      console.log(`Amap Ads ${path}: dropped ${dropped.join(", ")}`);
+      const headers = Object.assign({}, $response.headers || {});
+      for (const key of Object.keys(headers)) {
+        if (["content-length", "content-encoding", "transfer-encoding", "etag"].includes(key.toLowerCase())) {
+          delete headers[key];
+        }
+      }
+      headers["Content-Type"] = "text/event-stream; charset=utf-8";
+      headers["Cache-Control"] = "private, no-store";
+      return $done({ status: 200, headers, body: kept.join("\n\n") + "\n\n" });
+    }
+
     const obj = JSON.parse(body);
     if (!obj || typeof obj !== "object" || Array.isArray(obj)) return $done({});
     const data =
