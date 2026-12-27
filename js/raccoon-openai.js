@@ -15,6 +15,19 @@ const ENC_KEY = "senseraccoon2023";
 const TS_KEY = "raccoon_openai_tokens";
 const CAT_KEY = "raccoon_openai_catalog";
 const CAT_TTL = 10 * 60 * 1000;
+const SESS_KEY = "raccoon_openai_session";
+
+/* 官方桌面端（box-agent-acp / v1.3.2）请求头常量 */
+const CLIENT_NAME = "@raccoon/office-desktop";
+const CLIENT_CHANNEL = "official";
+const CLIENT_VERSION = "v1.3.2";
+const CLIENT_PLATFORM = "desktop-windows";
+const AGENT_PLATFORM = "desktop-windows-x64";
+const CLIENT_OS_VERSION = "10.0.22631";
+const AGENT_UA = "AsyncOpenAI/Python 2.8.0";
+const AGENT_SDK_VER = "2.8.0";
+const AGENT_PY_VER = "3.12.16";
+const DESKTOP_ELECTRON_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.118 Electron/33.2.0 Safari/537.36";
 
 const FALLBACK_MODELS = [
   { id: "raccoon-8c4485", name: "Raccoon-Work" },
@@ -175,6 +188,48 @@ function loadTokens() {
 function saveTokens(access, refresh) {
   $persistentStore.write(JSON.stringify({ access: access, refresh: refresh, at: Date.now() }), TS_KEY);
 }
+function uuidv4() {
+  const hex = "0123456789abcdef";
+  let out = "";
+  for (let i = 0; i < 36; i++) {
+    if (i === 8 || i === 13 || i === 18 || i === 23) { out += "-"; continue; }
+    let r = Math.floor(Math.random() * 16);
+    if (i === 14) r = 4;
+    else if (i === 19) r = (r & 0x3) | 0x8;
+    out += hex.charAt(r);
+  }
+  return out;
+}
+function hash8(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  return ("00000000" + h.toString(16)).slice(-8);
+}
+// 会话 ID：优先按首条 user 消息派生（同一对话稳定），无消息时回落到持久化会话 ID
+function sessionIdFor(reqBody) {
+  const msgs = reqBody && reqBody.messages;
+  if (msgs && msgs.length) {
+    for (let i = 0; i < msgs.length; i++) {
+      const m = msgs[i];
+      if (!m || m.role !== "user") continue;
+      let c = m.content;
+      if (typeof c !== "string") {
+        try { c = JSON.stringify(c === undefined ? "" : c); } catch (e) { c = String(c); }
+      }
+      if (c) return "sess-0-" + hash8(c);
+    }
+  }
+  let sid = "";
+  try { sid = $persistentStore.read(SESS_KEY) || ""; } catch (e) { sid = ""; }
+  if (!sid) {
+    sid = "sess-0-" + hash8(String(Date.now()) + ":" + uuidv4());
+    try { $persistentStore.write(sid, SESS_KEY); } catch (e) {}
+  }
+  return sid;
+}
 
 /* ---------------- 登录 / 刷新 / 过期预检 ---------------- */
 function login(cb) {
@@ -188,7 +243,7 @@ function login(cb) {
     password: encryptField(A.password),
   });
   $httpClient.post(
-    { url: AUTH + "/login_with_password", headers: { "Content-Type": "application/json" }, body: body },
+    { url: AUTH + "/login_with_password", headers: { "Content-Type": "application/json", "User-Agent": DESKTOP_ELECTRON_UA }, body: body },
     function (err, resp, data) {
       if (err) return cb(new Error("登录请求失败: " + err), null);
       let j;
@@ -207,7 +262,7 @@ function refreshToken(cb) {
   $httpClient.post(
     {
       url: AUTH + "/refresh",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "User-Agent": DESKTOP_ELECTRON_UA },
       body: JSON.stringify({ refresh_token: t.refresh }),
       timeout: 20,
     },
@@ -269,7 +324,7 @@ function getCatalog(token, cb, retried) {
     return cb(null, cached.models);
   }
   $httpClient.get(
-    { url: LLM + "/model_catalog", headers: { Authorization: "Bearer " + token, Accept: "application/json" }, timeout: 15 },
+    { url: LLM + "/model_catalog", headers: { Authorization: "Bearer " + token, Accept: "application/json", "User-Agent": DESKTOP_ELECTRON_UA }, timeout: 15 },
     function (err, resp, data) {
       if (!err && resp && resp.status === 401 && !retried && !A.token) {
         return refreshToken(function (e2, t2) {
@@ -319,7 +374,38 @@ function beijingToday() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 function desktopHeaders() {
-  return { "X-Client-Platform": "desktop-windows", "X-Client-Version": "v1.0.0", "X-Raccoon-Language": "zh" };
+  return {
+    "User-Agent": DESKTOP_ELECTRON_UA,
+    "x-client-name": CLIENT_NAME,
+    "x-client-channel": CLIENT_CHANNEL,
+    "X-Client-Platform": CLIENT_PLATFORM,
+    "X-Client-Version": CLIENT_VERSION,
+    "X-Raccoon-Language": "zh",
+  };
+}
+function agentChatHeaders(token, sessionId) {
+  return {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "Authorization": "Bearer " + token,
+    "User-Agent": AGENT_UA,
+    "X-Stainless-Lang": "python",
+    "X-Stainless-Package-Version": AGENT_SDK_VER,
+    "X-Stainless-OS": "Windows",
+    "X-Stainless-Arch": "x64",
+    "X-Stainless-Runtime": "CPython",
+    "X-Stainless-Runtime-Version": AGENT_PY_VER,
+    "X-Stainless-Async": "async:asyncio",
+    "x-stainless-read-timeout": "1200.0",
+    "X-RACCOON-Session-ID": sessionId,
+    "X-RACCOON-Turn-ID": uuidv4(),
+    "X-RACCOON-Call-Kind": "main",
+    "x-client-name": CLIENT_NAME,
+    "x-client-channel": CLIENT_CHANNEL,
+    "x-client-platform": AGENT_PLATFORM,
+    "x-client-version": CLIENT_VERSION,
+    "x-client-os-version": CLIENT_OS_VERSION,
+  };
 }
 function toastText(data) {
   if (!data) return "";
@@ -334,7 +420,7 @@ function toastText(data) {
 // cb(err, data, code)：code 为业务码（0=成功），领取接口靠它区分滑块/已领/繁忙
 function requestJson(method, path2, token, headers, timeout, body, cb) {
   if (typeof body === "function") { cb = body; body = null; }
-  const h = { Accept: "application/json", Authorization: "Bearer " + token };
+  const h = { Accept: "application/json", Authorization: "Bearer " + token, "User-Agent": DESKTOP_ELECTRON_UA };
   for (const k in headers) h[k] = headers[k];
   const opt = { url: "https://xiaohuanxiong.com" + path2, headers: h, timeout: timeout || 20 };
   if (body !== null && body !== undefined) {
@@ -468,7 +554,7 @@ if (typeof $request === "undefined" || !$request || !$request.url) {
       const catCache = loadCatalog();
       if (!catCache || Date.now() - catCache.at >= CAT_TTL) getCatalog(token, function () {});
       // stream 原样透传：客户端要流式给流式，要 JSON 给 JSON（llm/v2 是标准 OpenAI 网关）
-      const headers = { "Content-Type": "application/json", Accept: "*/*", Authorization: "Bearer " + token };
+      const headers = agentChatHeaders(token, sessionIdFor(reqBody));
       $done({
         url: LLM + "/chat/completions",
         headers: headers,
@@ -498,7 +584,7 @@ if (typeof $request === "undefined" || !$request || !$request.url) {
     ensureToken(function (e, token) {
       if (e) return errResp(401, "token: " + e.message);
       $httpClient.get(
-        { url: LLM + "/model_catalog", headers: { Authorization: "Bearer " + token, Accept: "application/json" }, timeout: 15 },
+        { url: LLM + "/model_catalog", headers: { Authorization: "Bearer " + token, Accept: "application/json", "User-Agent": DESKTOP_ELECTRON_UA }, timeout: 15 },
         function (err, resp, data) {
           jsonResp(200, {
             http: resp ? resp.status : 0,
