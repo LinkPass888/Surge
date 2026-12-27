@@ -1,10 +1,10 @@
 #!name=墨鱼去开屏 V2.0（精简版）
-#!desc=v2026.12.27.4｜基于 @ddgksf2013（墨鱼手记）StartUpAds.conf（2026-08-29）精简并转为 Surge 原生格式，仅保留指定应用（102 个条目），已剔除 TestFlight 跨区改写、大众评球与注释规则。
+#!desc=v2026.12.27.5｜基于 @ddgksf2013（墨鱼手记）StartUpAds.conf（2026-08-29）精简并转为 Surge 原生格式，仅保留指定应用（101 个条目），已剔除 TestFlight 跨区改写、大众评球、穿山甲统计（会触发重试风暴）与注释规则。
 #!author=@ddgksf2013
 #!category=去广告
 #!homepage=https://t.me/ddgksf2021
 #!date=2026-12-27
-#!version=2026.12.27.4
+#!version=2026.12.27.5
 
 [Rule]
 DOMAIN,ad.12306.cn,DIRECT # 12306
@@ -15,7 +15,6 @@ DOMAIN-SUFFIX,iyes.youku.com,REJECT # xianyu
 ^https?:\/\/p0\.pipi\.cn\/mediaplus\/maoyantong_ads_fe\/(0fa3345c|2erwqe2f)\w+.jpg\?imageMogr2\/quality\/85 - reject
 ^https?:\/\/vod\.pipi\.cn\/\w+\/\w+\/f0\.mp4\?__reqTraceID=.*?optimus_code=10 - reject
 
-^https?:\/\/api-access\.[0-9a-zA-Z_-]+\.com\/api\/ad - reject
 
 [Map Local]
 ^https?:\/\/ad\.mcloud\.139\.com\/advertapi data-type=text data="" status-code=200
@@ -158,4 +157,4 @@ StartUp_shenzhouzuche_14 = type=http-response,pattern=^https?:\/\/apiproxy\.zuch
 StartUp_Zhihu_15 = type=http-response,pattern=^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js
 
 [MITM]
-hostname = %APPEND% p0.pipi.cn, vod.pipi.cn, acs.m.goofish.com, marketing-aibox.v.mitvos.com, tiebac.baidu.com, lop-proxy.jd.com, gateway.cotticoffee.com, www.123pan.com, napi.ithome.com, apiproxy.zuche.com, api.smart.jd.com, home.mi.com, *.zdmimg.com, hxqapi.hiyun.tv, smsrebuild1.mail.10086.cn, ad.mcloud.139.com, mama.dxy.com, shop-api.retail.mi.com, hc-ssp.sm.cn, dynamicad.kfc.com.cn, api.mcd.cn, acs-m.freshippo.com, mobilepaas.abchina.com.cn, maicai.api.ddxq.mobi, app.c.nf.migu.cn, mobads.baidu.com, entree-ws.igetget.com, guide-acs.m.taobao.com, adv.ccb.com, client-api-v2.oray.com, gateway.abite.com, tcmobileapi.17usoft.com, open-cms-api.quark.cn, dq.dxy.cn, open-cms-api.uc.cn, *cupid.iqiyi.com, shopapi.io.mi.com, ztoread.ziroom.com, gd.10086.cn, newclient.map.baidu.com, gateway-api.dushu365.com, jdread-api.jd.com, ms.jr.jd.com, bdsp-x.jd.com, dsp-x.jd.com, api.m.jd.com, router-app-api.jdcloud.com, mxsa.mxbc.net, api.ahmobile.cn, gx.10086.cn, api-sams.walmartmobile.cn, lban.spdb.com.cn, apps.api.ke.com, res.pizzahut.com.cn, client-api.oray.com, api-new.app.acfun.cn, ad.12306.cn, pan.baidu.com, yunbusiness.ccb.com, client.app.coc.10086.cn, api.m.mi.com, app.zhuanzhuan.com, api.cloud.189.cn, appwk.baidu.com, open.e.kuaishou.com, ios.sspai.com, api.yangkeduo.com, mime.baidu.com, client.qunar.com, adpai.thepaper.cn, peisongapi.meituan.com, r.inews.qq.com, cdn.cmgadx.com, img.meituan.net, overseas.weico.cc, acs.m.taobao.com, www.meituan.com, res.kfc.com.cn, api.coolapk.com, rtbapi.douyucdn.cn, gab.122.gov.cn, app.dewu.com, m.sd.10086.cn, wap.js.10086.cn, top-widgets-api.xiaozujian.com, api.zhihu.com, res.xiaojukeji.com, api.kkmh.com, elemecdn.com, fuss10.elemecdn.com, www1.elecfans.com, m.tuniu.com, api.douban.com, s3plus.meituan.net, flowplus.meituan.net, wmapi.meituan.com, homefront.qunar.com, ma-adx.ctrip.com, mbd.baidu.com, *.1rtb.net, *.didapinche.com, *.umetrip.com, *.umetrip.com.cn, list-app-m.i4.cn, p*.meituan.net, 103.91.210.141, *.peopleapp.com, api-access.pangolin-sdk-toutiao*.com, mp.weixin.qq.com, aikanvod.miguvideo.com
+hostname = %APPEND% p0.pipi.cn, vod.pipi.cn, acs.m.goofish.com, marketing-aibox.v.mitvos.com, tiebac.baidu.com, lop-proxy.jd.com, gateway.cotticoffee.com, www.123pan.com, napi.ithome.com, apiproxy.zuche.com, api.smart.jd.com, home.mi.com, *.zdmimg.com, hxqapi.hiyun.tv, smsrebuild1.mail.10086.cn, ad.mcloud.139.com, mama.dxy.com, shop-api.retail.mi.com, hc-ssp.sm.cn, dynamicad.kfc.com.cn, api.mcd.cn, acs-m.freshippo.com, mobilepaas.abchina.com.cn, maicai.api.ddxq.mobi, app.c.nf.migu.cn, mobads.baidu.com, entree-ws.igetget.com, guide-acs.m.taobao.com, adv.ccb.com, client-api-v2.oray.com, gateway.abite.com, tcmobileapi.17usoft.com, open-cms-api.quark.cn, dq.dxy.cn, open-cms-api.uc.cn, *cupid.iqiyi.com, shopapi.io.mi.com, ztoread.ziroom.com, gd.10086.cn, newclient.map.baidu.com, gateway-api.dushu365.com, jdread-api.jd.com, ms.jr.jd.com, bdsp-x.jd.com, dsp-x.jd.com, api.m.jd.com, router-app-api.jdcloud.com, mxsa.mxbc.net, api.ahmobile.cn, gx.10086.cn, api-sams.walmartmobile.cn, lban.spdb.com.cn, apps.api.ke.com, res.pizzahut.com.cn, client-api.oray.com, api-new.app.acfun.cn, ad.12306.cn, pan.baidu.com, yunbusiness.ccb.com, client.app.coc.10086.cn, api.m.mi.com, app.zhuanzhuan.com, api.cloud.189.cn, appwk.baidu.com, open.e.kuaishou.com, ios.sspai.com, api.yangkeduo.com, mime.baidu.com, client.qunar.com, adpai.thepaper.cn, peisongapi.meituan.com, r.inews.qq.com, cdn.cmgadx.com, img.meituan.net, overseas.weico.cc, acs.m.taobao.com, www.meituan.com, res.kfc.com.cn, api.coolapk.com, rtbapi.douyucdn.cn, gab.122.gov.cn, app.dewu.com, m.sd.10086.cn, wap.js.10086.cn, top-widgets-api.xiaozujian.com, api.zhihu.com, res.xiaojukeji.com, api.kkmh.com, elemecdn.com, fuss10.elemecdn.com, www1.elecfans.com, m.tuniu.com, api.douban.com, s3plus.meituan.net, flowplus.meituan.net, wmapi.meituan.com, homefront.qunar.com, ma-adx.ctrip.com, mbd.baidu.com, *.1rtb.net, *.didapinche.com, *.umetrip.com, *.umetrip.com.cn, list-app-m.i4.cn, p*.meituan.net, 103.91.210.141, *.peopleapp.com, mp.weixin.qq.com, aikanvod.miguvideo.com
