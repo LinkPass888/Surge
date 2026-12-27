@@ -20,10 +20,11 @@
 | **cycani-auth.sgmodule** | 次元城 cycani 登录态注入，Kazumi 直接播放 |
 | **epic-games-store-country.sgmodule** | Epic Store 地区更改（country JP 改 TW） |
 | **小浣熊OpenAI反代.sgmodule** | 商汤小浣熊包装成 OpenAI 兼容 API，附每日签到 |
+| **Spotify.sgmodule** | Spotify 会员配置、去广告、歌词补全与简中翻译 |
+| **高德地图去广告.sgmodule** | 高德地图去广告（开屏、首页、打车页、我的页广告位），功能数据保留 |
 
 ## 使用方法
 
 1. 在 Surge 中打开 **模块** 界面
 2. 选择 **从 URL 下载**
 3. 输入对应模块的 raw URL（推荐）
-| **Spotify.sgmodule** | Spotify 会员配置、去广告、歌词补全与简中翻译 |

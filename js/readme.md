@@ -22,3 +22,4 @@
 | **Spotify-home.js** | Spotify 首页广告 section 移除 | Spotify |
 | **Spotify-search.js** | Spotify 搜索页赞助块隐藏 | Spotify |
 | **Spotify-proto.js** | Spotify 账号/远程配置 protobuf 改写 | Spotify |
+| **Amap-ads.js** | 高德地图广告字段改写（开屏、首页、金刚位、打车页、我的页） | 高德地图去广告 |
