@@ -1,0 +1,161 @@
+#!name=墨鱼去开屏 V2.0（精简版）
+#!desc=v2026.12.27.1｜基于 @ddgksf2013（墨鱼手记）StartUpAds.conf（2026-08-29）精简并转为 Surge 原生格式，仅保留指定应用（103 条），已剔除 TestFlight 跨区改写与注释规则。
+#!author=@ddgksf2013
+#!category=去广告
+#!homepage=https://t.me/ddgksf2021
+#!date=2026-12-27
+#!version=2026.12.27.1
+
+[Rule]
+DOMAIN,ad.12306.cn,DIRECT # 12306
+DOMAIN-SUFFIX,shenshiads.com,REJECT # didachuxing
+DOMAIN-SUFFIX,iyes.youku.com,REJECT # xianyu
+
+[URL Rewrite]
+^https?:\/\/p0\.pipi\.cn\/mediaplus\/maoyantong_ads_fe\/(0fa3345c|2erwqe2f)\w+.jpg\?imageMogr2\/quality\/85 - reject
+^https?:\/\/vod\.pipi\.cn\/\w+\/\w+\/f0\.mp4\?__reqTraceID=.*?optimus_code=10 - reject
+
+[Map Local]
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi data-type=text data="" status-code=200
+^https?:\/\/smsrebuild1\.mail\.10086\.cn\/together\/s data-type=text data="" status-code=200
+^https:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery data-type=text data="" status-code=200
+^https?:\/\/sdk\.1rtb\.net\/sdk\/req_ad data-type=text data="" status-code=200
+^https?:\/\/api-new\.app\.acfun\.cn\/rest\/app\/flash\/screen\/ data-type=text data="" status-code=200
+^https?:\/\/tiebac\.baidu\.com\/c\/f\/ad\/getFeedAd data-type=text data="" status-code=200
+^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo data-type=text data="" status-code=200
+^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement data-type=text data="" status-code=200
+^https?:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad data-type=text data="" status-code=200
+^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry data-type=text data="" status-code=200
+^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/apphome\/apphome data-type=text data="" status-code=200
+^https?:\/\/apps\.api\.ke\.com\/config\/config\/(bootpage|getactivityconfig) data-type=text data="" status-code=200
+^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.php data-type=text data="" status-code=200
+^https?:\/\/api-tx\.dsocial\.xyz\/api\/.*\/ad_ data-type=text data="" status-code=200
+^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash data-type=text data="" status-code=200
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="" status-code=200
+https?://res\.xiaojukeji\.com\/resapi\/activity\/mget data-type=text data="" status-code=200
+https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) data-type=text data="" status-code=200
+^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=text data="" status-code=200
+^https:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/ data-type=text data="" status-code=200
+^https?:\/\/mama\.dxy\.com\/api\/cms\/client\/popup-window\/list data-type=text data="" status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome data-type=text data="" status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get data-type=text data="" status-code=200
+^https?:\/\/dq\.dxy\.cn\/api\.php\?action=getpostbanners data-type=text data="" status-code=200
+^https?:\/\/entree-ws\.igetget\.com\/oms\/front\/start\/push data-type=text data="" status-code=200
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/startUpScreen data-type=text data="" status-code=200
+^https?:\/\/capis.*didapinche\.com\/ad\/cx\/startup data-type=text data="" status-code=200
+^https?:\/\/elemecdn.com\/.+\/sitemap data-type=text data="" status-code=200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/640\/h\/\d{3,4} data-type=text data="" status-code=200
+^https?:\/\/fuss10.elemecdn.com\/.+\/w\/750\/h\/\d{3,4} data-type=text data="" status-code=200
+^https?:\/\/fuss10.elemecdn.com\/.+.mp4 data-type=text data="" status-code=200
+^https?:\/\/www1.elecfans.com\/www\/delivery\/ data-type=text data="" status-code=200
+^https?:\/\/gateway-api\.dushu365\.com\/chief-orch\/config\/config\/v100\/appConfig data-type=text data="" status-code=200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.allresource data-type=text data="" status-code=200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.availablesplashstrategies data-type=text data="" status-code=200
+^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native data-type=text data="" status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.wdk\.render\.querysinglepage data-type=text data="" status-code=200
+^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage data-type=text data="" status-code=200
+^https?:\/\/hxqapi\.hiyun\.tv\/api\/notification\/plans data-type=text data="" status-code=200
+^https?:\/\/list-app-m\.i4\.cn.*adinfo\.xhtml data-type=text data="" status-code=200
+^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/channel\/module\/opens data-type=text data="" status-code=200
+^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/popup data-type=text data="" status-code=200
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(start|queryMaterialAdverts) data-type=text data="" status-code=200
+^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ data-type=text data="" status-code=200
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/(new)?na\/m\/getLoadingPicture data-type=text data="" status-code=200
+^https:\/\/router-app-api\.jdcloud\.com\/v\d\/board\/routerAppSplash data-type=text data="" status-code=200
+^https?:\/\/lop-proxy\.jd\.com\/queryAppHomePageMarketingRecommendRuleConfigInfo data-type=text data="" status-code=200
+^https?:\/\/yunbusiness\.ccb\.com\/clp_service\/txCtrl\?txcode=A3341A00(2|9) data-type=text data="" status-code=200
+^https?:\/\/adv\.ccb\.com\/ebda\/ctm_adv data-type=text data="" status-code=200
+^https?:\/\/api\.smart\.jd\.com\/c\/service\/getLoadingLinks data-type=text data="" status-code=200
+^https?:\/\/res.kfc.com.cn\/advertisement\/ data-type=text data="" status-code=200
+https://dynamicad.kfc.com.cn/api/app5/homepage/ai/popup data-type=text data="" status-code=200
+^https?:\/\/api.kkmh.com\/v\d\/(ad|advertisement)\/ data-type=text data="" status-code=200
+^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ data-type=text data="" status-code=200
+^https?:\/\/gateway\.abite\.com\/cotti-capi\/customer\/position\/list\?code=cotti-launch-window data-type=text data="" status-code=200
+^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list\?code=cotti-launch-window data-type=text data="" status-code=200
+^https?:\/\/hc-ssp\.sm\.cn data-type=text data="" status-code=200
+^http:\/\/ads.?s?ervice(retry)?\.(kugou|kglink).(com|cn)\/v\d\/ data-type=text data="" status-code=200
+^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage data-type=text data="" status-code=200
+^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/\w+\.(gif|jpg|jpg\.webp)$ data-type=text data="" status-code=200
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) data-type=text data="" status-code=200
+^https?:\/\/p\d\.meituan\.net\/(bizad|wmbanner)\/\w+\.jpg data-type=text data="" status-code=200
+^https?:\/\/p\d\.meituan\.net\/movie\/\w+\.jpg\?may_covertWebp data-type=text data="" status-code=200
+^https?:\/\/img\.meituan\.net\/(bizad|brandCpt)\/\w+\.(png|jpg) data-type=text data="" status-code=200
+^https?:\/\/.*\.meituan\.com\/api\/v\d\/(openscreen\?ad|appstatus\?ad|loadInfo\?|startpicture) data-type=text data="" status-code=200
+^http:\/\/s3plus\.meituan\.net\/.*\/brandcpt-vedio\/.*\?time data-type=text data="" status-code=200
+^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/limitedAds$ data-type=text data="" status-code=200
+^https?:\/\/app\.c\.nf\.migu\.cn\/.*column\/start(-)?up-pic data-type=text data="" status-code=200
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/(richpop|home\/splash) data-type=text data="" status-code=200
+^https?:\/\/aikanvod\.miguvideo\.com\/video\/p\/i_adverseInterface\.jsp data-type=text data="" status-code=200
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation data-type=text data="" status-code=200
+^https?:\/\/103\.91\.210\.141\:2515\/xgapp\.php\/v2\/top_notice data-type=text data="" status-code=200
+^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash data-type=text data="" status-code=200
+^https?:\/\/adpai\.thepaper\.cn\/.+&ad= data-type=text data="" status-code=200
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/(getAdvList|prefetchAdvList)\.ah data-type=text data="" status-code=200
+https://homefront.qunar.com/front/splash/ad data-type=text data="" status-code=200
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd data-type=text data="" status-code=200
+^https:\/\/app\.peopleapp\.com\/Api\/\d+/HomeApi\/(adv|getAdvertImage) data-type=text data="" status-code=200
+^https?:\/\/stat\.peopleapp\.com\/ data-type=text data="" status-code=200
+https://ios.sspai.com/api/v3/recommend/page/get\?ad.*ios_home_modal data-type=text data="" status-code=200
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v1\/sams\/sams-user\/(window\/getGoUpPlus|screen_promotion\/get) data-type=text data="" status-code=200
+^https?:\/\/api\.cloud\.189\.cn\/guns\/getOpenscreenBanners data-type=text data="" status-code=200
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ data-type=text data="" status-code=200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise\/ data-type=text data="" status-code=200
+https://top-widgets-api.xiaozujian.com/api/ad/config data-type=text data="" status-code=200
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) data-type=text data="" status-code=200
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) data-type=text data="" status-code=200
+^https?:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/getappindexconfig data-type=text data="" status-code=200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get data-type=text data="" status-code=200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.fc\.resource\.tacdata\.get data-type=text data="" status-code=200
+^https?:\/\/api-access\.[0-9a-zA-Z_-]+\.com\/api\/ad data-type=text data="" status-code=200
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info data-type=text data="" status-code=200
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword data-type=text data="" status-code=200
+^https?:\/\/overseas.weico.cc\/portal.php\?a=get_coopen_ads data-type=text data="" status-code=200
+^https:\/\/ma-adx\.ctrip\.com\/_ma\.gif data-type=text data="" status-code=200
+^https:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare data-type=text data="" status-code=200
+^https?:\/\/api\.m\.mi\.com\/v1\/app\/start data-type=text data="" status-code=200
+^https?:\/\/marketing-aibox\.v\.mitvos\.com\/advertise\/splash data-type=text data="" status-code=200
+^https?:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig data-type=text data="" status-code=200
+^https?:\/\/client-api\.oray\.com\/materials\/SLCC_IOS_STARTUP\?lang=zh-Hans-CN data-type=text data="" status-code=200
+^https?:\/\/client-api-v2\.oray\.com\/materials\/(SUNLOGIN_CLIENT_IOS_PROMOTION|SLCC_IOS_DEVICE|SLCC_IOS_STARTUP) data-type=text data="" status-code=200
+^https?:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/skywheel\/mishop\/splash data-type=text data="" status-code=200
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads data-type=text data="" status-code=200
+^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json data-type=text data="" status-code=200
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit data-type=text data="" status-code=200
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos$ data-type=text data="" status-code=200
+^https?:\/\/wap\.js\.10086\.cn\/jsmccClient\/cd\/market_content\/api\/v\d\/market_content\.page\.query data-type=text data="" status-code=200
+https?:\/\/m\.sd\.10086\.cn\/zapi\/app_common\/homeWelcome\/welcome.do data-type=text data="" status-code=200
+^https?:\/\/gx\.10086\.cn\/zt-portal\/gxhzg\/portal\/app\/api\/v data-type=text data="" status-code=200
+^https?:\/\/api\.ahmobile\.cn:443\/eip\?eip_serv_id=app\.getAllNew data-type=text data="" status-code=200
+^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo data-type=text data="" status-code=200
+^https?:\/\/ztoread\.ziroom\.com\/ymerApi\/v\d\/index\/open data-type=text data="" status-code=200
+^https?:\/\/gd\.10086\.cn\/gmccapp\/serv\/\?servicename=GMCCAPP_704_002_001_001 data-type=text data="" status-code=200
+
+[Body Rewrite]
+http-response ^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/getAd rt_time":\d{2} rt_time":40
+http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising jdLiteAdvertisingVO ddgksf2013
+http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_SmartPush pushData ddgksf2013
+http-response ^https?:\/\/res.kfc.com.cn\/CRM\/kfcad\/apphome6\/apphome.*json bootStrapAd ddgksf2013
+http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement ddgksf2013
+
+[Script]
+StartUp_123pan_1 = type=http-response,pattern=^https?:\/\/www\.123pan\.com\/s\/[0-9a-zA-Z=_/-]+\.html,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/123pan.js
+StartUp_12306_2 = type=http-request,pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList,requires-body=1,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/12306.js
+StartUp_baiduditu_3 = type=http-response,pattern=^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/baidumap.js
+StartUp_hanglvzongheng_4 = type=http-response,pattern=^https?:\/\/.*umetrip\.com\.cn\/gateway\/api\/umetrip\/native$,requires-body=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/hanglvzongheng.js
+StartUp_iQiYi_5 = type=http-response,pattern=^https?:\/\/.*cupid\.iqiyi\.com\/mixer\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/iqiyi_open_ads.js
+StartUp_ithome_6 = type=http-response,pattern=^https?:\/\/napi\.ithome\.com\/api\/news\/indexv\d\/iphone,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ithome.js
+StartUp_jingxi_7 = type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/api\?functionId=delivery_show,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js
+StartUp_jingdonginvalid_8 = type=http-response,pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(hotWords|hotSearchTerms),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/jd_json.js
+StartUp_kuan_9 = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/(feed\/(replyList|detail)|main\/indexV8|dataList),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js
+StartUp_kuan_10 = type=http-response,pattern=^https?:\/\/api.coolapk.com\/v6\/main\/init,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js
+StartUp_kuake_11 = type=http-response,pattern=^https?:\/\/open-cms-api\.(uc|quark)\.cn\/open-cms,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js
+StartUp_nongyeyinhang_12 = type=http-response,pattern=^https?:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm,requires-body=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js
+StartUp_shenmezhidemai_13 = type=http-response,pattern=^https?:\/\/.*zdmimg\.com\/cpm\/api\/v\d\/advert_distribution\/get_all_advertise,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js
+StartUp_shenzhouzuche_14 = type=http-response,pattern=^https?:\/\/apiproxy\.zuche\.com\/resource\/cardes\/toufang\/marketing,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/dict.js
+StartUp_Zhihu_15 = type=http-response,pattern=^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js
+
+[MITM]
+hostname = %APPEND% api-tx.dsocial.xyz, p0.pipi.cn, vod.pipi.cn, acs.m.goofish.com, marketing-aibox.v.mitvos.com, tiebac.baidu.com, lop-proxy.jd.com, gateway.cotticoffee.com, www.123pan.com, napi.ithome.com, apiproxy.zuche.com, api.smart.jd.com, home.mi.com, *.zdmimg.com, hxqapi.hiyun.tv, smsrebuild1.mail.10086.cn, ad.mcloud.139.com, mama.dxy.com, shop-api.retail.mi.com, hc-ssp.sm.cn, dynamicad.kfc.com.cn, api.mcd.cn, acs-m.freshippo.com, mobilepaas.abchina.com.cn, maicai.api.ddxq.mobi, app.c.nf.migu.cn, mobads.baidu.com, entree-ws.igetget.com, guide-acs.m.taobao.com, adv.ccb.com, client-api-v2.oray.com, gateway.abite.com, tcmobileapi.17usoft.com, open-cms-api.quark.cn, dq.dxy.cn, open-cms-api.uc.cn, *cupid.iqiyi.com, shopapi.io.mi.com, ztoread.ziroom.com, gd.10086.cn, newclient.map.baidu.com, gateway-api.dushu365.com, jdread-api.jd.com, ms.jr.jd.com, bdsp-x.jd.com, dsp-x.jd.com, api.m.jd.com, router-app-api.jdcloud.com, mxsa.mxbc.net, api.ahmobile.cn, gx.10086.cn, api-sams.walmartmobile.cn, lban.spdb.com.cn, apps.api.ke.com, res.pizzahut.com.cn, client-api.oray.com, api-new.app.acfun.cn, ad.12306.cn, pan.baidu.com, yunbusiness.ccb.com, client.app.coc.10086.cn, api.m.mi.com, app.zhuanzhuan.com, api.cloud.189.cn, appwk.baidu.com, open.e.kuaishou.com, ios.sspai.com, api.yangkeduo.com, mime.baidu.com, client.qunar.com, adpai.thepaper.cn, peisongapi.meituan.com, r.inews.qq.com, cdn.cmgadx.com, img.meituan.net, overseas.weico.cc, acs.m.taobao.com, www.meituan.com, res.kfc.com.cn, api.coolapk.com, rtbapi.douyucdn.cn, gab.122.gov.cn, app.dewu.com, m.sd.10086.cn, wap.js.10086.cn, top-widgets-api.xiaozujian.com, api.zhihu.com, res.xiaojukeji.com, api.kkmh.com, elemecdn.com, fuss10.elemecdn.com, www1.elecfans.com, m.tuniu.com, api.douban.com, s3plus.meituan.net, flowplus.meituan.net, wmapi.meituan.com, homefront.qunar.com, ma-adx.ctrip.com, mbd.baidu.com, *.1rtb.net, *.didapinche.com, *.umetrip.com, *.umetrip.com.cn, list-app-m.i4.cn, p*.meituan.net, 103.91.210.141, *.peopleapp.com, api-access.pangolin-sdk-toutiao*.com, mp.weixin.qq.com, aikanvod.miguvideo.com

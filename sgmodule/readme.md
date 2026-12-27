@@ -26,6 +26,7 @@
 | **CainiaoAds.sgmodule** | 菜鸟裹裹及支付宝小程序去广告（转 Surge 原生格式，原作 @ddgksf2013） |
 | **coolapk.sgmodule** | 酷安去广告（转 Surge 原生格式，原作 @ddgksf2013） |
 | **GoofishAds.sgmodule** | 闲鱼去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| **墨鱼去开屏 V2.0（精简版）** | `https://raw.githubusercontent.com/LinkPass888/Surge/main/sgmodule/StartUpAdsLite.sgmodule` | 基于 @ddgksf2013 精简转 Surge 原生格式 |
 
 ## 使用方法
 
