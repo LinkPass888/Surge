@@ -1,0 +1,27 @@
+#!name=酷安去广告
+#!desc=酷安开屏广告、推广广告、首页/评论广告、商品推广、酷品页推广与搜索热词净化。原作：@ddgksf2013（墨鱼手记）V1.0.12
+#!author=ddgksf2013
+#!category=去广告
+#!homepage=https://t.me/ddgksf2021
+#!date=2025-09-27
+
+[Map Local]
+# > 酷安_屏蔽热词@ddgksf2013
+^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="" status-code=200
+
+[Script]
+# > 酷安_开屏广告@ddgksf2013
+coolapk-init = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/init,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+# > 酷安_推广广告@ddgksf2013
+coolapk-datalist = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/dataList,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+# > 酷安_首页广告@ddgksf2013
+coolapk-index = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/indexV8,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+# > 酷安_评论广告@ddgksf2013
+coolapk-reply = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/replyList,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+# > 酷安_商品推广@ddgksf2013
+coolapk-detail = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/detail,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+# > 酷安_酷品页推广@ddgksf2013
+coolapk-kupin = type=http-response,pattern=^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\?.*title=%E9%85,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
+
+[MITM]
+hostname = %APPEND% api.coolapk.com

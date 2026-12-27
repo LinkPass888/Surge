@@ -1,0 +1,46 @@
+#!name=闲鱼去广告
+#!desc=闲鱼开屏广告、首页悬浮球/信息流、搜索广告、我的页面及商品推荐净化，使用前请卸载闲鱼挂载模块后重装。原作：@ddgksf2013（墨鱼手记）V1.0.11
+#!author=@ddgksf2013
+#!category=去广告
+#!homepage=https://t.me/ddgksf2021
+#!date=2025-09-06
+
+[Rule]
+DOMAIN-SUFFIX,iyes.youku.com,REJECT
+
+[Map Local]
+# > 开屏广告@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads data-type=text data="" status-code=200
+# > 开屏通用广告@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.ad\.expose data-type=text data="" status-code=200
+
+[Body Rewrite]
+# > 首页右下角悬浮球@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list '.data.strategies = [{}]'
+# > 首页顶部Tab@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list '.data.circleList |= map(select(.bizCode != "saveMoney"))'
+# > 首页信息流@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh '.data.homeTopList |= [ .[0] ] | .data.sections |= map(select(.data.bizType == "item"))'
+# > 搜索填词@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade '.data.singleShadeWords =[{}]'
+# > 猜你可能找@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate '.data.cardList = [{}]'
+# > 搜索发现@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover 'del(.data.resultList)'
+# > 我的页面@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter '.data.ability=[] | .data.container.sections |= map(select(.sectionBizCode | test("head|user|trade")))'
+# > 我的页面信息流处理@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds 'del(.data.sections)'
+# > 本地信息流AD@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home '.data.sections |= map(select(.data.bizType == "item"))'
+# > 搜索结果信息流AD@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search '.data.resultList |= map(select(.data.item.main.clickParam.args.biz_type == "item"))'
+# > 商品底部推荐商品信息流AD@ddgksf2013
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend '.data.cardList |= map(select(.cardData.bizType != "mamaAD"))'
+
+[Script]
+# > AMDC处理@ddgksf2013
+goofish-amdc = type=http-response,pattern=^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com

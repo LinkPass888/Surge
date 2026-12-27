@@ -28,3 +28,7 @@
 1. 在 Surge 中打开 **模块** 界面
 2. 选择 **从 URL 下载**
 3. 输入对应模块的 raw URL（推荐）
+| `微信小程序去广告.sgmodule` | 微信小程序与公众号图文去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| `菜鸟裹裹去广告.sgmodule` | 菜鸟裹裹及支付宝小程序去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| `酷安去广告.sgmodule` | 酷安去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| `闲鱼去广告.sgmodule` | 闲鱼去广告（转 Surge 原生格式，原作 @ddgksf2013） |
