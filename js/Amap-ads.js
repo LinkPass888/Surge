@@ -6,6 +6,7 @@
 //   - 我的 page: 猜你喜欢 (the content feed card), the activity banner, the
 //     activity tile row, the 借钱 entry and the ad popup go. Orders, footprint,
 //     car owner, member tasks, emblems and the rest stay.
+//   - 车主中心: the ad window that opens with the page is removed entirely.
 //   - Home quick-entry tools (打车, 订酒店, 代驾...): only the rotating ad
 //     animation (lottieV2) is stripped; the tools and their own animated icons
 //     (lottie_oper_*, e.g. 高德扫街榜) stay.
@@ -234,6 +235,15 @@
           mall.data = {};
           notes.push("mallVideoBanner");
         }
+      }
+    } else if (/\/ws\/info_bff\/CarOwnerCenterRevamp/.test(url)) {
+      // 车主中心: the ad window shown on entry is a popup module of the page.
+      if (data && data.regions && Array.isArray(data.regions.popup) && data.regions.popup.length) {
+        for (const name of data.regions.popup) {
+          if (data.modules && data.modules[name]) delete data.modules[name];
+        }
+        notes.push(`车主中心弹窗 (${data.regions.popup.join(", ")})`);
+        data.regions.popup = [];
       }
     } else if (/\/ws\/promotion-web\/resource/.test(url)) {
       // 打车页推广资源: banner, icons, tips, popups, bubbles, push.
