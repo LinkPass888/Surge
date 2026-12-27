@@ -1,6 +1,6 @@
 #!name=中国移动去广告
 #!desc=中国移动 App 去广告与界面净化（仅去广告，无签到、无 App 内设置页），所有开关在 Surge 模块参数中编辑（基于 Tag36/Surge 精简，感谢 ccyykk666、ZenmoFeiShi）
-#!category=中国移动
+#!category=去广告
 #!arguments=EnableAdClean:1,HideTopFamily:0,HideTopAge:0,HideTopPhone:0,HideTopNearby:0,HideTopAI:0,HideTopEnterprise:0,HideBottomAI:1,HideBottomVideo:0
 #!arguments-desc=开关参数：1 开启，0 关闭（在 Surge 模块参数中编辑）\nEnableAdClean: 总开关，0 时停用全部去广告与界面净化\nHideTopFamily: 隐藏首页顶部「爱家」\nHideTopAge: 隐藏首页顶部「网龄」\nHideTopPhone: 隐藏首页顶部「手机」\nHideTopNearby: 隐藏首页顶部「附近厅」\nHideTopAI: 隐藏首页顶部「AI 尝鲜」\nHideTopEnterprise: 隐藏首页顶部「政企」\nHideBottomAI: 隐藏底部 AI/灵犀入口\nHideBottomVideo: 安全隐藏底栏「视频/探索/娱乐」
 
