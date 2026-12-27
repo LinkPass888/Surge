@@ -1,8 +1,8 @@
 #!name=高德地图去广告
-#!desc=开屏广告、首页顶部推广条、首页底部信息流、首页地图上的运营气泡与推广卡片、首页右中广告位、金刚位按钮的动态广告（打车等按钮上的动画广告）、底部角标、搜索框热词、附近页面广告位、路线规划下方广告、打车页推广横幅/图标/弹窗、我的页面「猜你喜欢」与广告弹窗；其余功能数据保留。按 2026-12-27 高德 17.7 真机抓包重写，广告位清单参考 ddgksf2013/Rewrite 的 AmapAds。
+#!desc=开屏广告、首页顶部推广条、首页底部信息流、首页地图上的运营气泡与推广卡片、首页右中广告位、金刚位按钮的动态广告（打车等按钮上的动画广告）、底部角标、搜索框热词、附近页面广告位、路线规划下方广告、打车页推广横幅/图标/弹窗、我的页面的「猜你喜欢」、活动横幅与活动入口、借钱入口和广告弹窗；其余功能数据保留。按 2026-12-27 高德 17.7 真机抓包重写，广告位清单参考 ddgksf2013/Rewrite 的 AmapAds。
 #!category=去广告
 #!date=2026-12-27
-#!version=2026.12.27.1
+#!version=2026.12.27.2
 
 [URL Rewrite]
 # 开屏请求
@@ -24,25 +24,25 @@
 
 [Script]
 # 开屏广告
-amap-splash = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/valueadded\/alimama\/splash_screen,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-splash = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/valueadded\/alimama\/splash_screen,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 首页：顶部推广条、地图运营气泡与推广卡片、首页卡片
-amap-home = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/faas\/amap-navigation\/main-page,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-home = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/faas\/amap-navigation\/main-page,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 首页右中广告位等运营配置
-amap-home-config = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
-# 金刚位按钮的动态广告
-amap-scene = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/scene\/recommend,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-home-config = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
+# 金刚位按钮的动态广告（按钮自己的图标动画保留）
+amap-scene = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/scene\/recommend,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 搜索框热词
-amap-hotword = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/search\/new_hotword,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-hotword = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/search\/new_hotword,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 附近页面广告位
-amap-nearby = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/search\/nearbyrec_smart,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-nearby = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/search\/nearbyrec_smart,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 首页顶部推广消息
-amap-promo-bar = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/msgbox\/pull,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-promo-bar = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/msgbox\/pull,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 底部 tab 栏角标
-amap-tab-badge = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/message\/notice\/list,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-tab-badge = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/message\/notice\/list,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 # 打车页推广横幅、图标、弹窗
-amap-taxi-promo = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/promotion-web\/resource,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
-# 我的页面：只去掉「猜你喜欢」和广告弹窗
-amap-profile = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.1
+amap-taxi-promo = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/promotion-web\/resource,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
+# 我的页面：去掉「猜你喜欢」、活动横幅与活动入口、借钱入口和广告弹窗，其余卡片保留
+amap-profile = type=http-response,pattern=^https?:\/\/[a-z0-9-]+\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas,requires-body=1,max-size=524288,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/Amap-ads.js?v=20261227.2
 
 [MITM]
 hostname = %APPEND% m5.amap.com, m5-zb.amap.com, center.amap.com, ai.amap.com

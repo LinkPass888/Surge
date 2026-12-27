@@ -2,11 +2,13 @@
 //
 // Rewritten against the JSON shapes the 17.7 app actually sends, taken from a
 // real-device capture on 2026-12-27. The list of ad slots follows the AmapAds
-// rewrite list by ddgksf2013, with two changes the owner asked for:
-//   - 我的 page: only 猜你喜欢 (the content feed card) and the ad popup go.
-//     Orders, footprint, car owner, member tasks, emblems and the rest stay.
-//   - Home quick-entry tools (打车, 订酒店, 代驾...): only the animated ad
-//     material (lottie) is stripped; the tools themselves stay.
+// rewrite list by ddgksf2013, with the changes the owner asked for:
+//   - 我的 page: 猜你喜欢 (the content feed card), the activity banner, the
+//     activity tile row, the 借钱 entry and the ad popup go. Orders, footprint,
+//     car owner, member tasks, emblems and the rest stay.
+//   - Home quick-entry tools (打车, 订酒店, 代驾...): only the rotating ad
+//     animation (lottieV2) is stripped; the tools and their own animated icons
+//     (lottie_oper_*, e.g. 高德扫街榜) stay.
 // The Alibaba device-fingerprint rewrite (amdc) from that list is left out on
 // purpose: ads are already removed elsewhere and it may disturb Alipay calls
 // made inside the taxi flow.
@@ -27,6 +29,11 @@
   const AOCS_AD_KEYS = ["gd_notch_logo", "home_business_position_config", "his_input_tip", "operation_layer"];
   // Promotion containers of the taxi page (promotion-web/resource).
   const TAXI_PROMO_KEYS = ["banner", "icon", "tips", "popup", "bubble", "other", "push"];
+  // 我的 page cards that are pure promotion: the content feed (猜你喜欢), the
+  // activity banner and the activity tile row.
+  const PROFILE_AD_CARDS = /^(ContentCenterFeed|CommonActivityCard|PopularActivitiesCard)/;
+  // 我的 page entry the owner does not want at all.
+  const PROFILE_DROP_ENTRY = "借钱";
 
   const url = String($request.url || "");
 
@@ -53,18 +60,19 @@
       }
     };
 
-    // Home quick-entry tool: remove every animated (lottie) ad field.
+    // Home quick-entry tool: remove the rotating ad animation (lottieV2*) and its
+    // play limit. The tool's own animated icon (lottie_oper_*) stays.
     const stripToolAnimation = tool => {
       let stripped = false;
       if (!tool || typeof tool !== "object") return false;
       for (const key of Object.keys(tool)) {
-        if (!/^lottie/i.test(key)) continue;
+        if (!/^lottieV2|^lottie_limit$/.test(key)) continue;
         const value = tool[key];
         if (typeof value === "number" && value) {
           tool[key] = 0;
           stripped = true;
         } else if (typeof value === "string" && value) {
-          tool[key] = /limit|duration|size/i.test(key) ? "0" : "";
+          tool[key] = key === "lottie_limit" ? "0" : "";
           stripped = true;
         }
       }
@@ -94,7 +102,8 @@
     };
 
     if (/\/ws\/shield\/dsp\/profile\/index\/nodefaas/.test(url)) {
-      // 我的页面: drop 猜你喜欢 and the popup, keep everything else.
+      // 我的页面: drop 猜你喜欢, the activity banner and tiles, the 借钱 entry
+      // and the popup. Orders, footprint, car owner, member tasks, emblems stay.
       if (data) {
         const tip = data.tipData;
         if (tip && (typeof tip !== "object" || Object.keys(tip).length)) {
@@ -102,11 +111,24 @@
           notes.push("popup");
         }
         if (Array.isArray(data.cardList)) {
-          const kept = data.cardList.filter(
-            card => card && !/^ContentCenterFeed/.test(String(card.dataType || ""))
-          );
+          const kept = [];
+          for (const card of data.cardList) {
+            if (card && PROFILE_AD_CARDS.test(String(card.dataType || ""))) continue;
+            if (card && card.content && typeof card.content === "object") {
+              for (const key of Object.keys(card.content)) {
+                const list = card.content[key];
+                if (!/^entranceList/.test(key) || !Array.isArray(list)) continue;
+                const entries = list.filter(entry => !(entry && entry.title === PROFILE_DROP_ENTRY));
+                if (entries.length !== list.length) {
+                  notes.push(`入口「${PROFILE_DROP_ENTRY}」`);
+                  card.content[key] = entries;
+                }
+              }
+            }
+            kept.push(card);
+          }
           if (kept.length !== data.cardList.length) {
-            notes.push("猜你喜欢 card");
+            notes.push(`卡片 x${data.cardList.length - kept.length}`);
             data.cardList = kept;
           }
         }
