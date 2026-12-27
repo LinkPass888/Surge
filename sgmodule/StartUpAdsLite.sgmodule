@@ -1,10 +1,10 @@
 #!name=墨鱼去开屏 V2.0（精简版）
-#!desc=v2026.12.27.3｜基于 @ddgksf2013（墨鱼手记）StartUpAds.conf（2026-08-29）精简并转为 Surge 原生格式，仅保留指定应用（102 个条目），已剔除 TestFlight 跨区改写、大众评球与注释规则。
+#!desc=v2026.12.27.4｜基于 @ddgksf2013（墨鱼手记）StartUpAds.conf（2026-08-29）精简并转为 Surge 原生格式，仅保留指定应用（102 个条目），已剔除 TestFlight 跨区改写、大众评球与注释规则。
 #!author=@ddgksf2013
 #!category=去广告
 #!homepage=https://t.me/ddgksf2021
 #!date=2026-12-27
-#!version=2026.12.27.3
+#!version=2026.12.27.4
 
 [Rule]
 DOMAIN,ad.12306.cn,DIRECT # 12306
@@ -14,6 +14,8 @@ DOMAIN-SUFFIX,iyes.youku.com,REJECT # xianyu
 [URL Rewrite]
 ^https?:\/\/p0\.pipi\.cn\/mediaplus\/maoyantong_ads_fe\/(0fa3345c|2erwqe2f)\w+.jpg\?imageMogr2\/quality\/85 - reject
 ^https?:\/\/vod\.pipi\.cn\/\w+\/\w+\/f0\.mp4\?__reqTraceID=.*?optimus_code=10 - reject
+
+^https?:\/\/api-access\.[0-9a-zA-Z_-]+\.com\/api\/ad - reject
 
 [Map Local]
 ^https?:\/\/ad\.mcloud\.139\.com\/advertapi data-type=text data="" status-code=200
@@ -108,7 +110,6 @@ https://top-widgets-api.xiaozujian.com/api/ad/config data-type=text data="" stat
 ^https?:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/getappindexconfig data-type=text data="" status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get data-type=text data="" status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.fc\.resource\.tacdata\.get data-type=text data="" status-code=200
-^https?:\/\/api-access\.[0-9a-zA-Z_-]+\.com\/api\/ad data-type=text data="{\"code\":0}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info data-type=text data="" status-code=200
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword data-type=text data="" status-code=200
 ^https?:\/\/overseas.weico.cc\/portal.php\?a=get_coopen_ads data-type=text data="" status-code=200
