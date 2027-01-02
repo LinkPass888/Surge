@@ -1257,7 +1257,7 @@ function panelPending(pending) {
     title: "菜鸟待取 · " + pending.length + " 件",
     content: formatPendingPanel(pending),
     icon: "shippingbox.fill",
-    "icon-color": "#0066FF",
+    "icon-color": "#1E50A2",
   };
 }
 

@@ -1,6 +1,6 @@
 #!name=菜鸟取件码
-#!desc=v2027.01.02.5｜菜鸟驿站待取快递 Surge 面板：查看取件码、每日定时提醒、静默保活登录态与淘宝 H5 自动捕获 Cookie（原作 csjoyxy，二改适配 Surge）
-#!version=2027.01.02.5
+#!desc=v2027.01.02.6｜菜鸟驿站待取快递 Surge 面板：查看取件码、每日定时提醒、静默保活登录态与淘宝 H5 自动捕获 Cookie（原作 csjoyxy，二改适配 Surge）
+#!version=2027.01.02.6
 #!author=csjoyxy（原 Loon 插件）/ 二改：Sunny
 #!homepage=https://github.com/csjoyxy/cainiao-loon-reminder
 #!category=实用工具
@@ -9,7 +9,7 @@
 #!arguments-desc=参数说明：开关均为 1 开启、0 关闭。\nenable_daily_cron: 每日待取检测开关（1 开 / 0 关）\ndaily_cron: 每日检测 Cron 表达式（6 段：秒 分 时 日 月 周），默认 0 30 17 * * * 即每天 17:30；例如 0 0 */2 * * * 为每 2 小时、0 15 9 * * * 为每天 09:15\nenable_keepalive: 每日静默保活开关（1 开 / 0 关）\nkeepalive_cron: 保活 Cron 表达式，默认 0 15 9 * * * 即每天 09:15 静默吸收 Set-Cookie 延寿\nenable_capture: 淘宝 H5 自动捕获 Cookie 开关（1 开 / 0 关，需开启 Surge MitM；用 Safari 打开 https://h5.m.taobao.com/mlapp/olist.html 登录一次即可捕获）\nnotify_empty: 无待取快递时也通知（1 开 / 0 关，默认 0）\nvault_pin: 本地存储加密口令，可改成任意自定义字符\nmanual_cookie: 手动填入淘宝 Cookie（默认 auto 即自动捕获，也可填入真实 Cookie）\n提醒：查得太勤容易触发淘宝风控（RGV587），一般一天 1～2 次最稳。
 
 [Panel]
-CainiaoPickupPanel = title="菜鸟取件码",content="点击刷新查询待取快递",icon=shippingbox.fill,icon-color=#0066FF,script-name=CainiaoPickupPanel,update-interval=1800
+CainiaoPickupPanel = title="菜鸟取件码",content="点击刷新查询待取快递",icon=shippingbox.fill,icon-color=#1E50A2,script-name=CainiaoPickupPanel,update-interval=1800
 
 [Rule]
 # 强制淘宝/菜鸟 H5 接口走国内直连，避免挂全局代理时走海外节点触发异地风控
