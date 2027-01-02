@@ -1226,28 +1226,34 @@ function shortStationName(name) {
 }
 
 function formatPendingPanel(pending) {
-  const stations = [];
+  const groups = [];
+  const groupMap = {};
   for (let i = 0; i < pending.length; i++) {
-    const st = pending[i].station;
-    if (st && stations.indexOf(st) === -1) stations.push(st);
+    const p = pending[i];
+    const key = p.station || "未命名取件点";
+    if (!groupMap[key]) {
+      groupMap[key] = [];
+      groups.push(key);
+    }
+    groupMap[key].push(p);
   }
 
   const lines = [];
-  if (stations.length === 1) {
-    lines.push("📍 " + stations[0]);
-  } else if (stations.length > 1) {
-    lines.push("📍 共 " + stations.length + " 个取件点");
-  }
-
-  for (let i = 0; i < pending.length; i++) {
-    const p = pending[i];
-    const codeTag = p.code ? "【" + p.code + "】" : p.needsSms ? "【需看App取件码】" : "【待取】";
-    const parts = [p.cp || "快递"];
-    if (p.title) parts.push(p.title);
-    if (stations.length > 1 && p.station) parts.push(shortStationName(p.station));
-    if (p.dwellDays >= 1) parts.push("滞留" + p.dwellDays + "天");
-    const row = codeTag + " " + parts.join(" · ");
-    lines.push(pending.length > 1 ? i + 1 + ". " + row : row);
+  for (let g = 0; g < groups.length; g++) {
+    const st = groups[g];
+    const items = groupMap[st];
+    if (st !== "未命名取件点" || groups.length > 1) {
+      lines.push("📍 " + st);
+    }
+    for (let i = 0; i < items.length; i++) {
+      const p = items[i];
+      const codeTag = p.code ? "【" + p.code + "】" : p.needsSms ? "【需看App取件码】" : "【待取】";
+      const parts = [p.cp || "快递"];
+      if (p.title) parts.push(p.title);
+      if (p.dwellDays >= 1) parts.push("滞留" + p.dwellDays + "天");
+      const row = codeTag + " " + parts.join(" · ");
+      lines.push(items.length > 1 ? i + 1 + ". " + row : row);
+    }
   }
   return lines.join("\n");
 }
