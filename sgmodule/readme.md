@@ -26,6 +26,7 @@
 | **CainiaoAds.sgmodule** | 菜鸟裹裹及支付宝小程序去广告（转 Surge 原生格式，原作 @ddgksf2013） |
 | **coolapk.sgmodule** | 酷安去广告（转 Surge 原生格式，原作 @ddgksf2013） |
 | **GoofishAds.sgmodule** | 闲鱼去广告（转 Surge 原生格式，原作 @ddgksf2013） |
+| **CainiaoPickupPanel.sgmodule** | 菜鸟取件码面板：待取快递取件码、每日定时提醒、静默保活与淘宝 H5 自动捕获 Cookie（改自 csjoyxy 的 Loon 插件） |
 | **墨鱼去开屏 V2.0（精简版）** | `https://raw.githubusercontent.com/LinkPass888/Surge/main/sgmodule/StartUpAdsLite.sgmodule` | 基于 @ddgksf2013 精简转 Surge 原生格式 |
 
 ## 使用方法

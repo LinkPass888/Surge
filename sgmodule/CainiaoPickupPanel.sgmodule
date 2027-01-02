@@ -1,0 +1,38 @@
+#!name=菜鸟取件码
+#!desc=v2027.01.02.1｜菜鸟驿站待取快递 Surge 面板：查看取件码、每日定时提醒、静默保活登录态与淘宝 H5 自动捕获 Cookie（原作 csjoyxy，二改适配 Surge）
+#!version=2027.01.02.1
+#!author=csjoyxy（原 Loon 插件）/ 二改：Sunny
+#!homepage=https://github.com/csjoyxy/cainiao-loon-reminder
+#!category=实用工具
+#!icon=https://pp.myapp.com/ma_icon/0/icon_11551760_1777010595/256
+#!arguments=enable_daily_cron:1,daily_cron:0 30 17 * * *,enable_keepalive:1,keepalive_cron:0 15 9 * * *,enable_capture:1,notify_empty:0,vault_pin:cainiao-vault,manual_cookie
+#!arguments-desc=参数说明：开关均为 1 开启、0 关闭。\nenable_daily_cron: 每日待取检测开关（1 开 / 0 关）\ndaily_cron: 每日检测 Cron 表达式（6 段：秒 分 时 日 月 周），默认 0 30 17 * * * 即每天 17:30；例如 0 0 */2 * * * 为每 2 小时、0 15 9 * * * 为每天 09:15\nenable_keepalive: 每日静默保活开关（1 开 / 0 关）\nkeepalive_cron: 保活 Cron 表达式，默认 0 15 9 * * * 即每天 09:15 静默吸收 Set-Cookie 延寿\nenable_capture: 淘宝 H5 自动捕获 Cookie 开关（1 开 / 0 关，需保持 Surge MitM 开启）\nnotify_empty: 无待取快递时也通知（1 开 / 0 关，默认 0）\nvault_pin: 本地存储加密口令，可改成任意自定义字符\nmanual_cookie: 手动填入淘宝 Cookie（可选，留空即自动捕获）\n提醒：查得太勤容易触发淘宝风控（RGV587），一般一天 1～2 次最稳。
+
+[Panel]
+CainiaoPickupPanel = title="菜鸟取件码",content="点击刷新查询待取快递",icon=shippingbox.fill,icon-color=#FF6B00,script-name=CainiaoPickupPanel,update-interval=1800
+
+[Rule]
+# 强制淘宝/菜鸟 H5 接口走国内直连，避免挂全局代理时走海外节点触发异地风控
+DOMAIN,h5api.m.taobao.com,DIRECT
+DOMAIN,h5.m.taobao.com,DIRECT
+DOMAIN,main.m.taobao.com,DIRECT
+DOMAIN,my.m.taobao.com,DIRECT
+DOMAIN,login.taobao.com,DIRECT
+# 阻断以下 4 个淘宝 H5 MitM 域名的 QUIC(UDP 443)，避免流量绕过捕获
+AND,((DOMAIN,h5api.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,h5.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,main.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,my.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Script]
+# 信息面板（点击刷新或按 update-interval 自动查询待取快递）
+CainiaoPickupPanel = type=generic,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/cainiao-pickup-panel.js,timeout=25,argument="mode=panel&enable_capture={{{enable_capture}}}&notify_empty={{{notify_empty}}}&vault_pin={{{vault_pin}}}&manual_cookie={{{manual_cookie}}}"
+# 每日待取提醒：有待取包裹才通知，无件静默
+CainiaoPickupDaily = type=cron,cronexp="{{{daily_cron}}}",wake-system=1,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/cainiao-pickup-panel.js,timeout=25,argument="mode=daily&enable_daily_cron={{{enable_daily_cron}}}&enable_capture={{{enable_capture}}}&notify_empty={{{notify_empty}}}&vault_pin={{{vault_pin}}}&manual_cookie={{{manual_cookie}}}"
+# 每日静默保活：吸收 Set-Cookie 延寿，不发通知，遇风控立即停止
+CainiaoPickupKeepAlive = type=cron,cronexp="{{{keepalive_cron}}}",wake-system=1,script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/cainiao-pickup-panel.js,timeout=15,argument="mode=keepalive&enable_keepalive={{{enable_keepalive}}}&enable_capture={{{enable_capture}}}&vault_pin={{{vault_pin}}}&manual_cookie={{{manual_cookie}}}"
+# 淘宝 H5 静默捕获 Cookie（enable_capture=0 时脚本内跳过）
+CainiaoPickupCapture = type=http-request,pattern="^https:\/\/(h5api\.m\.taobao\.com\/h5\/|(h5|main|my)\.m\.taobao\.com\/)",script-path=https://raw.githubusercontent.com/LinkPass888/Surge/main/js/cainiao-pickup-panel.js,timeout=10,argument="mode=capture&enable_capture={{{enable_capture}}}&vault_pin={{{vault_pin}}}&manual_cookie={{{manual_cookie}}}"
+
+[MITM]
+hostname = %APPEND% h5api.m.taobao.com, h5.m.taobao.com, main.m.taobao.com, my.m.taobao.com

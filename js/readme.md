@@ -23,3 +23,4 @@
 | **Spotify-search.js** | Spotify 搜索页赞助块隐藏 | Spotify |
 | **Spotify-proto.js** | Spotify 账号/远程配置 protobuf 改写 | Spotify |
 | **Amap-ads.js** | 高德地图广告字段改写（开屏、首页、金刚位、打车页、我的页） | 高德地图去广告 |
+| **cainiao-pickup-panel.js** | 菜鸟取件码 Surge 面板、每日待取提醒、静默保活与 Cookie 捕获 | CainiaoPickupPanel |
