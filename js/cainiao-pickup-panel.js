@@ -514,7 +514,7 @@ function parseConfig(rawArg) {
     notifyEmpty: toBool(obj.notify_empty, false),
     openTarget: String(obj.open_target || "cainiao://desktop/station_code").trim() || "cainiao://desktop/station_code",
     vaultPin: String(obj.vault_pin || "cainiao-vault").trim() || "cainiao-vault",
-    manualCookie: String(obj.manual_cookie || "").trim(),
+    manualCookie: ((v) => (v.toLowerCase() === "auto" ? "" : v))(String(obj.manual_cookie || "").trim()),
   };
 }
 
