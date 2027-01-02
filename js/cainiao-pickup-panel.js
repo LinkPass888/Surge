@@ -1241,22 +1241,23 @@ function formatPendingPanel(pending) {
 
   for (let i = 0; i < pending.length; i++) {
     const p = pending[i];
-    const codeTag = p.code ? "【" + p.code + "】" : p.needsSms ? "【需看App取件码】" : "【待取】";
+    const codeText = p.code ? p.code : p.needsSms ? "需看App取件码" : "待取";
     const parts = [p.cp || "快递"];
     if (p.title) parts.push(p.title);
     if (stations.length > 1 && p.station) parts.push(shortStationName(p.station));
-    if (p.dwellDays >= 1) parts.push("已到" + p.dwellDays + "天");
-    lines.push(i + 1 + ". " + codeTag + parts.join(" · "));
+    if (p.dwellDays >= 1) parts.push("滞留" + p.dwellDays + "天");
+    const row = codeText + "  " + parts.join(" · ");
+    lines.push(pending.length > 1 ? i + 1 + ". " + row : row);
   }
   return lines.join("\n");
 }
 
 function panelPending(pending) {
   return {
-    title: "菜鸟待取 (" + pending.length + ")",
+    title: "菜鸟待取 · " + pending.length + " 件",
     content: formatPendingPanel(pending),
     icon: "shippingbox.fill",
-    "icon-color": "#FF6B00",
+    "icon-color": "#0066FF",
   };
 }
 
