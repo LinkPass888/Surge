@@ -1241,12 +1241,12 @@ function formatPendingPanel(pending) {
 
   for (let i = 0; i < pending.length; i++) {
     const p = pending[i];
-    const codeText = p.code ? p.code : p.needsSms ? "需看App取件码" : "待取";
+    const codeTag = p.code ? "【" + p.code + "】" : p.needsSms ? "【需看App取件码】" : "【待取】";
     const parts = [p.cp || "快递"];
     if (p.title) parts.push(p.title);
     if (stations.length > 1 && p.station) parts.push(shortStationName(p.station));
     if (p.dwellDays >= 1) parts.push("滞留" + p.dwellDays + "天");
-    const row = codeText + "  " + parts.join(" · ");
+    const row = codeTag + " " + parts.join(" · ");
     lines.push(pending.length > 1 ? i + 1 + ". " + row : row);
   }
   return lines.join("\n");

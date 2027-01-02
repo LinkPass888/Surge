@@ -1,6 +1,6 @@
 #!name=菜鸟取件码
-#!desc=v2027.01.02.4｜菜鸟驿站待取快递 Surge 面板：查看取件码、每日定时提醒、静默保活登录态与淘宝 H5 自动捕获 Cookie（原作 csjoyxy，二改适配 Surge）
-#!version=2027.01.02.4
+#!desc=v2027.01.02.5｜菜鸟驿站待取快递 Surge 面板：查看取件码、每日定时提醒、静默保活登录态与淘宝 H5 自动捕获 Cookie（原作 csjoyxy，二改适配 Surge）
+#!version=2027.01.02.5
 #!author=csjoyxy（原 Loon 插件）/ 二改：Sunny
 #!homepage=https://github.com/csjoyxy/cainiao-loon-reminder
 #!category=实用工具
